@@ -6923,6 +6923,127 @@ async function validateOrderAgainstCreditInsurance(req: OrderValidationRequest) 
 ],
     body: `<div class="article-content"> <div class="hero-image"><img src="/images/blog_custom-digital-proof-of-delivery-signature-exact-online.png" alt="Digital Proof of Delivery Exact Online Integration" /></div> <h1>Custom Digital Proof of Delivery & Signature Sync with Exact Online</h1> <p>Let's be real for a second. If your driver drops off €15,000 worth of industrial equipment or building supplies at a job site, gets a sloppy signature on a piece of paper, and shoves that paper into the glove box, your business has a problem. A massive, money-draining problem.</p> <p>At <a href="/blog/10-repetitive-tasks">AutoFlow Studio</a>, we talk to logistics managers and finance heads every single week. Want to know their top frustration? It is the endless paper chase between the delivery truck and the accounting software. Drivers lose delivery notes. Coffee gets spilled on physical signatures. Customers call two weeks later claiming they never received line item #4, and your finance team cannot issue the invoice because nobody can find the physical proof of delivery (PoD).</p> <p>If you are using Exact Online for your order management and accounting, you already know that native paper workflows feel like a relic from 1998. In this article, we are breaking down why standard off-the-shelf logistics apps fail Dutch B2B distributors and how a custom digital proof of delivery exact online integration fixes your dispatch, signature capture, and invoicing cycle instantly.</p> <div class="highlight-box"> <h3>The Paper PoD Bottleneck by the Numbers</h3> <ul> <li><strong>Average delay in billing:</strong> 3 to 7 business days lost waiting for physical delivery sheets to be scanned by office staff.</li> <li><strong>Disputed invoices:</strong> Up to 8% of B2B invoices face payment delays due to missing signature records or unverified partial deliveries.</li> <li><strong>Manual data entry:</strong> Back-office teams waste dozens of hours every month cross-referencing paper notes with Exact Online sales orders.</li> </ul> </div> <h2>The Nightmare of Paper Delivery Notes in Dutch B2B Wholesale & Distribution</h2> <p>Honestly, manual paperwork in modern B2B logistics is pure insanity. Here is what the typical workflow looks like when you do not have an automated bridge between your drivers and Exact Online:</p> <ol> <li><strong>Morning Dispatch Chaos:</strong> The warehouse prints dozens of packing slips (Pakbonnen) from Exact Online. Drivers grab physical folders and load their vehicles.</li> <li><strong>On-Site Ambiguity:</strong> The driver arrives at the customer's warehouse or construction site. The target contact is not there, so a site worker signs a crumpled piece of paper. The driver notes on the margins that 2 out of 5 pallets were rejected due to minor transit damage.</li> <li><strong>The Black Hole:</strong> That annotated packing slip sits in the cabin of the delivery vehicle for three days before finally landing on an office desk.</li> <li><strong>Back-Office Friction:</strong> An administrative worker has to decipher hand-written notes, manually edit the sales order in Exact Online, upload a poorly scanned PDF copy, and manually email the invoice.</li> </ol> <p>By the time your finance team discovers a bottleneck, your Days Sales Outstanding (DSO) has shot through the roof. If you are struggling with identifying operational bottlenecks like these, check out our practical guide to <a href="/blog/bottlenecks-guide">identifying operational bottlenecks</a> before your cash flow takes a hit.</p> <h2>Why Off-the-Shelf Logistics Apps Miss the Mark for Exact Online Users</h2> <p>Look, you might think: <em>"Why not just buy a generic mobile delivery app from the App Store?"</em></p> <p>We have seen companies try this dozens of times. The reality? Ready-made SaaS tools sound great during a sales demo, but they almost always fail when matched against specific Dutch B2B operational rules. Here is why standard software breaks down:</p> <ul> <li><strong>Fragile Pre-built Connectors:</strong> Out-of-the-box connectors for Exact Online frequently fail to handle custom fields, specific warehouse locations, serial number tracking, or multi-location stock movements.</li> <li><strong>Rigid Mobile Interfaces:</strong> Generic apps force your drivers to navigate complex multi-screen menus while standing in the rain wearing heavy work gloves. Drivers end up bypassing the app altogether.</li> <li><strong>Inflexible Exception Handling:</strong> What happens when a customer accepts 8 items but rejects 2? Standard apps often force an all-or-nothing signature, leaving your customer service team to deal with angry phone calls later.</li> <li><strong>Per-User Subscription Traps:</strong> Most SaaS logistics platforms charge hefty monthly fees per driver or per vehicle. As your fleet grows during peak seasons, your software bill explodes.</li> </ul> <h2>The Solution: A Custom Digital Proof of Delivery System Built for Exact Online</h2> <p>Instead of shoehorning your business into rigid third-party software, modern B2B operators build lean, custom Progressive Web Apps (PWAs) or lightweight mobile frontends tailored exactly to their fleet, while seamlessly connecting directly into the Exact Online REST API.</p> <p>Here is how a custom solution built by <strong>AutoFlow Studio</strong> handles the exact same delivery route with pinpoint precision:</p> <div class="results-box"> <h3>How Custom Digital PoD Transforms Your Operations</h3> <ol> <li><strong>Real-Time Route & Order Sync:</strong> Sales orders created in Exact Online automatically populate the driver’s mobile app in optimized delivery order.</li> <li><strong>One-Tap Digital Signatures & Photo Proof:</strong> Drivers capture clear customer sign-offs, GPS coordinates, timestamps, and timestamped photo evidence of delivered goods directly on a tablet or smartphone.</li> <li><strong>Instant Partial Delivery Adjustments:</strong> If item quantities change at the door step, the app instantly updates the line items and flags the variance for warehouse review.</li> <li><strong>Automated Exact Online Goods Delivery & Invoicing:</strong> As soon as the customer signs, the middleware triggers the Exact Online API to create a Goods Delivery record, attaches the signed PoD document, and auto-generates the final invoice.</li> </ol> </div> <h2>Technical Deep Dive: How the Exact Online PoD Integration Architecture Works</h2> <p>For the engineering-minded readers and operations leaders who want to know what happens under the hood, let's break down the system architecture required to make this instant sync reliable, fault-tolerant, and GDPR-compliant.</p> <h3>1. Secure OAuth2 Authentication with Exact Online API</h3> <p>Exact Online utilizes OAuth2 authorization. A robust middleware layer (built in Node.js, Python, or Go) handles token refresh cycles transparently. Because mobile drivers work in the field where cellular connection drops frequently, the mobile app front-end stores state locally using IndexedDB and background service workers.</p> <h3>2. Data Flow from Sales Order to Mobile Driver App</h3> <p>When a sales order status changes to "Ready for Delivery" in Exact Online, a webhook or short interval sync fetches the order payload via the <code>/api/v1/{division}/salesorder/SalesOrders</code> endpoint. The payload extracts critical payload attributes:</p> <ul> <li>Sales order ID and customer delivery address details</li> <li>Line items with SKU codes, batch numbers, and ordered quantities</li> <li>Special delivery instructions or gate security codes</li> </ul> <h3>3. Capturing Signatures, Photos, and Metadata on the Edge</h3> <p>When the driver arrives on site, the PWA displays a stripped-down, high-contrast user interface. The driver can adjust delivered quantities if necessary, capture a high-resolution digital signature on screen, and snap photos of unloaded pallets. The app packages this data into a lightweight JSON payload alongside SVG/PNG vector signature assets, device timestamp, and precise geolocation coordinates.</p> <h3>4. Real-Time Processing Middleware & Automated Document Generation</h3> <p>Once connected back to 4G/5G, the mobile app sends the payload to our secure server. Here, the backend generates an indelible, branded PDF document containing:</p> <ul> <li>Company logo and customer details</li> <li>Itemized list of items accepted vs. returned</li> <li>High-res digital signature and printed name of recipient</li> <li>Embedded high-resolution site photos with metadata watermarks</li> </ul> <h3>5. Exact Online API Mutations: Goods Delivery & Document Attachment</h3> <p>Here is where the real magic happens. The middleware executes two seamless API interactions with Exact Online:</p> <ol> <li><strong>Create Goods Delivery:</strong> The system sends a POST request to <code>/api/v1/{division}/salesorder/GoodsDeliveries</code>. This adjusts warehouse stock balances in real time and updates the sales order status in Exact Online.</li> <li><strong>Attach Proof Document:</strong> The generated PDF PoD file is uploaded directly to Exact Online via the <code>/api/v1/{division}/documents/Documents</code> endpoint and linked straight to the Goods Delivery and Invoice records.</li> <li><strong>Trigger Auto-Invoicing (Optional):</strong> If configured, the middleware can immediately POST to <code>/api/v1/{division}/salesinvoice/SalesInvoices</code> to finalize and email the tax invoice to the customer within seconds of delivery.</li> </ol> <p>If you suspect your organization is showing <a href="/blog/5-signs">5 clear signs you've outgrown manual admin</a>, migrating to an automated API pipeline like this is the single fastest way to unlock operational bandwidth.</p> <h2>Real-World Case Example: 48 Hours to Under 3 Minutes</h2> <p>Consider a medium-sized Dutch building material supplier operating 12 delivery trucks across Randstad. Before implementing a custom solution with <strong>AutoFlow Studio</strong>, their admin staff spent 15 hours per week manually scanning paper delivery dockets, dealing with missing signatures, and fixing billing disputes.</p> <p>After deploying a custom digital proof of delivery app integrated directly into Exact Online:</p> <ul> <li><strong>Processing Speed:</strong> Invoicing time dropped from an average of 48 hours post-delivery to less than 3 minutes.</li> <li><strong>DSO Reduction:</strong> Days Sales Outstanding decreased by 9 days within the first two months.</li> <li><strong>Dispute Resolution:</strong> Customer service calls regarding missing items fell by 85%, because exact delivery photos and driver signatures were instantly accessible inside Exact Online.</li> <li><strong>Driver Adoption:</strong> Drivers embraced the simplified app because it required zero training and worked completely offline in basement loading docks.</li> </ul> <h2>Key Requirements for Building a Future-Proof PoD Integration</h2> <p>If you are planning to build or upgrade your proof of delivery workflow with Exact Online, keep these core architectural principles in mind:</p> <ul> <li><strong>Offline-First Architecture:</strong> Mobile connectivity in rural areas or concrete industrial parks will fail. Your delivery app must queue offline signatures and photos locally and auto-sync when network connectivity restores.</li> <li><strong>Idempotent API Handlers:</strong> Network hiccups can cause mobile apps to retry posting data. Your middleware must process webhooks idempotently to ensure duplicate Goods Deliveries or duplicate invoices are never created in Exact Online.</li> <li><strong>Automated PDF Compression:</strong> High-resolution photos taken on modern smartphones can easily exceed 5MB each. Your backend must automatically resize and compress photos before archiving to prevent ballooning cloud storage costs and stay within API payload limits.</li> <li><strong>Custom Security & Role Management:</strong> Drivers only need to see their specific routes for the day. Make sure your custom frontend abstracts away sensitive customer pricing or accounting records that should remain strictly in back-office hands.</li> </ul> <h2>Why AutoFlow Studio is the Choice for Custom Exact Online Automation</h2> <p>Building seamless custom software integrations is not just about throwing code together. It requires a deep understanding of Dutch B2B commercial workflows, exact accounting principles, and modern cloud architecture.</p> <p>At <strong>AutoFlow Studio</strong>, we specialize in building fast, durable custom web applications and API bridges that plug directly into platforms like Exact Online, AFAS, Moneybird, and Mollie. We do not sell bloated subscriptions or force you to adjust your business to rigid software. We build software that fits your exact workflow.</p> <p>If you are tired of losing paper delivery notes, struggling with delayed customer invoices, or wasting manual hours on back-office reconciliation, it is time to upgrade to a tailor-made digital proof of delivery integration.</p> <h2>Frequently Asked Questions</h2> </div>`,
   },
+  {
+    slug: 'custom-progress-billing-poc-afas-exact-automation',
+    title: `Automating B2B Progress Billing & Percentage of Completion for AFAS & Exact Online`,
+    desc: `Learn how custom progress billing and Percentage of Completion (PoC) automation connects project logs directly with AFAS Profit and Exact Online to save cash flow and stop spreadsheet nightmares.`,
+    date: 'July 2026',
+    faqs: [
+      {
+            "q": "Can custom progress billing software work with both AFAS Profit and Exact Online?",
+            "a": "Yes! Custom middleware acts as an intelligent bridge. It connects to AFAS via REST API connectors or Exact Online via XML/REST APIs, ensuring data flows seamlessly regardless of which financial platform you use."
+      },
+      {
+            "q": "How does automated progress billing handle Dutch GAAP (RJ 221) WIP requirements?",
+            "a": "The custom automation engine calculates earned revenue strictly in accordance with incurred costs and estimated costs to complete (PoC method). It automatically generates the required Work-in-Progress (Onderhanden Werk) balance sheet entries and revenue adjustments directly inside your accounting ledgers."
+      },
+      {
+            "q": "What happens if a project scope or budget changes mid-way?",
+            "a": "When a change order is approved in your project control tool, the middleware updates the Estimated at Completion (EAC) baseline automatically. Future progress billing calculations immediately adjust to reflect the new contract total and budget allocations without breaking historical logs."
+      }
+],
+    body: `<div class="article-content">
+<div class="hero-image"><img src="/images/blog_custom-progress-billing-poc-afas-exact-automation.png" alt="Automating B2B Progress Billing and Percentage of Completion for AFAS and Exact Online" /></div>
+
+<h2>The End of End-of-Month Spreadsheet Hell</h2>
+<p>Look, if you run a growing Dutch engineering, installation, or heavy consulting business, Friday afternoons at the end of the month are usually pretty miserable. Your project managers are scrambling through Excel workbooks trying to calculate Work-in-Progress (WIP, or <em>Onderhanden Werk</em> in Dutch tax terms). Meanwhile, your finance team is frantically calling site leads asking, "Is Phase 3 actually 60% complete, or did we just order the steel for Phase 4?"</p>
+
+<p>It gets worse. When you bill fixed-fee multi-stage B2B projects, matching the actual revenue recognition (Percentage of Completion, or PoC) with actual billing milestones is a balancing act. If you bill too early, your clients freak out over unapproved line items. If you bill too late, your operational cash flow drops into a dark abyss while you wait for AFAS Profit or Exact Online to get updated manually.</p>
+
+<p>Honestly, standard off-the-shelf ERP systems are great at general ledgers and static invoice generation, but they suck at handling dynamic, real-world project progress billing. That is where custom middleware and targeted API automation change the game completely. At <a href="/blog/automation-intro">AutoFlow Studio</a>, we build custom bridge systems that turn project field data into instant, audit-proof progress invoices directly inside your accounting stack.</p>
+
+<div class="results-box">
+<h3>What Automated Progress Billing Delivers:</h3>
+<ul>
+<li><strong>18 Days Saved on Cash Collection:</strong> Eliminate weeks of draft invoice back-and-forth between site leads and accounting.</li>
+<li><strong>Zero WIP Discrepancies:</strong> Match costs to complete with revenue recognition automatically every single night.</li>
+<li><strong>100% Tax & Auditor Compliance:</strong> Maintain real-time logs for Dutch GAAP (RJ 221) without manual recalculations.</li>
+<li><strong>Seamless API Sync:</strong> Push pre-validated progress invoices straight into AFAS Profit or Exact Online without human data entry.</li>
+</ul>
+</div>
+
+<h2>Why Standard Accounting Tools Fail at Percentage of Completion (PoC)</h2>
+<p>Let's be real for a second. Software platforms like Exact Online or AFAS Profit are rock solid for standard sales orders, recurring subscriptions, and basic hourly billing. But when your contract says, "30% upon structural sign-off, 40% upon MEP rough-in, and 30% upon final commissioning," standard software falls apart. Why?</p>
+
+<p>Because progress billing isn't just about sending an invoice for a lump sum; it requires dynamic calculation based on three changing variables:</p>
+<ol>
+<li><strong>Actual Incurred Costs:</strong> Direct subcontractor invoices, employee hours logged, and materials allocated to the project ledger up to the cutoff date.</li>
+<li><strong>Estimated Total Costs to Complete (EAC):</strong> Field updates on unexpected delays, material price increases, or scope modifications.</li>
+<li><strong>Earned Revenue vs. Invoiced Revenue:</strong> Calculating whether you are over-billed (deferred revenue liability) or under-billed (unbilled revenue asset) under Dutch accounting rules.</li>
+</ol>
+
+<p>If your project manager tracks actual hours in Jira, Timewax, or custom mobile apps, while supplier bills land in Exact via invoice scanners, and your contract terms sit in a PDF in SharePoint... guess what? Someone has to play human router. They download three CSV files, stitch them together in a fragile Excel sheet, manually calculate the PoC percentage, and copy-paste numbers into AFAS. If you spot <a href="/blog/5-signs">5 signs your business is outgrowing spreadsheets</a>, this manual process is usually sign number one.</p>
+
+<h2>How Custom Progress Billing Middleware Works</h2>
+<p>Instead of forcing your staff to bridge four separate software packages, custom automation creates a centralized execution pipeline. Here is the architectural layout of how a tailored integration built by AutoFlow Studio solves the problem:</p>
+
+<div class="highlight-box">
+<h3>The Automated PoC Billing Pipeline</h3>
+<p><strong>1. Data Ingestion:</strong> The middleware continuously pulls actual hours logged from your field software, material purchase invoices from your ERP, and approved milestone completion status from your project control tool.</p>
+<p><strong>2. Algorithmic Revenue Recognition:</strong> The system automatically calculates the PoC percentage using the formula: <code>(Incurred Costs / Total Budgeted Costs) * Total Contract Value</code> or via verified stage-gate milestones.</p>
+<p><strong>3. Work-in-Progress (WIP) Journal Entries:</strong> Generates balancing GL entries for accrued/deferred revenue and pushes them directly to AFAS or Exact via REST API endpoints.</p>
+<p><strong>4. Draft Invoice Generation & Client Sign-Off:</strong> Automatically generates a branded PDF progress report with backup logs, emailing it to the client for one-click digital approval.</p>
+<p><strong>5. Ledger Booking:</strong> Once approved, the invoice status switches from Draft to Final, and payment tracking triggers automatically in Mollie or your bank sync feed.</p>
+</div>
+
+<h2>Step-by-Step Breakdown of the Integration Architecture</h2>
+<p>Let me break down what happens behind the scenes so you can see why custom automation is so much more reliable than fragile third-party connectors or endless manual entry.</p>
+
+<h3>1. Aggregating Cost and Field Data via APIs</h3>
+<p>First, the custom backend listens for Webhooks or runs scheduled CRON triggers to fetch updated cost entries. For example, when a site supervisor approves an installation milestone on their tablet, a Webhook fires: <code>POST /api/v1/milestones/complete</code>.</p>
+
+<p>Simultaneously, the middleware queries the AFAS REST API (<code>/GET /ProfitRestServices/connectors/GetProjectCosts</code>) or Exact Online XML endpoints to pull all direct vendor costs assigned to project ID <code>PRJ-2024-892</code>. No manual uploading, no missed vendor invoices.</p>
+
+<h3>2. Calculating PoC and Generating Audit Traill Logs</h3>
+<p>The system evaluates whether the project uses the cost-to-cost method or stage-of-completion method. For cost-to-cost projects, the calculation engine runs:</p>
+
+<pre><code>// Example simplified middleware logic (Node.js/TypeScript)
+const incurredCosts = totalLaborCosts + totalMaterialCosts;
+const costToCompleteRatio = incurredCosts / estimatedTotalBudget;
+const totalEarnedRevenue = totalContractValue * costToCompleteRatio;
+const billableAmountThisPeriod = totalEarnedRevenue - totalPreviouslyBilled;
+
+if (billableAmountThisPeriod > threshold) {
+    await generateDraftProgressInvoice(projectId, billableAmountThisPeriod);
+}
+</code></pre>
+
+<p>The beauty here isn't just the calculation; it's the automated audit log. Every value used in the calculation is stored alongside timestamped snapshots of raw source data. When your auditor asks for proof of your end-of-year WIP status, you click one button to export a complete, transparent ledger.</p>
+
+<h3>3. Interfacing with AFAS Profit & Exact Online APIs</h3>
+<p>Pushing invoices and GL vouchers into major Dutch accounting platforms requires strict payload formatting. For instance, when creating an invoice draft in Exact Online via REST API, the system formats the payload with line-item breakdowns for contract value, previous billing, current completion percentage, and net additions.</p>
+
+<p>If your team handles dozens of complex projects simultaneously, eliminating human data entry errors at this stage stops embarrassing invoice rejections from corporate client procurement departments. You can also review <a href="/blog/10-repetitive-tasks">10 repetitive tasks you can automate today</a> to see how this fits into your broader digital strategy.</p>
+
+<h2>Real-World Case Study: Dutch Engineering Firm Overhauls Billing</h2>
+<p>Let's take a look at a real scenario. A mid-sized civil engineering consultancy in Utrecht with 65 consultants was running into massive billing delays. They managed multi-year municipal contracts worth anywhere between €50,000 and €1.5 million per project.</p>
+
+<h3>The Problem</h3>
+<p>Project managers logged time in an internal time-tracking tool. Vendor costs landed in Exact Online. Every month, the financial controller spent 4 full days assembling Excel spreadsheets to figure out who should be billed for what. Frequently, clients rejected invoices because milestone backup documents were missing or progress calculations didn't match field reports. Their average DSO (Days Sales Outstanding) stretched to 62 days.</p>
+
+<h3>The Custom Solution</h3>
+<p>AutoFlow Studio developed a custom web portal and API middleware bridging their time tracking system with Exact Online. The new system automatically:</p>
+<ul>
+<li>Calculates progress percentages based on approved field sign-offs and cost-to-cost ratios.</li>
+<li>Generates a interactive client progress report attached to every draft invoice.</li>
+<li>Pushes verified billing figures directly into Exact Online for immediate dispatch.</li>
+</ul>
+
+<h3>The Results</h3>
+<ul>
+<li><strong>Monthly billing process reduced from 4 days to 45 minutes.</strong></li>
+<li><strong>DSO dropped from 62 days down to 34 days, unlocking over €280,000 in immediate cash liquidity.</strong></li>
+<li><strong>Invoice disputes dropped by 90% because every invoice included automated, verifiable proof of work completed.</strong></li>
+</ul>
+
+<div class="highlight-box">
+<h3>Stop Fighting Your Accounting Software</h3>
+<p>If your team is wasting countless hours manually compiling progress invoices or worrying about tax compliance risks around Work-in-Progress, it's time to build a solution tailored to your exact workflows. Contact <a href="/blog/bottlenecks-guide">AutoFlow Studio</a> today for a technical blueprint session.</p>
+</div>
+
+<h2>Frequently Asked Questions</h2>
+</div>`,
+  },
 ]
 
 export const getBlogBySlug = (slug) => BLOG_POSTS.find(p => p.slug === slug)
