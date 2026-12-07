@@ -18,6 +18,10 @@ export default function Footer() {
               <span>AutoFlow Studio</span>
             </Link>
             <p className="copyright">© 2026 AutoFlow Studio. {t.footer.rights}</p>
+            <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.45)', lineHeight: 1.6 }}>
+              <div>KvK: 98031325 · {isNl ? 'BTW' : 'VAT'}: NL005318729B42</div>
+              <div>Wilderinksplein 15C</div>
+            </div>
           </div>
           <div className="footer-col">
             <p className="footer-label">{t.footer.contact}</p>
