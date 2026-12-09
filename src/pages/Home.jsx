@@ -934,6 +934,7 @@ const ProcessSection = ({ lang }) => {
 }
 
 import FAQ from '../components/FAQ'
+import ClientTestimonials from '../components/ClientTestimonials'
 
 export default function Home({ lang = 'en' }) {
   const t = getT(lang)
@@ -1439,6 +1440,9 @@ export default function Home({ lang = 'en' }) {
       )}
 
       {/* ── Testimonials ── */}
+      <SectionTransition zIndex={5} bg="#050505">
+        <ClientTestimonials lang={lang} />
+      </SectionTransition>
       {/*
       <section style={{
         backgroundColor: '#050505',
