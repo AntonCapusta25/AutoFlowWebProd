@@ -935,6 +935,7 @@ const ProcessSection = ({ lang }) => {
 
 import FAQ from '../components/FAQ'
 import ClientTestimonials from '../components/ClientTestimonials'
+import HowItWorks from '../components/HowItWorks'
 
 export default function Home({ lang = 'en' }) {
   const t = getT(lang)
@@ -1095,268 +1096,268 @@ export default function Home({ lang = 'en' }) {
           position: 'relative',
           overflow: 'hidden'
         }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
-          {/* Header */}
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <p style={{
-              fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.2em',
-              color: '#d1bbfb', textTransform: 'uppercase', marginBottom: '16px'
-            }}>
-              {t.services.badge}
-            </p>
-            <h2 style={{
-              fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-              fontWeight: 800, color: '#F8FAFC', letterSpacing: '-0.03em', lineHeight: 1.1
-            }}>
-              {t.services.title}
-              <span style={{
-                background: 'linear-gradient(135deg, #d1bbfb, #d1bbfb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block', textAlign: 'left'
+            {/* Header */}
+            <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+              <p style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.2em',
+                color: '#d1bbfb', textTransform: 'uppercase', marginBottom: '16px'
               }}>
-                {buildText}<span style={{ opacity: 0.7, animation: 'blink 1s step-start infinite' }}>|</span>
-              </span>
-            </h2>
-          </div>
+                {t.services.badge}
+              </p>
+              <h2 style={{
+                fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+                fontWeight: 800, color: '#F8FAFC', letterSpacing: '-0.03em', lineHeight: 1.1
+              }}>
+                {t.services.title}
+                <span style={{
+                  background: 'linear-gradient(135deg, #d1bbfb, #d1bbfb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block', textAlign: 'left'
+                }}>
+                  {buildText}<span style={{ opacity: 0.7, animation: 'blink 1s step-start infinite' }}>|</span>
+                </span>
+              </h2>
+            </div>
 
-          <div className="bento-grid">
-            <motion.div
-              whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              className="bento-card card-tall"
-              style={{
-                background: "url('/images/outreach-automation.webp') center center / cover no-repeat",
-              }}
-            >
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.3) 50%, rgba(5,5,5,0) 100%)', zIndex: 1 }} />
-              <div className="card-glow" style={{ zIndex: 1 }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
-                <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="bento-icon">{ICONS[t.services.items[2].icon]}</motion.div>
-                <div className="badge-tag">Agents v2.1</div>
-              </div>
-              <div style={{ marginTop: 'auto', position: 'relative', zIndex: 2 }}>
-                <h3 className="bento-title">{t.services.items[2].title}</h3>
-                <p className="bento-desc">{t.services.items[2].desc}</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '20px' }}>
+            <div className="bento-grid">
+              <motion.div
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                className="bento-card card-tall"
+                style={{
+                  background: "url('/images/outreach-automation.webp') center center / cover no-repeat",
+                }}
+              >
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.3) 50%, rgba(5,5,5,0) 100%)', zIndex: 1 }} />
+                <div className="card-glow" style={{ zIndex: 1 }} />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
+                  <motion.div whileHover={{ scale: 1.1, rotate: 5 }} className="bento-icon">{ICONS[t.services.items[2].icon]}</motion.div>
+                  <div className="badge-tag">Agents v2.1</div>
+                </div>
+                <div style={{ marginTop: 'auto', position: 'relative', zIndex: 2 }}>
+                  <h3 className="bento-title">{t.services.items[2].title}</h3>
+                  <p className="bento-desc">{t.services.items[2].desc}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '20px' }}>
+                    <div className="status-dot" />
+                    <span style={{ fontFamily: 'Inter', fontSize: '0.7rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>Active Inbound/Outbound</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -8 }}
+                className="bento-card card-topmid"
+                style={{
+                  background: "url('/images/smart-reporting.webp') center center / cover no-repeat",
+                }}
+              >
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.3) 50%, rgba(5,5,5,0) 100%)', zIndex: 1 }} />
+                <div className="card-glow" style={{ background: 'radial-gradient(circle at top right, rgba(209, 187, 251, 0.1) 0%, transparent 60%)', zIndex: 1 }} />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
+                  <motion.div whileHover={{ scale: 1.1 }} className="bento-icon" style={{ marginBottom: 0 }}>{ICONS[t.services.items[1].icon]}</motion.div>
                   <div className="status-dot" />
-                  <span style={{ fontFamily: 'Inter', fontSize: '0.7rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>Active Inbound/Outbound</span>
                 </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -8 }}
-              className="bento-card card-topmid"
-              style={{
-                background: "url('/images/smart-reporting.webp') center center / cover no-repeat",
-              }}
-            >
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.3) 50%, rgba(5,5,5,0) 100%)', zIndex: 1 }} />
-              <div className="card-glow" style={{ background: 'radial-gradient(circle at top right, rgba(209, 187, 251, 0.1) 0%, transparent 60%)', zIndex: 1 }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
-                <motion.div whileHover={{ scale: 1.1 }} className="bento-icon" style={{ marginBottom: 0 }}>{ICONS[t.services.items[1].icon]}</motion.div>
-                <div className="status-dot" />
-              </div>
-              <div style={{ marginTop: 'auto', position: 'relative', zIndex: 2 }}>
-                <h3 className="bento-title" style={{ fontSize: '1.2rem', marginBottom: '4px' }}>{t.services.items[1].title}</h3>
-                <p className="bento-desc" style={{ fontSize: '0.85rem' }}>{t.services.items[1].desc}</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              className="bento-card card-big"
-            >
-              <div className="card-glow" style={{ width: '200%', height: '200%', opacity: 1 }} />
-              <div className="card-pattern" style={{ opacity: 0.5 }} />
-              <div style={{ position: 'absolute', inset: 0, opacity: 0.05, zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="400" height="400" viewBox="0 0 400 400">
-                  <path d="M0,200 Q100,100 200,200 T400,200" fill="none" stroke="#d1bbfb" strokeWidth="2" />
-                  <path d="M0,220 Q100,120 200,220 T400,220" fill="none" stroke="#d1bbfb" strokeWidth="2" />
-                </svg>
-              </div>
-              <div style={{ position: 'relative', zIndex: 2 }}>
-                <p className="bento-desc" style={{ marginBottom: '12px', fontSize: '0.75rem', letterSpacing: '0.2em', fontWeight: 700, color: '#d1bbfb' }}>CORE PLATFORM</p>
-                <h3 className="bento-title">{t.services.items[0].title}</h3>
-                <p className="bento-desc" style={{ fontSize: '1rem', maxWidth: '360px', margin: '0 auto', opacity: 0.9 }}>
-                  {t.services.items[0].desc}
-                </p>
-                <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '24px' }}>
-                  <div className="badge-tag">Scalable</div>
-                  <div className="badge-tag">Secure</div>
-                  <div className="badge-tag">Real-time</div>
+                <div style={{ marginTop: 'auto', position: 'relative', zIndex: 2 }}>
+                  <h3 className="bento-title" style={{ fontSize: '1.2rem', marginBottom: '4px' }}>{t.services.items[1].title}</h3>
+                  <p className="bento-desc" style={{ fontSize: '0.85rem' }}>{t.services.items[1].desc}</p>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            <motion.div
-              whileHover={{ y: -8 }}
-              className="bento-card card-botmid"
-            >
-              <div className="card-glow" style={{ background: 'radial-gradient(circle at bottom left, rgba(209, 187, 251, 0.1) 0%, transparent 60%)' }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
-                <motion.div whileHover={{ scale: 1.1 }} className="bento-icon" style={{ marginBottom: 0 }}>{ICONS[t.services.items[4].icon]}</motion.div>
-                <div className="badge-tag">Pipes</div>
-              </div>
-              <div style={{ marginTop: 'auto', position: 'relative', zIndex: 2 }}>
-                <h3 className="bento-title" style={{ fontSize: '1.2rem', marginBottom: '4px' }}>{t.services.items[4].title}</h3>
-                <p className="bento-desc" style={{ fontSize: '0.85rem' }}>{t.services.items[4].desc}</p>
-              </div>
-            </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className="bento-card card-big"
+              >
+                <div className="card-glow" style={{ width: '200%', height: '200%', opacity: 1 }} />
+                <div className="card-pattern" style={{ opacity: 0.5 }} />
+                <div style={{ position: 'absolute', inset: 0, opacity: 0.05, zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <svg width="400" height="400" viewBox="0 0 400 400">
+                    <path d="M0,200 Q100,100 200,200 T400,200" fill="none" stroke="#d1bbfb" strokeWidth="2" />
+                    <path d="M0,220 Q100,120 200,220 T400,220" fill="none" stroke="#d1bbfb" strokeWidth="2" />
+                  </svg>
+                </div>
+                <div style={{ position: 'relative', zIndex: 2 }}>
+                  <p className="bento-desc" style={{ marginBottom: '12px', fontSize: '0.75rem', letterSpacing: '0.2em', fontWeight: 700, color: '#d1bbfb' }}>CORE PLATFORM</p>
+                  <h3 className="bento-title">{t.services.items[0].title}</h3>
+                  <p className="bento-desc" style={{ fontSize: '1rem', maxWidth: '360px', margin: '0 auto', opacity: 0.9 }}>
+                    {t.services.items[0].desc}
+                  </p>
+                  <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginTop: '24px' }}>
+                    <div className="badge-tag">Scalable</div>
+                    <div className="badge-tag">Secure</div>
+                    <div className="badge-tag">Real-time</div>
+                  </div>
+                </div>
+              </motion.div>
 
-            <motion.div
-              whileHover={{ x: 10 }}
-              className="bento-card card-wide"
-            >
-              <div className="card-glow" style={{ left: '-50%', width: '100%', height: '100%' }} />
-              <motion.div whileHover={{ scale: 1.1, rotate: -5 }} className="bento-icon" style={{ position: 'relative', zIndex: 2 }}>{ICONS[t.services.items[3].icon]}</motion.div>
-              <div style={{ flex: 1, position: 'relative', zIndex: 2 }}>
-                <h3 className="bento-title" style={{ fontSize: '1.4rem', marginBottom: '4px' }}>{t.services.items[3].title}</h3>
-                <p className="bento-desc">{t.services.items[3].desc}</p>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', opacity: 0.8, position: 'relative', zIndex: 2 }}>
-                <div className="badge-tag">Self-Learning</div>
-                <div className="badge-tag">24/7 Active</div>
-              </div>
-            </motion.div>
+              <motion.div
+                whileHover={{ y: -8 }}
+                className="bento-card card-botmid"
+              >
+                <div className="card-glow" style={{ background: 'radial-gradient(circle at bottom left, rgba(209, 187, 251, 0.1) 0%, transparent 60%)' }} />
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 2 }}>
+                  <motion.div whileHover={{ scale: 1.1 }} className="bento-icon" style={{ marginBottom: 0 }}>{ICONS[t.services.items[4].icon]}</motion.div>
+                  <div className="badge-tag">Pipes</div>
+                </div>
+                <div style={{ marginTop: 'auto', position: 'relative', zIndex: 2 }}>
+                  <h3 className="bento-title" style={{ fontSize: '1.2rem', marginBottom: '4px' }}>{t.services.items[4].title}</h3>
+                  <p className="bento-desc" style={{ fontSize: '0.85rem' }}>{t.services.items[4].desc}</p>
+                </div>
+              </motion.div>
 
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="bento-card card-small1"
-            >
-              <div className="card-pattern" style={{ opacity: 0.2 }} />
-              <h3 className="bento-title" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[5].title}</h3>
-              <p className="bento-desc" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[5].desc}</p>
-            </motion.div>
+              <motion.div
+                whileHover={{ x: 10 }}
+                className="bento-card card-wide"
+              >
+                <div className="card-glow" style={{ left: '-50%', width: '100%', height: '100%' }} />
+                <motion.div whileHover={{ scale: 1.1, rotate: -5 }} className="bento-icon" style={{ position: 'relative', zIndex: 2 }}>{ICONS[t.services.items[3].icon]}</motion.div>
+                <div style={{ flex: 1, position: 'relative', zIndex: 2 }}>
+                  <h3 className="bento-title" style={{ fontSize: '1.4rem', marginBottom: '4px' }}>{t.services.items[3].title}</h3>
+                  <p className="bento-desc">{t.services.items[3].desc}</p>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', opacity: 0.8, position: 'relative', zIndex: 2 }}>
+                  <div className="badge-tag">Self-Learning</div>
+                  <div className="badge-tag">24/7 Active</div>
+                </div>
+              </motion.div>
 
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="bento-card card-small2"
-            >
-              <div className="card-pattern" style={{ opacity: 0.2 }} />
-              <h3 className="bento-title" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[6].title}</h3>
-              <p className="bento-desc" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[6].desc}</p>
-            </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="bento-card card-small1"
+              >
+                <div className="card-pattern" style={{ opacity: 0.2 }} />
+                <h3 className="bento-title" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[5].title}</h3>
+                <p className="bento-desc" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[5].desc}</p>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="bento-card card-small2"
+              >
+                <div className="card-pattern" style={{ opacity: 0.2 }} />
+                <h3 className="bento-title" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[6].title}</h3>
+                <p className="bento-desc" style={{ position: 'relative', zIndex: 2 }}>{t.services.items[6].desc}</p>
+              </motion.div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
       </SectionTransition>
 
       {/* ── Process Section ── */}
       <SectionTransition zIndex={3} enableExitDepth={false} bg="#050505">
-        <ProcessSection lang={lang} />
+        <HowItWorks lang={lang} />
       </SectionTransition>
 
       {/* ── Startup Dreams Section ── */}
       <SectionTransition zIndex={4} bg="#050505">
         <section style={{ backgroundColor: '#050505', padding: '120px 24px', position: 'relative' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
-          {/* Header */}
-          <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-            <p style={{
-              fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.15em',
-              color: '#64748B', textTransform: 'uppercase', marginBottom: '16px'
-            }}>
-              {t.startupDreams.superTitle}
-            </p>
-            <h2 style={{
-              fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(3rem, 5vw, 4rem)',
-              fontWeight: 800, color: '#F8FAFC', marginBottom: '24px', letterSpacing: '-0.02em', lineHeight: 1.1
-            }}>
-              {t.startupDreams.title}
-              <span style={{
-                background: 'linear-gradient(135deg, #d1bbfb, #d1bbfb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block', minWidth: '4ch', textAlign: 'left'
+            {/* Header */}
+            <div style={{ textAlign: 'center', marginBottom: '80px' }}>
+              <p style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.15em',
+                color: '#64748B', textTransform: 'uppercase', marginBottom: '16px'
               }}>
-                {dreamText}<span style={{ opacity: 0.7, animation: 'blink 1s step-start infinite' }}>|</span>
-              </span>
-            </h2>
-            <p style={{
-              fontFamily: "'Inter', sans-serif", fontSize: '1.15rem', color: '#94A3B8',
-              maxWidth: '600px', margin: '0 auto', lineHeight: 1.6
-            }}>
-              {t.startupDreams.sub}
-            </p>
-          </div>
+                {t.startupDreams.superTitle}
+              </p>
+              <h2 style={{
+                fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(3rem, 5vw, 4rem)',
+                fontWeight: 800, color: '#F8FAFC', marginBottom: '24px', letterSpacing: '-0.02em', lineHeight: 1.1
+              }}>
+                {t.startupDreams.title}
+                <span style={{
+                  background: 'linear-gradient(135deg, #d1bbfb, #d1bbfb)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block', minWidth: '4ch', textAlign: 'left'
+                }}>
+                  {dreamText}<span style={{ opacity: 0.7, animation: 'blink 1s step-start infinite' }}>|</span>
+                </span>
+              </h2>
+              <p style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '1.15rem', color: '#94A3B8',
+                maxWidth: '600px', margin: '0 auto', lineHeight: 1.6
+              }}>
+                {t.startupDreams.sub}
+              </p>
+            </div>
 
-          <div className="services-stack" style={{ maxWidth: '1180px', margin: '0 auto 60px' }}>
-            {startupStackCards.map((card, idx) => (
-              <article
-                key={card.title}
-                className="service-stack-card"
-                style={{
-                  top: `${96 + idx * 64}px`,
-                  background: card.tint,
-                }}
-              >
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  width="800"
-                  height="533"
-                  className="service-stack-card-img"
-                />
-                <div className="service-stack-card-inner">
-                  <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(180deg, rgba(5,5,5,0.08) 0%, rgba(5,5,5,0.04) 22%, rgba(5,5,5,0.54) 72%, rgba(5,5,5,0.76) 100%)',
-                    zIndex: -1
-                  }} />
-                  <div style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '32px',
-                    flex: 1
-                  }}>
-                    <div className="service-stack-meta">
-                      <span className="service-stack-number">{String(idx + 1).padStart(2, '0')}</span>
-                      <span className="service-stack-theme-text">{card.theme}</span>
-                    </div>
-
+            <div className="services-stack" style={{ maxWidth: '1180px', margin: '0 auto 60px' }}>
+              {startupStackCards.map((card, idx) => (
+                <article
+                  key={card.title}
+                  className="service-stack-card"
+                  style={{
+                    top: `${96 + idx * 64}px`,
+                    background: card.tint,
+                  }}
+                >
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    width="800"
+                    height="533"
+                    className="service-stack-card-img"
+                  />
+                  <div className="service-stack-card-inner">
+                    <div style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'linear-gradient(180deg, rgba(5,5,5,0.08) 0%, rgba(5,5,5,0.04) 22%, rgba(5,5,5,0.54) 72%, rgba(5,5,5,0.76) 100%)',
+                      zIndex: -1
+                    }} />
                     <div style={{
                       display: 'flex',
                       flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'flex-end',
-                      textAlign: 'center',
-                      gap: '24px',
-                      flex: 1,
-                      paddingBottom: '8px'
+                      justifyContent: 'space-between',
+                      gap: '32px',
+                      flex: 1
                     }}>
-                      <div className="service-stack-badges" style={{ justifyContent: 'center', margin: 0 }}>
-                        {card.badges.map(badge => (
-                          <span key={badge} className="service-stack-badge">{badge}</span>
-                        ))}
+                      <div className="service-stack-meta">
+                        <span className="service-stack-number">{String(idx + 1).padStart(2, '0')}</span>
+                        <span className="service-stack-theme-text">{card.theme}</span>
                       </div>
 
-                      <button
-                        onClick={() => window.dispatchEvent(new CustomEvent('open-booking'))}
-                        className="service-stack-link"
-                        style={{ alignSelf: 'center', border: 'none', cursor: 'pointer' }}
-                      >
-                        {lang === 'nl' ? 'Plan nu een gesprek' : 'Book a call now'}
-                        <span aria-hidden="true" style={{ marginLeft: '6px' }}>→</span>
-                      </button>
+                      <div style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'flex-end',
+                        textAlign: 'center',
+                        gap: '24px',
+                        flex: 1,
+                        paddingBottom: '8px'
+                      }}>
+                        <div className="service-stack-badges" style={{ justifyContent: 'center', margin: 0 }}>
+                          {card.badges.map(badge => (
+                            <span key={badge} className="service-stack-badge">{badge}</span>
+                          ))}
+                        </div>
+
+                        <button
+                          onClick={() => window.dispatchEvent(new CustomEvent('open-booking'))}
+                          className="service-stack-link"
+                          style={{ alignSelf: 'center', border: 'none', cursor: 'pointer' }}
+                        >
+                          {lang === 'nl' ? 'Plan nu een gesprek' : 'Book a call now'}
+                          <span aria-hidden="true" style={{ marginLeft: '6px' }}>→</span>
+                        </button>
+                      </div>
                     </div>
+
+                    {/* Logo watermark — bottom-right */}
+                    <img
+                      src="/images/logo.webp"
+                      alt=""
+                      width="72"
+                      height="72"
+                      aria-hidden="true"
+                      className="service-stack-logo-watermark"
+                    />
                   </div>
-
-                  {/* Logo watermark — bottom-right */}
-                  <img
-                    src="/images/logo.webp"
-                    alt=""
-                    width="72"
-                    height="72"
-                    aria-hidden="true"
-                    className="service-stack-logo-watermark"
-                  />
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
 
 
-      </section>
+        </section>
       </SectionTransition>
 
       {/* ── Case Studies Carousel (Hidden for now) ── */}
@@ -1625,12 +1626,12 @@ export default function Home({ lang = 'en' }) {
       </section>
 
       {/* ── FAQ ── */}
-      <SectionTransition zIndex={5} bg="#050505">
+      <SectionTransition zIndex={6} bg="#050505">
         <FAQ lang={lang} />
       </SectionTransition>
 
       {/* ── Booking CTA ── */}
-      <SectionTransition zIndex={6} id="booking" bg="#050505">
+      <SectionTransition zIndex={7} enableExitDepth={false} id="booking" bg="#050505">
         <section id="booking" style={{ padding: '96px 16px', position: 'relative', overflow: 'hidden' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>
             <div style={{
@@ -1693,24 +1694,6 @@ export default function Home({ lang = 'en' }) {
 
               {/* Content Container */}
               <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', margin: '0 auto' }}>
-                <span style={{
-                  display: 'inline-block',
-                  padding: '6px 18px',
-                  borderRadius: '50px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  backdropFilter: 'blur(8px)',
-                  WebkitBackdropFilter: 'blur(8px)',
-                  color: 'rgba(255, 255, 255, 0.75)',
-                  fontSize: '0.8rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  marginBottom: '28px',
-                  border: '1px solid rgba(255, 255, 255, 0.08)'
-                }}>
-                  {lang === 'nl' ? 'BEPERKTE CAPACITEIT' : 'Limited Monthly Spots'}
-                </span>
-
                 <h2 style={{
                   fontFamily: "'Bebas Neue', 'Space Grotesk', sans-serif",
                   fontSize: 'clamp(2.5rem, 6.5vw, 4.8rem)',

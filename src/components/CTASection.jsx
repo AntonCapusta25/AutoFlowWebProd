@@ -66,24 +66,6 @@ export default function CTASection({ lang = 'en' }) {
 
           {/* Content Container */}
           <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', margin: '0 auto' }}>
-            <span style={{
-              display: 'inline-block',
-              padding: '6px 18px',
-              borderRadius: '50px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              backdropFilter: 'blur(8px)',
-              WebkitBackdropFilter: 'blur(8px)',
-              color: 'rgba(255, 255, 255, 0.75)',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              marginBottom: '28px',
-              border: '1px solid rgba(255, 255, 255, 0.08)'
-            }}>
-              {lang === 'nl' ? 'BEPERKTE CAPACITEIT' : 'Limited Monthly Spots'}
-            </span>
-            
             <h2 style={{
               fontFamily: "'Bebas Neue', 'Space Grotesk', sans-serif",
               fontSize: 'clamp(2.5rem, 6.5vw, 4.8rem)',

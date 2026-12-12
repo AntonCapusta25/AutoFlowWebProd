@@ -29,7 +29,7 @@ export default function Portfolio({ lang = 'en' }) {
       const stats = isNl && proj.statsNL ? proj.statsNL : proj.stats
       const stat = stats?.[si]
       if (!stat) return null
-      return { value: stat.value, label: stat.label, client: proj.client }
+      return { value: stat.value, label: stat.label, client: proj.client, slug: proj.slug }
     })
     .filter(Boolean)
 
@@ -123,6 +123,15 @@ export default function Portfolio({ lang = 'en' }) {
           display: grid;
           gap: 10px;
           align-content: start;
+          text-decoration: none;
+          color: inherit;
+          transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .af-metric:hover {
+          background: rgba(213, 195, 243, 0.05);
+        }
+        .af-metric:hover .af-metric__c {
+          color: #d5c3f3;
         }
         .af-metric__v {
           font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
@@ -314,23 +323,17 @@ export default function Portfolio({ lang = 'en' }) {
         <div className="af-work-wrap">
           <div className="af-metrics">
             {metricPicks.map((m, i) => (
-              <div className="af-metric" key={i}>
-                <div className="af-metric__v">
-                  {m.value}
-                  <sup>{i + 1}</sup>
-                </div>
+              <Link
+                className="af-metric"
+                key={i}
+                to={isNl ? `/nl/projects/${m.slug}` : `/projects/${m.slug}`}
+              >
+                <div className="af-metric__v">{m.value}</div>
                 <div className="af-metric__l">{m.label}</div>
-                <div className="af-metric__c">{m.client}</div>
-              </div>
+                <div className="af-metric__c">{m.client} →</div>
+              </Link>
             ))}
           </div>
-          <p className="af-metrics__note">
-            {metricPicks.map((m, i) => (
-              <span key={i}>
-                <sup>{i + 1}</sup> {m.client}.{' '}
-              </span>
-            ))}
-          </p>
         </div>
       </section>
 

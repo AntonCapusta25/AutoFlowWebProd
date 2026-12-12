@@ -158,7 +158,7 @@ export default function Hero({ lang = 'en' }) {
       <style>{`
         .hero-section {
           min-height: 100vh;
-          padding-top: 160px;
+          padding-top: clamp(100px, 11vh, 130px);
         }
         .hero-title {
           font-size: clamp(3rem, 6vw, 4.5rem);
@@ -420,7 +420,7 @@ export default function Hero({ lang = 'en' }) {
 
 
       {/* ── Partners strip (Integrated into Hero bottom) ── */}
-      <div className="logos-section" style={{ paddingTop: '20px', paddingBottom: '30px', background: 'transparent' }}>
+      <div className="logos-section" style={{ paddingTop: '12px', paddingBottom: '28px', background: 'transparent' }}>
         <div className="logos-label" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>{t.logosLabel}</div>
         <div className="logos-track-container">
           <div className="logos-track">

@@ -15,7 +15,7 @@ export default function ClientTestimonials({ lang = 'en' }) {
     setIsOpen(true)
     if (!modal.open) modal.showModal()
     mv.currentTime = 0
-    mv.play().catch(() => {})
+    mv.play().catch(() => { })
   }
 
   const closeVideo = () => {
@@ -30,15 +30,15 @@ export default function ClientTestimonials({ lang = 'en' }) {
 
   const metrics = isNl
     ? [
-        { value: '€45K+', label: 'Bespaard per jaar' },
-        { value: '1,000+', label: 'Uren bespaard' },
-        { value: '5×', label: 'Snellere expansie' },
-      ]
+      { value: '€45K+', label: 'Bespaard per jaar' },
+      { value: '1,000+', label: 'Uren bespaard' },
+      { value: '5×', label: 'Snellere expansie' },
+    ]
     : [
-        { value: '€45K+', label: 'Saved per year' },
-        { value: '1,000+', label: 'Hours saved' },
-        { value: '5×', label: 'Faster expansion' },
-      ]
+      { value: '€45K+', label: 'Saved per year' },
+      { value: '1,000+', label: 'Hours saved' },
+      { value: '5×', label: 'Faster expansion' },
+    ]
 
   return (
     <section className="af-testimonials-section" id="testimonials">
@@ -159,7 +159,7 @@ export default function ClientTestimonials({ lang = 'en' }) {
           letter-spacing: 0.005em;
           color: #ffffff;
           text-transform: uppercase;
-          margin: 28px 0 0;
+          margin: 0;
         }
         .af-story__quote .hl {
           color: #d5c3f3;
@@ -349,9 +349,6 @@ export default function ClientTestimonials({ lang = 'en' }) {
           </button>
 
           <div>
-            <div className="af-story__fig">
-              <b>{isNl ? 'OP CAMERA' : 'ON CAMERA'}</b> {isNl ? 'Testimonials' : 'Testimonials'}
-            </div>
             <p className="af-story__quote">
               {isNl ? (
                 <>
