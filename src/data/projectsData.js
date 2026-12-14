@@ -102,15 +102,18 @@ export const PROJECTS = [
     tools: ['Custom CRM', 'Automated Invoicing', 'Booking Sync', 'Webhook Pipelines'],
     content: [
       { type: 'heading', level: 2, text: 'The Challenge: Operational Overhead Slowing Growth' },
-      { type: 'paragraph', text: "Was 'm Wel needed a streamlined operational backbone. Client bookings, follow-ups, and invoicing were handled manually across disconnected tools, costing hours of admin every week." },
+      { type: 'paragraph', text: "Was 'm Wel needed a streamlined operational backbone. Client bookings, job notes, follow-ups, and invoicing were handled manually across disconnected spreadsheets and chat threads, costing hours of admin every week." },
+      { type: 'paragraph', text: 'Every new customer request required manual copy-pasting between intake messages, calendar slots, and accounting—creating bottlenecks whenever order volume spiked and leaving little time to focus on scaling the business.' },
       { type: 'heading', level: 2, text: 'The Solution: One Connected Booking-to-Invoice Pipeline' },
-      { type: 'paragraph', text: 'We engineered a custom workflow connecting incoming bookings directly to client records, status tracking, and automated invoice generation—removing repetitive data entry completely.' },
+      { type: 'paragraph', text: 'We engineered a custom workflow connecting incoming bookings directly to client records, job status tracking, and automated invoice generation—removing repetitive data entry completely.' },
       { type: 'list', items: [
-        '<strong>Booking Capture:</strong> Structured intake flowing straight into the CRM without copy-pasting.',
-        '<strong>Client & Job Tracking:</strong> Clear status pipeline from request to completed service.',
-        '<strong>Automated Invoicing:</strong> Invoices triggered automatically once a job is marked complete.'
+        '<strong>Structured Booking Capture:</strong> Incoming requests flow straight into the CRM with validated customer details, service selection, and preferred time slots.',
+        '<strong>Live Job & Status Pipeline:</strong> A single operational view tracks every appointment from initial inquiry through scheduling, execution, and completion.',
+        '<strong>Automated Invoicing & Follow-Up:</strong> As soon as a job is marked complete, the system generates and dispatches the invoice and triggers post-service follow-up.',
+        '<strong>Zero Double-Entry:</strong> Customer history, notes, and billing records stay synchronized in one place.'
       ]},
-      { type: 'testimonial', quote: 'Sasha Nicolaas shared his experience working with AutoFlow Studio in our client video testimonial.', author: "Sasha Nicolaas, Was 'm Wel" }
+      { type: 'box', title: 'Operational Result', content: 'Delivered in 4 weeks from discovery to daily production use, eliminating manual spreadsheet admin and giving the founder 24/7 automated booking and billing.' },
+      { type: 'testimonial', quote: "Meanwhile I can just relax… while they handle all of it for me.", author: "Sasha Nicolaas, Owner of Was 'm Wel" }
     ],
     titleNL: "Was 'm Wel: Boeking-, CRM- & Facturatie-automatisering",
     subtitleNL: 'Hoe we handmatige spreadsheets, losse planning en factuuradministratie vervingen door één geautomatiseerde pipeline.',
@@ -128,9 +131,17 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'De Uitdaging: Administratie die Groei Vertraagt' },
-      { type: 'paragraph', text: "Was 'm Wel had behoefte aan één centrale operationele ruggengraat. Boekingen, opvolging en facturatie kostten wekelijks uren aan handmatig overtypen." },
+      { type: 'paragraph', text: "Was 'm Wel had behoefte aan één centrale operationele ruggengraat. Boekingen, klantnotities, opvolging en facturatie kostten wekelijks uren aan handmatig overtypen tussen losse spreadsheets en chatgesprekken." },
+      { type: 'paragraph', text: 'Elke nieuwe aanvraag moest handmatig worden overgezet naar de planning en administratie, wat bij drukte direct voor vertraging zorgde.' },
       { type: 'heading', level: 2, text: 'De Oplossing: Eén Gekoppelde Pipeline' },
-      { type: 'paragraph', text: 'We bouwden een maatwerk workflow die boekingen direct koppelt aan klantprofielen, jobstatussen en automatische facturatie.' }
+      { type: 'paragraph', text: 'We bouwden een maatwerk workflow die boekingen direct koppelt aan klantprofielen, jobstatussen en automatische facturatie — zonder handmatig dubbel werk.' },
+      { type: 'list', items: [
+        '<strong>Gestructureerde Intake:</strong> Aanvragen stromen direct door naar het CRM met alle benodigde klant- en opdrachtgegevens.',
+        '<strong>Live Planning & Status:</strong> Eén overzichtelijk bord volgt elke opdracht van aanvraag tot afronding.',
+        '<strong>Automatische Facturatie:</strong> Zodra een opdracht is afgerond wordt de factuur automatisch gegenereerd en verstuurd.'
+      ]},
+      { type: 'box', title: 'Resultaat in Productie', content: 'In 4 weken opgeleverd en direct in gebruik genomen: 100% geautomatiseerde boeking-tot-factuur flow en nul handmatige administratie.' },
+      { type: 'testimonial', quote: 'Ik kan ondertussen gewoon lekker chillen… terwijl hun dat voor mij doen.', author: "Sasha Nicolaas, Eigenaar Was 'm Wel" }
     ]
   },
   {
@@ -158,12 +169,17 @@ export const PROJECTS = [
     content: [
       { type: 'heading', level: 2, text: 'Thuisbezorgd-Scale Multi-Surface Engineering' },
       { type: 'paragraph', text: 'Homemade is a full multi-sided food-delivery marketplace connecting diners, independent home chefs, corporate catering clients, and operations admins in real time across iOS, Android, and web.' },
+      { type: 'paragraph', text: 'Unlike simple single-vendor storefronts, a multi-sided food marketplace has to coordinate live kitchen availability, per-dish prep windows, multi-chef cart rules, payout splits, corporate invoicing, and instant notifications across every device simultaneously.' },
+      { type: 'heading', level: 2, text: 'Platform Architecture & Core Surfaces' },
       { type: 'list', items: [
-        '<strong>Core Marketplace API:</strong> High-reliability backend handling live menus, order routing, payouts, and security rules.',
-        '<strong>Merchant & Admin Portal:</strong> Unified command center wrapped for both web and native mobile devices with automated E2E testing.',
-        '<strong>Consumer Mobile Apps:</strong> Native iOS and Android ordering apps shipped to TestFlight and Google Play.',
-        '<strong>Growth Verticals:</strong> Dedicated B2B catering portal, recurring meal subscriptions, and automated chef onboarding.'
-      ]}
+        '<strong>Core Marketplace API:</strong> High-reliability Java REST backend handling live menus, order routing, delivery zones, chef payouts, and role-based security rules.',
+        '<strong>Merchant & Admin Portal:</strong> Unified command center wrapped for both web and native mobile devices, backed by automated end-to-end test suites.',
+        '<strong>Consumer Mobile Apps:</strong> Native iOS and Android ordering apps shipped to TestFlight and Google Play with real-time order tracking.',
+        '<strong>Growth Verticals:</strong> Dedicated B2B catering portal, recurring meal subscriptions, and automated chef onboarding workflows.'
+      ]},
+      { type: 'heading', level: 2, text: 'Operational Impact' },
+      { type: 'paragraph', text: 'By owning the full software stack across backend, web, and mobile, Homemade scaled across 18+ integrated modules without off-the-shelf marketplace lock-in—making chef onboarding 5× faster and keeping kitchen-to-customer order sync real time.' },
+      { type: 'box', title: 'Full-Stack Ownership', content: '3 live consumer platforms (iOS, Android, Web) and 4 specialized portals operating on one unified API.' }
     ],
     titleNL: 'Homemade Full-Stack Marktplaats (Thuisbezorgd-Schaal)',
     subtitleNL: 'Compleet multi-sided bezorgplatform over web, iOS, Android, merchant-portalen, B2B-catering en maaltijdabonnementen.',
@@ -181,7 +197,16 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Multi-Surface Engineering op Thuisbezorgd-Schaal' },
-      { type: 'paragraph', text: 'Homemade is een compleet bezorgplatform dat consumenten, zelfstandige chefs, zakelijke cateringklanten en operations admins realtime verbindt via iOS, Android en web.' }
+      { type: 'paragraph', text: 'Homemade is een compleet bezorgplatform dat consumenten, zelfstandige chefs, zakelijke cateringklanten en operations admins realtime verbindt via iOS, Android en web.' },
+      { type: 'paragraph', text: 'Een multi-sided food-marktplaats moet live menukaarten, bereidingstijden, bezorgzones, uitbetalingen aan chefs en zakelijke cateringorders naadloos op elkaar afstemmen.' },
+      { type: 'heading', level: 2, text: 'Architectuur & Kernmodules' },
+      { type: 'list', items: [
+        '<strong>Core Marketplace API:</strong> Robuuste Java REST-backend voor live menu’s, orderrouting, uitbetalingen en toegangsrechten.',
+        '<strong>Merchant & Admin Portaal:</strong> Centraal commandocentrum voor chefs en operations, ondersteund door geautomatiseerde E2E-tests.',
+        '<strong>Consumentenapps:</strong> Native iOS- en Android-apps gepubliceerd via TestFlight en Google Play met realtime ordertracking.',
+        '<strong>Groei-verticals:</strong> Eigen B2B-cateringportaal, terugkerende maaltijdabonnementen en geautomatiseerde chef-onboarding.'
+      ]},
+      { type: 'box', title: 'Volledig Eigendom', content: '3 live consumentenplatformen (iOS, Android, Web) en 4 portalen gekoppeld aan één schaalbare API, met 5× snellere expansie.' }
     ]
   },
   {
@@ -208,12 +233,16 @@ export const PROJECTS = [
     tools: ['Python', 'Flask Web UI', '24 EU Scrapers', 'Stealth Anti-Bot', 'Concurrent Polling'],
     content: [
       { type: 'heading', level: 2, text: 'Beating Anti-Bot Defenses Across 24 European Car Marketplaces' },
-      { type: 'paragraph', text: 'Built for rare-car collectors and automotive buyers, this monitoring engine runs 24 dedicated scrapers in parallel across Europe—including AutoScout24.nl, AutoScout24.de, Mobile.de, and regional European portals—sending instant desktop and email alerts the moment a matching vehicle appears.' },
+      { type: 'paragraph', text: 'High-demand collector cars and under-priced fleet vehicles often sell within minutes of being listed. Manually refreshing dozens of regional European portals is impossible—and standard scrapers get blocked immediately by Akamai and strict anti-bot defenses.' },
+      { type: 'paragraph', text: 'We engineered a concurrent Python monitoring engine that runs 24 dedicated scrapers in parallel across Europe—covering AutoScout24.nl, AutoScout24.de, Mobile.de, and regional European marketplaces—delivering instant alerts the second a matching vehicle appears.' },
+      { type: 'heading', level: 2, text: 'Engine Architecture' },
       { type: 'list', items: [
-        '<strong>24 European Scrapers:</strong> Modular concurrent architecture polling 24 European listing sources in parallel.',
-        '<strong>Smart Deduplication:</strong> Tracks every seen vehicle ID so buyers only get alerted on genuinely new postings or price drops.',
-        '<strong>Live Web Dashboard + Alerts:</strong> Configurable search criteria (make, model, price, year) with instant desktop and email notifications.'
-      ]}
+        '<strong>24 Parallel European Scrapers:</strong> Modular concurrent architecture polling 24 European listing sources 24/7 with resilient retry logic.',
+        '<strong>Stealth Anti-Bot Bypass:</strong> Built to navigate Akamai and rate-limiting protections reliably without dropping coverage.',
+        '<strong>Smart Listing Deduplication:</strong> Tracks every seen vehicle ID and price history so buyers only get alerted on genuinely new postings or price drops—zero duplicate noise.',
+        '<strong>Live Flask Web Dashboard & Instant Alerts:</strong> Configurable search criteria (make, model, price ceiling, year, mileage) with immediate desktop and email notifications.'
+      ]},
+      { type: 'box', title: 'Speed Advantage', content: '24 European markets monitored continuously in real time with zero duplicate alerts—giving buyers first-mover advantage before listings hit aggregators.' }
     ],
     titleNL: 'Car Listing Monitor — 24-Scraper Pan-Europese Engine',
     subtitleNL: 'Parallelle monitoring-engine met 24 scrapers door heel Europa die anti-bot protectie omzeilt voor directe meldingen.',
@@ -231,7 +260,16 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: '24 Europese Automarktplaatsen Realtime Monitoren' },
-      { type: 'paragraph', text: 'Deze engine draait 24 dedicated scrapers parallel door heel Europa om Akamai anti-bot protectie te passeren, met slimme deduplicatie en directe desktop/e-mailalerts.' }
+      { type: 'paragraph', text: 'Zeldzame collectors cars en scherp geprijsde voertuigen zijn vaak binnen enkele minuten verkocht. Handmatig tientallen portals verversen is onmogelijk en standaard scrapers worden direct geblokkeerd door Akamai.' },
+      { type: 'paragraph', text: 'Deze concurrent Python-engine draait 24 dedicated scrapers parallel door heel Europa — waaronder AutoScout24.nl, AutoScout24.de en Mobile.de — en stuurt directe meldingen zodra een passend voertuig online komt.' },
+      { type: 'heading', level: 2, text: 'Technische Architectuur' },
+      { type: 'list', items: [
+        '<strong>24 Parallelle Europese Scrapers:</strong> Modulaire engine die 24 bronnen 24/7 gelijktijdig scant.',
+        '<strong>Stealth Anti-Bot Bypass:</strong> Ontworpen om Akamai en rate-limiting betrouwbaar te passeren.',
+        '<strong>Slimme Deduplicatie:</strong> Houdt elk voertuig-ID en prijsverloop bij zodat je alleen nieuwe aanbiedingen of prijsdalingen ontvangt.',
+        '<strong>Live Webdashboard & Directe Alerts:</strong> Instelbare zoekfilters met directe desktop- en e-mailnotificaties.'
+      ]},
+      { type: 'box', title: 'Snelheidsvoordeel', content: '24 Europese automarkten 24/7 realtime in de gaten gehouden met nul dubbele meldingen.' }
     ]
   },
   {
@@ -258,7 +296,16 @@ export const PROJECTS = [
     tools: ['Kotlin', 'Android SDK', 'Sunmi POS Hardware', 'Google Play Console', 'REST API'],
     content: [
       { type: 'heading', level: 2, text: 'Native Kotlin Engineered for Physical POS Hardware' },
-      { type: 'paragraph', text: 'Engineered natively in Kotlin for Sunmi POS terminals, this app locks physical in-store hardware directly to Spoonful ordering and merchant workflows with real-time backend synchronization.' }
+      { type: 'paragraph', text: 'Web wrappers break down on physical store counters: tabs get closed, browsers lose focus, and staff accidentally exit the ordering interface during rush hours. Spoonful needed rock-solid native software running directly on dedicated Sunmi Android POS terminals.' },
+      { type: 'paragraph', text: 'We engineered the POS terminal application natively in Kotlin alongside the Google Play customer ordering app, ensuring instant startup, kiosk screen-lock stability, and real-time synchronization with backend kitchen and receipt workflows.' },
+      { type: 'heading', level: 2, text: 'Engineering Highlights' },
+      { type: 'list', items: [
+        '<strong>Native Kotlin & Android SDK:</strong> Built directly for Sunmi POS hardware with predictable memory usage and zero browser overhead.',
+        '<strong>Dedicated Kiosk Screen-Lock:</strong> Locks physical terminals strictly to the Spoonful application so counters stay operational all day.',
+        '<strong>Real-Time Order & Kitchen Sync:</strong> Instant REST API synchronization between customer orders, merchant terminals, and receipt flows.',
+        '<strong>Google Play Release Pipeline:</strong> Managed internal testing and production tracks via Google Play Console for smooth multi-device rollouts.'
+      ]},
+      { type: 'box', title: 'Production Hardware Rollout', content: 'Native Kotlin POS + Google Play customer app running live on dedicated Sunmi terminals with zero browser fragility.' }
     ],
     titleNL: 'Spoonful POS & Android Ecosysteem (Sunmi Hardware)',
     subtitleNL: 'Native Kotlin Android POS-terminalapp en Google Play klantenapp gebouwd voor fysieke Sunmi POS-terminals.',
@@ -276,7 +323,15 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Native Kotlin voor Fysieke POS Hardware' },
-      { type: 'paragraph', text: 'Gebouwd in Kotlin om fysieke Sunmi POS-terminals om te zetten in stabiele, vergrendelde bestel- en merchantstations.' }
+      { type: 'paragraph', text: 'Webwrappers zijn te kwetsbaar op fysieke toonbanken tijdens piekuren. Voor Spoonful ontwikkelden we een native Kotlin Android-app speciaal voor Sunmi POS-terminals, gecombineerd met de consumentenapp in Google Play.' },
+      { type: 'heading', level: 2, text: 'Belangrijkste Onderdelen' },
+      { type: 'list', items: [
+        '<strong>Native Kotlin & Android SDK:</strong> Specifiek geoptimaliseerd voor Sunmi hardware zonder browser-overhead.',
+        '<strong>Kiosk Screen-Lock:</strong> Vergrendelt de terminal direct op de Spoonful-omgeving zodat personeel de app niet per ongeluk verlaat.',
+        '<strong>Realtime Keuken- & Bonflow:</strong> Directe REST API-koppeling tussen klantbestellingen en in-store terminals.',
+        '<strong>Google Play Distributie:</strong> Interne test- en productiereleases via Google Play Console.'
+      ]},
+      { type: 'box', title: 'Hardware in Productie', content: 'Betrouwbare native Android POS- en klantenapps die dagelijks draaien op fysieke Sunmi-terminals.' }
     ]
   },
   {
@@ -303,7 +358,16 @@ export const PROJECTS = [
     tools: ['React', 'TypeScript', 'Admin Portal', 'Automated Email API'],
     content: [
       { type: 'heading', level: 2, text: 'Complete Digital Platform for a Modern Driving School' },
-      { type: 'paragraph', text: 'Built from scratch for Rijschool Teez, the platform unifies lesson packages, vehicle showcase, FAQ, online student registration, automated email notifications, and an internal admin portal in one fast web experience.' }
+      { type: 'paragraph', text: 'Static brochure websites force prospective students to call or wait for manual WhatsApp replies just to check package pricing or book an intake lesson. Rijschool Teez wanted a fast, self-service digital platform that converts visitors 24/7 while keeping back-office admin organized.' },
+      { type: 'paragraph', text: 'Built from scratch with React and TypeScript, the platform unifies lesson packages, vehicle showcase, structured FAQ, live student registration, automated email notifications, and an internal admin portal in one cohesive web application.' },
+      { type: 'heading', level: 2, text: 'Core Capabilities' },
+      { type: 'list', items: [
+        '<strong>24/7 Self-Service Student Intake:</strong> Prospective students compare transparent lesson packages and submit their registration directly online.',
+        '<strong>Instant Automated Email Confirmations:</strong> Every signup triggers immediate transactional confirmation emails to both the student and the instructor team.',
+        '<strong>Centralized Admin Portal:</strong> Dedicated internal dashboard to review incoming leads, package selections, and student onboarding status.',
+        '<strong>100% Owned Stack:</strong> Zero recurring SaaS booking fees or third-party widget branding.'
+      ]},
+      { type: 'box', title: 'Business Impact', content: '24/7 automated student onboarding, instant email confirmations, and a single centralized admin portal with zero monthly SaaS booking fees.' }
     ],
     titleNL: 'Rijschool Teez — Full-Stack Rijschool Platform',
     subtitleNL: 'Maatwerk leerlingregistratie, lesauto-overzicht, transparante pakketten, adminportaal en directe automatische bevestigingen.',
@@ -321,7 +385,15 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Compleet Digitaal Platform voor Rijschool Teez' },
-      { type: 'paragraph', text: 'Gebouwd op maat voor Rijschool Teez met online inschrijvingen, prijspakketten, een intern adminportaal en directe automatische e-mailbevestiging.' }
+      { type: 'paragraph', text: 'Statische websites dwingen nieuwe leerlingen om te bellen of te wachten op appjes voor eenvoudige vragen over lespakketten en proeflessen. Rijschool Teez wilde een snel self-service platform dat 24/7 aanmeldingen verwerkt en direct overzicht geeft in het adminportaal.' },
+      { type: 'heading', level: 2, text: 'Belangrijkste Functionaliteiten' },
+      { type: 'list', items: [
+        '<strong>24/7 Online Leerlingregistratie:</strong> Leerlingen vergelijken transparante lespakketten, bekijken de lesauto’s en schrijven zich direct in.',
+        '<strong>Directe Automatische Bevestiging:</strong> Elke inschrijving verstuurt automatisch een bevestigingsmail naar zowel de leerling als de rijschool.',
+        '<strong>Centraal Adminportaal:</strong> Eén intern dashboard om alle aanmeldingen en gekozen pakketten te beheren.',
+        '<strong>100% Eigen Platform:</strong> Geen maandelijkse kosten voor externe boekingstools.'
+      ]},
+      { type: 'box', title: 'Resultaat', content: '24/7 zelfstandige leerling-intake, directe e-mailbevestiging en volledig eigendom over de volledige codebase.' }
     ]
   },
   {
@@ -348,7 +420,16 @@ export const PROJECTS = [
     tools: ['Custom CRM', 'Role-Based Access', 'Calendar Sync', 'Serverless APIs'],
     content: [
       { type: 'heading', level: 2, text: 'Production CRMs Built for Real Operational Speed' },
-      { type: 'paragraph', text: 'Instead of forcing teams into rigid templates, we engineered and deployed multiple custom production CRMs—covering B2B sales pipelines, merchant/partner onboarding, and integrated calendar scheduling—all owned outright with zero per-seat fees.' }
+      { type: 'paragraph', text: 'Growing B2B and food-tech teams consistently hit the same wall with off-the-shelf SaaS CRMs: bloated interfaces, rigid pipeline stages that do not match real-world workflows, and escalating per-seat pricing every time a new team member joins.' },
+      { type: 'paragraph', text: 'Instead of forcing teams into generic templates, we engineered and deployed multiple custom production CRMs—covering B2B sales pipelines, merchant/partner onboarding, revenue tracking, and integrated calendar scheduling—all owned outright with €0/user seat fees.' },
+      { type: 'heading', level: 2, text: 'Shared Engineering Foundation' },
+      { type: 'list', items: [
+        '<strong>4 Operational Views:</strong> Switch seamlessly between Kanban deal boards, sortable tables, team calendars, and task queues.',
+        '<strong>Role-Based Access & Team Sync:</strong> Granular permissions for sales reps, account managers, and admins with real-time updates across the team.',
+        '<strong>Custom Onboarding & Follow-Up Flows:</strong> Tailored deal stages, automated reminders, and webhook triggers built around each company’s exact sales cycle.',
+        '<strong>Zero Per-Seat Tax:</strong> Host the entire system for your whole organization without paying per-user SaaS markups.'
+      ]},
+      { type: 'box', title: 'Owned Infrastructure', content: '€0/user seat fees, 4 live operational views, and 100% pipeline fit engineered around how each team actually works.' }
     ],
     titleNL: 'Maatwerk B2B & Partner CRM Suite',
     subtitleNL: 'Meerdere op maat gebouwde CRM-systemen in productie voor partnerpipelines, omzettracking en teamplanning — zonder per-seat kosten.',
@@ -366,7 +447,15 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Productie-CRM’s Gebouwd voor Echte Snelheid' },
-      { type: 'paragraph', text: 'In plaats van teams in vaste sjablonen te dwingen, bouwden we meerdere maatwerk CRM-systemen voor salespipelines, partner-onboarding en planning — volledig in eigen beheer.' }
+      { type: 'paragraph', text: 'Groeiende B2B- en food-tech teams lopen bij standaard SaaS-CRM’s tegen hetzelfde probleem aan: trage interfaces, vaste pipelines die niet aansluiten op de praktijk en oplopende licentiekosten per extra medewerker.' },
+      { type: 'heading', level: 2, text: 'Op Maat Gebouwd voor Ieder Team' },
+      { type: 'list', items: [
+        '<strong>4 Operationele Weergaven:</strong> Schakel direct tussen Kanban-borden, tabellen, teamkalenders en takenlijsten.',
+        '<strong>Rolgebaseerde Toegang & Realtime Sync:</strong> Directe synchronisatie tussen sales, onboarding en operations.',
+        '<strong>Eigen Proces & Automatiseringen:</strong> Exacte salesfasen, herinneringen en webhooks op maat.',
+        '<strong>€0 Per-Seat Kosten:</strong> Het hele team werkt in één eigen systeem zonder maandelijkse gebruikerstaks.'
+      ]},
+      { type: 'box', title: 'Volledig Eigendom', content: '€0/seat kosten, 4 live weergaven en 100% aansluiting op de eigen verkoop- en onboardingflow.' }
     ]
   },
   {
@@ -393,7 +482,16 @@ export const PROJECTS = [
     tools: ['Mapbox GL JS', 'GeoJSON PC4', 'KvK Registry API', 'Python Scrapers', 'OSINT Enrichment'],
     content: [
       { type: 'heading', level: 2, text: 'From Raw Geo-Data to Verified Decision-Maker Leads' },
-      { type: 'paragraph', text: 'Combining interactive Mapbox GL JS heatmaps across 4,976 Amsterdam and 834 Enschede venues, PC4 GeoJSON district scoring, Dutch Chamber of Commerce (KvK) extraction, and cross-border B2B scrapers across 6 countries, this platform turns raw geographic data into verified, CRM-ready prospect lists.' }
+      { type: 'paragraph', text: 'Outbound teams waste hours buying stale third-party contact lists that lack local context, miss newly registered businesses, and fail across European and North American markets.' },
+      { type: 'paragraph', text: 'Combining interactive Mapbox GL JS heatmaps across 4,976 Amsterdam and 834 Enschede venues, PC4 GeoJSON district scoring, Dutch Chamber of Commerce (KvK) extraction, and cross-border B2B scrapers across 6 countries (NL, BE, DE, UK, US & CA), this platform turns raw geographic data into verified, CRM-ready prospect lists.' },
+      { type: 'heading', level: 2, text: 'Intelligence Pipeline' },
+      { type: 'list', items: [
+        '<strong>5,810+ Mapped HoReCa Venues:</strong> Interactive Mapbox GL JS maps and PC4 GeoJSON postal district heatmaps for hyper-local territory planning.',
+        '<strong>KvK Registry Extraction:</strong> Direct enrichment from Dutch Chamber of Commerce records to identify legal entities and active registrations.',
+        '<strong>OSINT & LinkedIn Verification:</strong> Automated domain checks, social profile matching, and decision-maker verification across 6 countries.',
+        '<strong>1-Click CRM Export:</strong> Clean, deduplicated prospect lists exported straight into outbound sequences.'
+      ]},
+      { type: 'box', title: 'Cross-Border Coverage', content: '5,810+ mapped venues, 6-country B2B vertical coverage, and KvK + OSINT enrichment in one intelligence suite.' }
     ],
     titleNL: 'Fresh Leads App & Geo-Intelligence Scraper Suite',
     subtitleNL: 'Internationale B2B & HoReCa discovery-engine: 5.810+ locaties in kaart, PC4 GeoJSON-heatmaps, KvK-extractie en OSINT-verrijking.',
@@ -411,7 +509,15 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Van Ruwe Geo-Data naar Geverifieerde Leads' },
-      { type: 'paragraph', text: 'Door interactieve Mapbox GL JS kaarten over 5.810+ horecalocaties, PC4 GeoJSON-analyses en KvK-extractie te combineren levert dit platform direct geverifieerde B2B-leads op.' }
+      { type: 'paragraph', text: 'Outbound-teams verliezen veel tijd aan verouderde leadlijsten zonder lokale context. Door interactieve Mapbox GL JS heatmaps over 4.976 Amsterdamse en 834 Enschedese horecalocaties te combineren met PC4 GeoJSON-wijkanalyses, KvK-extractie en internationale B2B-scrapers over 6 landen (NL, BE, DE, UK, US & CA), levert dit platform direct geverifieerde beslissers op.' },
+      { type: 'heading', level: 2, text: 'Data & Verrijkingspipeline' },
+      { type: 'list', items: [
+        '<strong>5.810+ Locaties in Kaart:</strong> Interactieve Mapbox-kaarten en PC4 GeoJSON-scores per postcodegebied.',
+        '<strong>KvK-Register Extractie:</strong> Directe koppeling met Kamer van Koophandel gegevens.',
+        '<strong>OSINT & LinkedIn Validatie:</strong> Automatische domein- en beslissersverrijking over 6 landen.',
+        '<strong>1-Klik CRM Export:</strong> Schone, ontdubbelde leadlijsten klaar voor directe opvolging.'
+      ]},
+      { type: 'box', title: 'Internationale Dekking', content: '5.810+ locaties in kaart, 6 landen gedekt en directe export naar het CRM.' }
     ]
   },
   {
@@ -438,7 +544,16 @@ export const PROJECTS = [
     tools: ['Model Context Protocol (MCP)', 'WhatsApp API', 'Claude & OpenAI', 'Batch AI', 'Docker'],
     content: [
       { type: 'heading', level: 2, text: 'Real AI Plumbing: MCP Servers & Autonomous Agents' },
-      { type: 'paragraph', text: 'Beyond simple prompt wrappers, we build custom Model Context Protocol servers that connect AI models to persistent memory, email workflows, and live operational databases—paired with 24/7 WhatsApp CRM agents and high-throughput batch creative generators.' }
+      { type: 'paragraph', text: 'Most AI integrations are fragile prompt wrappers with no memory, no real access to operational systems, and no safety controls. Production teams need AI agents that understand live business state and know when to pause for human approval.' },
+      { type: 'paragraph', text: 'We build custom Model Context Protocol (MCP) servers that connect Claude and OpenAI models to persistent cross-session memory, email workflows, and live operational databases—paired with 24/7 WhatsApp CRM agents and high-throughput batch creative generators.' },
+      { type: 'heading', level: 2, text: 'Infrastructure Modules' },
+      { type: 'list', items: [
+        '<strong>Custom MCP Servers:</strong> Standardized tool interfaces giving AI assistants persistent memory and direct, permissioned database access.',
+        '<strong>24/7 WhatsApp CRM Agents:</strong> Instant lead qualification, status lookups, and appointment handling directly inside WhatsApp.',
+        '<strong>100% Human-in-the-Loop Guardrails:</strong> Sensitive outbound replies, bookings, or database mutations pause cleanly for one-click human approval.',
+        '<strong>Batch AI Media Pipelines:</strong> Dockerized high-throughput visual and copy generation pipelines for marketing and catalog production.'
+      ]},
+      { type: 'box', title: 'Production Reliability', content: 'Persistent cross-session context via custom MCP servers, instant 24/7 WhatsApp handling, and strict human approval on sensitive actions.' }
     ],
     titleNL: 'WhatsApp AI Agent, Batch AI & Eigen MCP Servers',
     subtitleNL: 'Eigen Model Context Protocol servers die AI-agents persistent geheugen, live databasetoegang en autonome WhatsApp-opvolging geven.',
@@ -456,7 +571,15 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Echte AI-Infrastructuur: MCP Servers & Agents' },
-      { type: 'paragraph', text: 'We bouwen eigen Model Context Protocol servers die AI-modellen verbinden met persistent geheugen en live databases, gecombineerd met 24/7 WhatsApp CRM-agents.' }
+      { type: 'paragraph', text: 'Losse AI-wrappers zonder geheugen of toegang tot live systemen schieten tekort in productie. Wij bouwen eigen Model Context Protocol (MCP) servers die AI-modellen verbinden met persistent geheugen, e-mailworkflows en live databases — gecombineerd met 24/7 WhatsApp CRM-agents en batch media-pipelines.' },
+      { type: 'heading', level: 2, text: 'Kerncomponenten' },
+      { type: 'list', items: [
+        '<strong>Eigen MCP Servers:</strong> Gestandaardiseerde koppelingen voor persistent geheugen en veilige databasetoegang.',
+        '<strong>24/7 WhatsApp CRM-Agents:</strong> Directe leadkwalificatie, statusupdates en afspraakplanning via WhatsApp.',
+        '<strong>100% Human-in-the-Loop Veiligheid:</strong> Gevoelige acties wachten altijd op menselijk akkoord met één klik.',
+        '<strong>Batch AI Pipelines:</strong> Geautomatiseerde beeld- en tekstproductie in Docker-containers.'
+      ]},
+      { type: 'box', title: 'Betrouwbaarheid', content: 'Persistent geheugen over sessies heen, directe 24/7 WhatsApp-opvolging en 100% controle bij gevoelige acties.' }
     ]
   },
   {
@@ -483,7 +606,16 @@ export const PROJECTS = [
     tools: ['Meta Conversions API', 'Twilio SMS', 'Go (Golang)', 'MX/SMTP Validation', 'Webhooks'],
     content: [
       { type: 'heading', level: 2, text: 'Full-Stack Messaging & Server-Side Attribution' },
-      { type: 'paragraph', text: 'From server-side Meta Conversions API tracking to automated Twilio SMS campaigns, a compiled Go community messaging engine, and MX-verified email sequencing, every acquisition channel runs on reliable, owned infrastructure.' }
+      { type: 'paragraph', text: 'Browser ad blockers and cookie restrictions break client-side conversion tracking, leaving ad budgets blind. At the same time, running outbound across email, SMS, and communities through separate SaaS tools creates fragmented data and poor deliverability.' },
+      { type: 'paragraph', text: 'We engineered an in-house acquisition and attribution stack combining server-side Meta Conversions API (CAPI) tracking, automated Twilio SMS campaigns, a compiled Go community messaging engine, and MX-verified email sequencing.' },
+      { type: 'heading', level: 2, text: 'Stack Architecture' },
+      { type: 'list', items: [
+        '<strong>Server-Side Meta CAPI Pipeline:</strong> First-party webhook events sent directly from server to Meta for accurate conversion attribution despite browser blockers.',
+        '<strong>Twilio SMS Gateway:</strong> Automated transactional and campaign SMS dispatch with delivery status tracking.',
+        '<strong>Compiled Go Messaging Engine:</strong> High-throughput community and multi-channel outreach written in Go for speed and low resource footprint.',
+        '<strong>MX & SMTP Domain Verification:</strong> Automated DNS/MX validation before sending so outbound email sequences protect sender reputation.'
+      ]},
+      { type: 'box', title: 'Acquisition Stack', content: 'Server-side Meta CAPI attribution, 3 live messaging channels, MX-verified deliverability, and 10× follow-up scale on owned infrastructure.' }
     ],
     titleNL: 'Multi-Channel Outbound, SMS & Server-Side Ad Tracking',
     subtitleNL: 'Messaging- en attributiestack: server-side Meta Conversions API, Twilio SMS-gateway en MX-geverifieerde e-mailverzending.',
@@ -501,7 +633,15 @@ export const PROJECTS = [
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Full-Stack Messaging & Server-Side Attributie' },
-      { type: 'paragraph', text: 'Van server-side Meta Conversions API tracking tot geautomatiseerde Twilio SMS-campagnes, een snelle Go messaging-engine en MX-geverifieerde e-mailsequencing.' }
+      { type: 'paragraph', text: 'Adblockers en cookiebeperkingen verstoren client-side conversietracking, terwijl losse outreach-tools data versnipperen. Deze modulaire stack combineert server-side Meta Conversions API (CAPI) tracking, een Twilio SMS-gateway, een snelle Go messaging-engine en MX-geverifieerde e-mailverzending.' },
+      { type: 'heading', level: 2, text: 'Onderdelen van de Stack' },
+      { type: 'list', items: [
+        '<strong>Server-Side Meta CAPI Pipeline:</strong> Nauwkeurige conversietracking rechtstreeks vanaf de server.',
+        '<strong>Twilio SMS-Gateway:</strong> Geautomatiseerde SMS-opvolging met afleverstatus.',
+        '<strong>Go Messaging-Engine:</strong> Snelle, gecompileerde outreach-engine voor community- en multi-channel campagnes.',
+        '<strong>MX/SMTP Validatie:</strong> Automatische domein- en bouncecontroles voor optimale deliverability.'
+      ]},
+      { type: 'box', title: 'Resultaat', content: 'Server-side attributie, 3 live kanalen, MX-geverifieerde e-mail en 10× schaalbare opvolging.' }
     ]
   }
 ];

@@ -33,12 +33,10 @@ export default function ProjectDetail({ lang = 'en' }) {
   )
 
   const glassStyle = {
-    background: 'rgba(255, 255, 255, 0.03)',
-    backdropFilter: 'blur(10px)',
-    borderRadius: '24px',
-    border: '1px solid rgba(255, 255, 255, 0.08)',
-    boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 2px 20px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.4)',
-    padding: '40px'
+    background: '#0a0a0e',
+    borderRadius: '20px',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    padding: '32px'
   }
 
   return (
@@ -52,8 +50,8 @@ export default function ProjectDetail({ lang = 'en' }) {
         </Link>
 
         {/* Header */}
-        <header style={{ marginBottom: '60px', maxWidth: '1000px' }}>
-          <div style={{ display: 'inline-block', padding: '6px 16px', borderRadius: '100px', background: 'rgba(209, 187, 251, 0.1)', border: '1px solid rgba(209, 187, 251, 0.2)', color: '#d1bbfb', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.05em', marginBottom: '24px' }}>
+        <header style={{ marginBottom: '56px', maxWidth: '1000px' }}>
+          <div style={{ display: 'inline-block', padding: '6px 14px', borderRadius: '999px', background: 'rgba(209, 187, 251, 0.1)', border: '1px solid rgba(209, 187, 251, 0.28)', color: '#d1bbfb', fontFamily: "ui-monospace, 'SF Mono', monospace", fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', marginBottom: '24px' }}>
             {project.category.toUpperCase()}
           </div>
           <h1 style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.4rem, 4.8vw, 4rem)', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.06, marginBottom: '24px', color: '#ffffff' }}>
@@ -63,40 +61,48 @@ export default function ProjectDetail({ lang = 'en' }) {
             {subtitle}
           </p>
           
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '30px', marginTop: '40px', padding: '24px 0', borderTop: '1px solid rgba(255, 255, 255, 0.05)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '36px', marginTop: '36px', padding: '24px 0', borderTop: '1px solid rgba(255, 255, 255, 0.08)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div>
-              <div style={{ color: '#64748B', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>{t.client}</div>
-              <div style={{ fontWeight: 600 }}>{project.client}</div>
+              <div style={{ fontFamily: "ui-monospace, 'SF Mono', monospace", color: 'rgba(255, 255, 255, 0.45)', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '6px' }}>{t.client}</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, color: '#ffffff' }}>{project.client}</div>
             </div>
             <div>
-              <div style={{ color: '#64748B', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>{t.industry}</div>
-              <div style={{ fontWeight: 600 }}>{project.industry}</div>
+              <div style={{ fontFamily: "ui-monospace, 'SF Mono', monospace", color: 'rgba(255, 255, 255, 0.45)', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '6px' }}>{t.industry}</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, color: '#ffffff' }}>{project.industry}</div>
             </div>
             <div>
-              <div style={{ color: '#64748B', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>{t.location}</div>
-              <div style={{ fontWeight: 600 }}>{project.location}</div>
+              <div style={{ fontFamily: "ui-monospace, 'SF Mono', monospace", color: 'rgba(255, 255, 255, 0.45)', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '6px' }}>{t.location}</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, color: '#ffffff' }}>{project.location}</div>
             </div>
           </div>
         </header>
 
-        {/* Hero Image */}
-        <div style={{ borderRadius: '32px', overflow: 'hidden', marginBottom: '80px', boxShadow: '0 40px 80px rgba(0, 0, 0, 0.6)', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
-          <img src={project.heroImage} alt={title} style={{ width: '100%', display: 'block' }} />
-        </div>
-
         {/* Main Content Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '60px' }}>
+        <style>{`
+          .af-case-detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            gap: 48px;
+          }
+          @media (max-width: 960px) {
+            .af-case-detail-grid {
+              grid-template-columns: 1fr;
+              gap: 32px;
+            }
+          }
+        `}</style>
+        <div className="af-case-detail-grid">
           
           {/* Article Body */}
-          <div style={{ background: 'rgba(255, 255, 255, 0.01)', padding: '60px', borderRadius: '32px', border: '1px solid rgba(255, 255, 255, 0.05)', boxShadow: 'inset 0 0 80px rgba(0,0,0,0.5)' }}>
-            <div style={{ color: '#CBD5E1', lineHeight: 1.8, fontSize: '1.1rem' }}>
+          <div style={{ background: '#0a0a0e', padding: 'clamp(28px, 4vw, 52px)', borderRadius: '20px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ fontFamily: "'Inter', sans-serif", color: 'rgba(255, 255, 255, 0.78)', lineHeight: 1.75, fontSize: '1.05rem' }}>
               {content ? content.map((block, i) => {
                 switch(block.type) {
                   case 'heading':
                     const Tag = block.level === 3 ? 'h3' : 'h2'
-                    return <Tag key={i} style={{ color: '#F8FAFC', fontSize: block.level === 3 ? '1.5rem' : '2.25rem', fontWeight: 800, marginTop: '48px', marginBottom: '24px', background: 'linear-gradient(135deg, #fff 0%, #94a3b8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }} dangerouslySetInnerHTML={{ __html: block.text }} />
+                    return <Tag key={i} style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: '#ffffff', fontSize: block.level === 3 ? '1.35rem' : '1.9rem', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.15, marginTop: i === 0 ? '0' : '44px', marginBottom: '18px' }} dangerouslySetInnerHTML={{ __html: block.text }} />
                   case 'paragraph':
-                    return <p key={i} style={{ marginBottom: '24px' }} dangerouslySetInnerHTML={{ __html: block.text }} />
+                    return <p key={i} style={{ marginBottom: '22px', color: 'rgba(255, 255, 255, 0.74)', lineHeight: 1.75 }} dangerouslySetInnerHTML={{ __html: block.text }} />
                   case 'list':
                     return (
                       <ul key={i} style={{ marginBottom: '32px', paddingLeft: '20px', listStyleType: 'none' }}>
@@ -160,7 +166,7 @@ export default function ProjectDetail({ lang = 'en' }) {
               </div>
             </div>
 
-            <div style={{ ...glassStyle, marginTop: '30px', padding: '30px', background: 'linear-gradient(135deg, rgba(209, 187, 251,0.05) 0%, rgba(156,39,176,0.05) 100%)', textAlign: 'center' }}>
+            <div style={{ ...glassStyle, marginTop: '24px', padding: '28px', background: 'rgba(209, 187, 251, 0.05)', border: '1px solid rgba(209, 187, 251, 0.18)', textAlign: 'center' }}>
               <h4 style={{ color: 'white', marginBottom: '12px', fontSize: '1rem' }}>{t.questions}</h4>
               <p style={{ color: '#94A3B8', fontSize: '0.85rem', marginBottom: '20px' }}>{t.helpText}</p>
               <Link to={isNl ? '/nl/contact' : '/contact'} style={{ color: '#d1bbfb', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>{t.contactUs}</Link>
