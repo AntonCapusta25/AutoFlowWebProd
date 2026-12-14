@@ -245,9 +245,38 @@ export default function BlogPost({ lang = 'en' }) {
         .blog-body a { color: #d1bbfb; text-decoration: underline; }
         .blog-body blockquote { border-left: 3px solid #d1bbfb; padding-left: 1.25em; margin: 1.5em 0; color: #94A3B8; font-style: italic; }
         .blog-body code { background: rgba(255,255,255,0.06); border-radius: 4px; padding: 2px 6px; font-size: 0.9em; color: #d1bbfb; }
-        .blog-body table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
-        .blog-body th { background: rgba(209, 187, 251,0.1); color: #F8FAFC; padding: 12px; text-align: left; border: 1px solid rgba(255,255,255,0.08); }
-        .blog-body td { padding: 12px; border: 1px solid rgba(255,255,255,0.06); color: #CBD5E1; }
+        .blog-body table {
+          display: block !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          overflow-x: auto !important;
+          -webkit-overflow-scrolling: touch;
+          border-collapse: collapse !important;
+          margin: 1.5em 0 !important;
+          background: #0a0a0e !important;
+          border: 1px solid rgba(255,255,255,0.1) !important;
+          border-radius: 12px !important;
+        }
+        .blog-body thead, .blog-body tbody, .blog-body tr {
+          background: transparent !important;
+        }
+        .blog-body th {
+          background: rgba(209, 187, 251, 0.14) !important;
+          color: #ffffff !important;
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          padding: 12px 14px !important;
+          text-align: left !important;
+          border: 1px solid rgba(255,255,255,0.08) !important;
+          white-space: nowrap;
+        }
+        .blog-body td {
+          background: transparent !important;
+          padding: 12px 14px !important;
+          border: 1px solid rgba(255,255,255,0.08) !important;
+          color: rgba(255,255,255,0.78) !important;
+          min-width: 130px;
+        }
         .blog-body img { max-width: 100%; border-radius: 12px; margin: 1.5em 0; }
         .blog-body nav,.blog-body .navbar,.blog-body header,.blog-body .loading-screen { display: none !important; }
       `}</style>

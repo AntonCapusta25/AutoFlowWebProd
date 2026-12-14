@@ -1577,19 +1577,20 @@ export default function Home({ lang = 'en' }) {
                     onClick={() => window.dispatchEvent(new CustomEvent('open-booking'))}
                     className="cta-button"
                     style={{
-                      padding: '20px 48px',
-                      fontSize: '1.25rem',
+                      padding: '18px 40px',
+                      fontSize: '1.05rem',
+                      fontFamily: "'Inter', sans-serif",
                       display: 'flex',
                       alignItems: 'center',
                       gap: '10px',
-                      background: 'var(--primary-gradient)',
-                      boxShadow: '0 10px 30px var(--primary-glow)',
-                      borderRadius: '50px',
+                      background: 'linear-gradient(135deg, #ffffff, #d1bbfb)',
+                      boxShadow: '0 10px 30px -10px rgba(209, 187, 251, 0.55)',
+                      borderRadius: '999px',
                       border: 'none',
-                      color: 'white',
+                      color: '#0b0b10',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      transition: 'all 0.3s ease-in-out'
+                      transition: 'all 0.25s ease'
                     }}
                   >
                     {t.blog.ctaBtn}

@@ -46,6 +46,7 @@ export default function Portfolio({ lang = 'en' }) {
         .af-work-page {
           background: #050505;
           color: rgba(255, 255, 255, 0.92);
+          overflow-x: clip;
         }
         .af-work-wrap {
           width: 100%;
@@ -189,6 +190,8 @@ export default function Portfolio({ lang = 'en' }) {
           border-radius: 10px;
           border: 1px solid rgba(255, 255, 255, 0.08);
           background: #0a0a0b;
+          min-width: 0;
+          overflow: hidden;
           transition: border-color 0.25s ease, transform 0.25s ease;
         }
         .af-case:hover {
@@ -305,12 +308,30 @@ export default function Portfolio({ lang = 'en' }) {
             grid-column: span 1;
           }
         }
-        @media (max-width: 560px) {
+        @media (max-width: 600px) {
+          .af-work-wrap {
+            padding: 0 16px;
+          }
+          .af-case {
+            padding: 22px;
+          }
           .af-metrics {
             grid-template-columns: 1fr;
           }
           .af-case__metrics {
             grid-template-columns: 1fr;
+            gap: 14px;
+          }
+          .af-case__metrics b {
+            font-size: 1.5rem;
+          }
+          .af-case__head {
+            flex-wrap: wrap;
+            gap: 6px;
+          }
+          .af-case__foot {
+            flex-wrap: wrap;
+            gap: 12px;
           }
         }
         .af-ship-filters {
