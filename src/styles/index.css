@@ -2,9 +2,9 @@
 
 
 :root {
-    --primary-color: #bfa3ff; /* Vibrant bright lilac purple */
-    --primary-gradient: linear-gradient(135deg, #bfa3ff, #8d5bf7);
-    --primary-glow: rgba(191, 163, 255, 0.45);
+    --primary-color: #d1bbfb; /* Soft lavender accent matching Hero */
+    --primary-gradient: linear-gradient(135deg, #ffffff, #d1bbfb);
+    --primary-glow: rgba(209, 187, 251, 0.45);
 }
 
 /* AutoFlow Studio - Main Styles */
@@ -100,50 +100,50 @@ nav::after {
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    line-height: 1.6;
-    background: #000000;
-    color: #F8FAFC;
+    line-height: 1.65;
+    background: #050505;
+    color: #ffffff;
     overflow-x: clip;
     position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-@font-face {
-    font-family: 'Moldie Demo';
-    src: url('/fonts/Moldie-Demo.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-}
-
 h1, h2, h3, .heading-font {
-    font-family: 'Bebas Neue', 'Ahsing', 'Ansing', 'Playfair Display', 'Space Grotesk', sans-serif !important;
-    letter-spacing: 0.03em;
-    line-height: 1.05;
-    font-weight: 400 !important;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-weight: 700;
+    color: #ffffff;
 }
 
 h1 {
-    font-size: clamp(3.5rem, 9vw, 5.5rem);
+    font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
 }
 
 h2 {
-    font-size: clamp(2.5rem, 6vw, 3.8rem);
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
 }
 
 h3 {
-    font-size: 1.75rem;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
 }
 
 p, .body-font {
     font-family: 'Inter', sans-serif;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: #94A3B8;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.66);
 }
 
 html {
-    background-color: #000000;
+    background-color: #050505;
 }
 
 /* Scrollbar Styles */
@@ -861,27 +861,30 @@ nav.navbar::after {
 }
 
 .cta-button {
-    display: inline-block;
-    background: var(--primary-gradient);
-    color: white;
-    padding: 18px 40px;
-    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ffffff, #d1bbfb);
+    color: #0b0b10;
+    padding: 16px 32px;
+    border-radius: 999px;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1rem;
-    font-family: 'Bebas Neue', 'Space Grotesk', sans-serif;
-    letter-spacing: 0.05em;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(209, 187, 251, 0.3);
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 30px -10px rgba(209, 187, 251, 0.55);
     transform: translateY(0);
     border: none;
     cursor: pointer;
 }
 
 .cta-button:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 15px 40px rgba(209, 187, 251, 0.4);
-    background: linear-gradient(135deg, #e5dbff, #a78bfa);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -12px rgba(209, 187, 251, 0.7);
+    background: linear-gradient(135deg, #ffffff, #d1bbfb);
 }
 
 .cta-button:active {
@@ -5166,7 +5169,7 @@ body {
 
 .text-gradient {
     color: transparent;
-    background: linear-gradient(to right, var(--primary-color), #5646e4);
+    background: linear-gradient(120deg, #ffffff 0%, #d1bbfb 100%);
     -webkit-background-clip: text;
     background-clip: text;
 }
@@ -5541,7 +5544,7 @@ body {
 }
 
 .cookies-text a:hover {
-    color: #5646e4;
+    color: #ffffff;
     text-decoration: underline;
 }
 
@@ -5964,7 +5967,7 @@ body {
 }
 
 .project-card:nth-child(2) .timeline-image-placeholder {
-    background: linear-gradient(135deg, #5646e4, var(--primary-color));
+    background: linear-gradient(135deg, rgba(209, 187, 251, 0.25), var(--primary-color));
 }
 
 .project-card:nth-child(3) .timeline-image-placeholder {
@@ -5972,7 +5975,7 @@ body {
 }
 
 .project-card:nth-child(4) .timeline-image-placeholder {
-    background: linear-gradient(135deg, #8e24aa, #5646e4);
+    background: linear-gradient(135deg, rgba(209, 187, 251, 0.3), #ffffff);
 }
 
 .project-card:nth-child(5) .timeline-image-placeholder {

@@ -80,322 +80,428 @@ export const PROJECTS = [
   },
   {
     slug: 'project-2',
-    title: 'AI-Powered Customer Support',
-    subtitle: 'From Overwhelmed Support to Instant Answers: AI-Powered Customer Service Revolution',
-    category: 'AI Automation',
-    client: 'Confidential SME',
-    industry: 'E-commerce Retail',
+    title: "Was 'm Wel: Booking, CRM & Invoicing Automation",
+    subtitle: "How we replaced manual spreadsheets, WhatsApp scheduling, and invoice chasing with one automated booking, CRM, and billing pipeline.",
+    category: 'Business Automation',
+    client: "Was 'm Wel (Sasha Nicolaas)",
+    industry: 'Service Operations',
     location: 'The Netherlands',
-    heroImage: '/images/customer_support_ai.webp',
+    heroImage: '/images/crm-dark.png',
     overview: {
-      client: 'Dutch E-commerce SME (Specialty Retail)',
-      challenge: 'Overwhelming customer support volume on Telegram threatening service quality',
-      solution: 'Custom AI-powered chatbot with real-time system integration',
-      timeline: '8 weeks development + integration + training'
+      client: "Was 'm Wel — Founder Sasha Nicolaas",
+      challenge: 'Manual appointment coordination, fragmented customer notes, and time-consuming invoice administration',
+      solution: 'Custom end-to-end booking workflow, client CRM, and automated invoicing pipeline',
+      timeline: '4 weeks from discovery to live rollout'
     },
     stats: [
-      { label: 'Workload Reduction', value: '70%', desc: 'Routine inquiries handled by AI' },
-      { label: 'Response Time', value: 'Instant', desc: '24/7 availability for all customers' },
-      { label: 'Daily Volume', value: '300+', desc: 'Messages handled without delays' },
-      { label: 'Cost Savings', value: '€40k+', desc: 'Avoided hiring 3-4 support agents' }
+      { label: 'Core Workflow', value: '100%', desc: 'Booking to invoice automated' },
+      { label: 'Manual Admin', value: 'Eliminated', desc: 'Zero double-entry across spreadsheets' },
+      { label: 'Delivery', value: '4 wks', desc: 'Built and deployed into daily operations' },
+      { label: 'Client Rating', value: '5.0★', desc: 'Verified video testimonial on homepage' }
     ],
-    tools: ['OpenAI GPT API', 'Telegram Bot API', 'Natural Language Processing', 'E-commerce API Integration'],
+    tools: ['Custom CRM', 'Automated Invoicing', 'Booking Sync', 'Webhook Pipelines'],
     content: [
-      { type: 'heading', level: 2, text: 'The Challenge: Drowning in Customer Messages' },
-      { type: 'paragraph', text: 'Our client, a thriving Dutch e-commerce SME, had built their success on exceptional customer service delivered through Telegram. Customers loved the direct, personal feel of messaging for quick questions about orders, products, and returns. But success brought a critical problem: their small support team was drowning in 200-300 daily messages.' },
-      { type: 'paragraph', text: 'Response times were stretching from minutes to hours, customer satisfaction was declining, and the support team was burning out. They faced an impossible choice between hiring expensive additional staff or accepting deteriorating service quality.' },
-      { type: 'box', title: '💸 The Unsustainable Growth Dilemma', content: '<strong>Current Reality:</strong><br/>• 200-300 daily Telegram inquiries and growing.<br/>• Response times stretching from minutes to hours.<br/>• Support team burnout and high turnover.<br/><br/><strong>Bad Options:</strong><br/>• <strong>Hire more staff:</strong> High costs, training overhead, scalability issues.<br/>• <strong>Basic chatbot:</strong> Rigid, frustrating customer experience.<br/>• <strong>Accept delays:</strong> Declining satisfaction and lost customers.' },
-      { type: 'heading', level: 2, text: 'The Solution: Intelligent AI Customer Assistant' },
-      { type: 'paragraph', text: 'We developed a custom AI-powered chatbot that seamlessly integrated with their Telegram channel and internal systems. This wasn\'t a generic bot—it was an intelligent virtual assistant trained on their specific products, policies, and customer data.' },
-      { type: 'box', title: '🧠 How the AI System Works', content: '1. <strong>Natural Language Understanding:</strong> Processes customer intent even with varied phrasing.<br/>2. <strong>Real-Time Data Access:</strong> Connects to e-commerce platform for live order tracking.<br/>3. <strong>Smart Escalation:</strong> Hands complex cases to human agents with full context.<br/>4. <strong>Continuous Learning:</strong> Improves based on new interactions and feedback.' },
-      { type: 'heading', level: 3, text: 'Technical Implementation' },
-      { type: 'paragraph', text: 'The bot was integrated with their custom e-commerce database, allowing it to perform live order status lookups, check inventory, and handle return instructions without manual human input.' },
+      { type: 'heading', level: 2, text: 'The Challenge: Operational Overhead Slowing Growth' },
+      { type: 'paragraph', text: "Was 'm Wel needed a streamlined operational backbone. Client bookings, follow-ups, and invoicing were handled manually across disconnected tools, costing hours of admin every week." },
+      { type: 'heading', level: 2, text: 'The Solution: One Connected Booking-to-Invoice Pipeline' },
+      { type: 'paragraph', text: 'We engineered a custom workflow connecting incoming bookings directly to client records, status tracking, and automated invoice generation—removing repetitive data entry completely.' },
       { type: 'list', items: [
-        '<strong>Order Tracking:</strong> "Where is my order?" → Instant tracking details fetched via API',
-        '<strong>Product Information:</strong> "Is X in stock?" → Live inventory check',
-        '<strong>Policy Questions:</strong> "What\'s the return policy?" → Custom instructions based on product type',
-        '<strong>Complex Issues:</strong> Smart handoff to human agents with full conversation history'
+        '<strong>Booking Capture:</strong> Structured intake flowing straight into the CRM without copy-pasting.',
+        '<strong>Client & Job Tracking:</strong> Clear status pipeline from request to completed service.',
+        '<strong>Automated Invoicing:</strong> Invoices triggered automatically once a job is marked complete.'
       ]},
-      { type: 'heading', level: 3, text: 'Strategic Business Impact' },
-      { type: 'paragraph', text: 'The AI chatbot solved multiple business challenges simultaneously: cost optimization by avoiding new hires, automatic capacity scaling, and allowing human agents to focus on high-value customer relationships.' },
-      { type: 'testimonial', quote: 'This AI chatbot has been nothing short of a revolution. It handles the majority of simple questions instantly, 24/7, which means our customers are happier and our support team can focus on complex issues.', author: 'Founder & CEO, Confidential SME' },
-      { type: 'box', title: '🎯 Key Success Factors', content: '• <strong>Deep Integration:</strong> Connected to database for live order tracking.<br/>• <strong>Natural Language:</strong> Advanced NLP makes interactions feel helpful and human.<br/>• <strong>Smart Handoff:</strong> Seamless transition to human support when needed.' }
+      { type: 'testimonial', quote: 'Sasha Nicolaas shared his experience working with AutoFlow Studio in our client video testimonial.', author: "Sasha Nicolaas, Was 'm Wel" }
     ],
-    titleNL: 'AI-Aangedreven Klantenondersteuning',
-    subtitleNL: 'Van Overweldigde Support naar Directe Antwoorden: AI-Aangedreven Klantenondersteuning Revolutie',
+    titleNL: "Was 'm Wel: Boeking-, CRM- & Facturatie-automatisering",
+    subtitleNL: 'Hoe we handmatige spreadsheets, losse planning en factuuradministratie vervingen door één geautomatiseerde pipeline.',
     overviewNL: {
-      client: 'Nederlands E-commerce MKB (Gespecialiseerde Retail)',
-      challenge: 'Overweldigend supportvolume op Telegram bedreigde de servicekwaliteit en klanttevredenheid',
-      solution: 'Op maat gemaakte AI-chatbot met realtime systeemintegratie',
-      timeline: '8 weken ontwikkeling + integratie + training'
+      client: "Was 'm Wel — Oprichter Sasha Nicolaas",
+      challenge: 'Handmatige planning, versnipperde klantnotities en tijdrovende facturatie',
+      solution: 'Maatwerk boeking-workflow, klant-CRM en geautomatiseerde facturatiepipeline',
+      timeline: '4 weken van intake tot livegang'
     },
     statsNL: [
-      { label: 'Werkbelasting Reductie', value: '70%', desc: 'Routinevragen afgehandeld door AI' },
-      { label: 'Reactietijd', value: 'Direct', desc: '24/7 beschikbaarheid voor alle klanten' },
-      { label: 'Dagelijks Volume', value: '300+', desc: 'Berichten verwerkt zonder vertraging' },
-      { label: 'Kostenbesparing', value: '€40k+', desc: 'Vermeed aannemen van 3-4 support agents' }
+      { label: 'Kernproces', value: '100%', desc: 'Van boeking tot factuur geautomatiseerd' },
+      { label: 'Handmatige Admin', value: 'Geëlimineerd', desc: 'Geen dubbel werk in spreadsheets' },
+      { label: 'Oplevering', value: '4 wkn', desc: 'Gebouwd en direct in gebruik genomen' },
+      { label: 'Klantbeoordeling', value: '5.0★', desc: 'Geverifieerde videotestimonial' }
     ],
     contentNL: [
-      { type: 'heading', level: 2, text: 'De Uitdaging: Verdrinken in Klantberichten' },
-      { type: 'paragraph', text: 'Onze klant, een bloeiend Nederlands e-commerce MKB, had hun succes gebouwd op uitzonderlijke klantenservice geleverd via Telegram. Klanten hielden van het directe, persoonlijke contact voor snelle vragen over bestellingen, producten en retourzendingen. Maar dit succes bracht een kritiek probleem met zich mee: het kleine supportteam verdronk in 200-300 berichten per dag.' },
-      { type: 'paragraph', text: 'De wachttijden liepen op van minuten naar uren, de klanttevredenheid daalde en het supportteam raakte oververmoeid. Ze stonden voor een onmogelijke keuze: dure extra krachten aannemen of een verslechterende service accepteren.' },
-      { type: 'box', title: '💸 Het Onhoudbare Groei Dilemma', content: '<strong>Huidige Realiteit:</strong><br/>• 200-300 Telegram-berichten per dag en groeiend.<br/>• Wachttijden liepen op tot enkele uren.<br/>• Supportteam burn-out en hoog verloop.<br/><br/><strong>Slechte Opties:</strong><br/>• <strong>Meer personeel:</strong> Hoge vaste kosten en trainingstijd.<br/>• <strong>Simpele chatbot:</strong> Rigide, frustrerende klantervaring.' },
-      { type: 'heading', level: 2, text: 'De Oplossing: Intelligente AI Klant Assistent' },
-      { type: 'paragraph', text: 'We ontwikkelden een maatwerk AI-aangedreven chatbot die naadloos integreerde met hun Telegram-kanaal en interne systemen. Dit was geen generieke bot—het was een intelligente virtuele assistent getraind op hun specifieke producten, retourbeleid en klantgegevens.' },
-      { type: 'box', title: '🧠 Hoe het AI Systeem Werkt', content: '1. <strong>Natuurlijk Taalbegrip:</strong> Begrijpt klantintenties, zelfs bij typefouten of informele taal.<br/>2. <strong>Realtime Datatoegang:</strong> Koppelt met het e-commerce platform voor live order tracking.<br/>3. <strong>Slimme Escalatie:</strong> Draagt complexe cases met volledige context over aan menselijke agents.<br/>4. <strong>Continu Leren:</strong> Verbetering op basis van feedback.' },
-      { type: 'heading', level: 3, text: 'Technische Implementatie' },
-      { type: 'paragraph', text: 'De bot was direct verbonden met hun webwinkeldatabase, waardoor hij orderstatussen kon opzoeken en retouren kon verwerken zonder menselijke tussenkomst.' },
-      { type: 'testimonial', quote: 'Deze AI chatbot is niets minder dan een revolutie geweest. Het handelt het merendeel van de eenvoudige vragen direct en 24/7 af, waardoor onze klanten tevredener zijn en ons team zich kan richten op complexe problemen.', author: 'Oprichter & CEO, Vertrouwelijk MKB' }
+      { type: 'heading', level: 2, text: 'De Uitdaging: Administratie die Groei Vertraagt' },
+      { type: 'paragraph', text: "Was 'm Wel had behoefte aan één centrale operationele ruggengraat. Boekingen, opvolging en facturatie kostten wekelijks uren aan handmatig overtypen." },
+      { type: 'heading', level: 2, text: 'De Oplossing: Eén Gekoppelde Pipeline' },
+      { type: 'paragraph', text: 'We bouwden een maatwerk workflow die boekingen direct koppelt aan klantprofielen, jobstatussen en automatische facturatie.' }
     ]
   },
   {
     slug: 'project-3',
-    title: 'From Manual Mining to Data Goldmines: AI-Powered Lead Generation Revolution',
-    subtitle: "How intelligent lead scraping and enrichment transformed a B2B consulting firm's pipeline, generating 5-7x more qualified leads while eliminating manual research bottlenecks.",
-    category: 'Lead Generation',
-    client: 'Confidential SME',
-    industry: 'B2B Consulting',
-    location: 'Multi-national Operations',
-    heroImage: '/images/lead_generation_ai.webp',
+    title: 'Homemade Full-Stack Marketplace (Thuisbezorgd-Scale Platform)',
+    subtitle: 'Full multi-sided food delivery platform spanning web, iOS, Android, merchant portals, B2B catering, and recurring meal subscriptions.',
+    category: 'Marketplace Architecture',
+    client: 'Homemade B.V.',
+    industry: 'Food-Tech & Delivery Marketplace',
+    location: 'The Netherlands',
+    heroImage: '/images/workflows-dark.png',
     overview: {
-      client: 'European B2B Consulting SME (Multi-national operations)',
-      challenge: 'Manual lead research limiting growth to 50-80 leads per day',
-      solution: 'Custom AI-powered lead scraping and enrichment system',
-      timeline: '10 weeks development + integration + training'
+      client: 'Homemade B.V. — Multi-App Delivery Ecosystem',
+      challenge: 'Building a Thuisbezorgd-scale marketplace connecting customers, independent chefs, catering clients, and admins across web, iOS, and Android',
+      solution: 'Dedicated REST backend, native iOS & Android consumer apps, merchant/admin portal, and automated partner onboarding',
+      timeline: 'Multi-year production platform across 18+ integrated modules'
     },
     stats: [
-      { label: 'Lead Volume', value: '5-7x', desc: 'From 50 to 350+ qualified leads daily' },
-      { label: 'Data Accuracy', value: '90%+', desc: 'Eliminated manual data entry errors' },
-      { label: 'Cost Reduction', value: '75%', desc: 'Avoided hiring additional research staff' },
-      { label: 'Annual Impact', value: '€55k+', desc: 'Significant ROI on research automation' }
+      { label: 'Platforms', value: '3 Live', desc: 'iOS, Android & Web consumer apps' },
+      { label: 'Core Portals', value: '4 Apps', desc: 'Customer, Chef, Catering & Admin' },
+      { label: 'Order Sync', value: 'Real-Time', desc: 'Live dispatch between kitchen & customer' },
+      { label: 'Expansion', value: '5× Faster', desc: 'Automated chef onboarding & launch' }
     ],
-    tools: ['Web Scraping APIs', 'Natural Language Processing', 'CRM API Integration', 'Data Enrichment Tools'],
+    tools: ['Java REST API', 'React Native', 'TypeScript', 'Native iOS & Android', 'Automated E2E'],
     content: [
-      { type: 'heading', level: 2, text: 'The Challenge: Manual Lead Generation Bottleneck' },
-      { type: 'paragraph', text: 'Our client, a well-established B2B consulting firm, understood that growth depended on a steady stream of high-quality leads. Their approach was meticulous but unsustainable: a dedicated team manually searched company websites, directories, and professional platforms to identify potential clients and gather contact information.' },
-      { type: 'paragraph', text: 'This "manual mining" process was like searching for gold with a pickaxe—effective at finding quality leads, but incredibly time-consuming and resource-intensive. The research team could only identify 50-80 qualified leads per day, creating a significant bottleneck for their ambitious growth plans.' },
-      { type: 'box', title: '💸 The Manual Research Trap', content: '<strong>Current Reality:</strong><br/>• 50-80 leads per day maximum output.<br/>• High labor costs for research team.<br/>• Inconsistent data quality and human errors.<br/>• Team burnout from repetitive tasks.<br/><br/><strong>Growth Barriers:</strong><br/>• <strong>Scaling costs:</strong> More leads required more researchers, causing a linear cost increase.<br/>• <strong>Pipeline gaps:</strong> Sales team often lacked sufficient prospects to follow up.<br/>• <strong>Missed opportunities:</strong> Couldn\'t keep pace with market updates.' },
-      { type: 'heading', level: 2, text: 'The Solution: AI-Powered Precision Lead Engine' },
-      { type: 'paragraph', text: 'We developed a sophisticated AI-powered lead scraping and enrichment system that understood their specific target market, identified ideal customer profiles automatically, and gathered precisely the data they needed—all while drastically reducing manual effort.' },
-      { type: 'box', title: '🧠 How the AI Lead Engine Works', content: '1. <strong>Intelligent Target Identification:</strong> Programmed with detailed ICP criteria (industry, size, tech, titles).<br/>2. <strong>Autonomous Web Scanning:</strong> Scans millions of web sources, directories, and social platforms.<br/>3. <strong>AI-Enhanced Data Extraction:</strong> Uses NLP to extract relevant company details.<br/>4. <strong>Automated Verification:</strong> Validates email addresses and contact information.<br/>5. <strong>CRM Integration:</strong> Pushes qualified leads directly into CRM sales pipelines.' },
-      { type: 'heading', level: 3, text: 'Technical Implementation' },
-      { type: 'paragraph', text: 'Key capabilities of the system include smart pattern recognition to find ideal prospects, multi-source validation, and contextual enrichment that adds funding rounds and recent news to each lead card.' },
+      { type: 'heading', level: 2, text: 'Thuisbezorgd-Scale Multi-Surface Engineering' },
+      { type: 'paragraph', text: 'Homemade is a full multi-sided food-delivery marketplace connecting diners, independent home chefs, corporate catering clients, and operations admins in real time across iOS, Android, and web.' },
       { type: 'list', items: [
-        '<strong>Smart Pattern Recognition:</strong> Identifies ideal prospects based on technology stack combinations.',
-        '<strong>Multi-Source Validation:</strong> Cross-references data from 3+ sources for maximum accuracy.',
-        '<strong>Contextual Enrichment:</strong> Adds recent company news and growth signals to sales files.',
-        '<strong>Real-time Pipeline Feeding:</strong> Continuous flow of fresh, qualified prospects to SDRs.'
-      ]},
-      { type: 'heading', level: 2, text: 'The Results: Explosive Lead Generation Growth' },
-      { type: 'paragraph', text: 'The AI-powered system didn\'t just increase lead volume—it fundamentally transformed their business operations:' },
-      { type: 'box', title: '🎯 The Data Quality Advantage', content: '• <strong>Real-time Freshness:</strong> Leads are generated and verified on the spot, not pulled from stale directories.<br/>• <strong>ICP Matching:</strong> 100% alignment with target sectors and decision-maker levels.<br/>• <strong>Rich Context:</strong> SDRs receive pre-researched files with recent company updates.' },
-      { type: 'testimonial', quote: 'This AI-powered lead scraping solution has been a revelation. It didn\'t replace our team; it transformed their roles from tedious data entry to strategic market analysis. Now, our sales pipeline is always full of high-quality leads.', author: 'Managing Partner, Confidential SME' },
-      { type: 'heading', level: 2, text: 'The Blueprint: Automate the Grind, Unleash the Growth' },
-      { type: 'paragraph', text: 'This transformation illustrates how intelligent automation can turn operational bottlenecks into competitive advantages. By automating repetitive research tasks, the company freed their team to focus on strategic analysis and relationship building.' }
+        '<strong>Core Marketplace API:</strong> High-reliability backend handling live menus, order routing, payouts, and security rules.',
+        '<strong>Merchant & Admin Portal:</strong> Unified command center wrapped for both web and native mobile devices with automated E2E testing.',
+        '<strong>Consumer Mobile Apps:</strong> Native iOS and Android ordering apps shipped to TestFlight and Google Play.',
+        '<strong>Growth Verticals:</strong> Dedicated B2B catering portal, recurring meal subscriptions, and automated chef onboarding.'
+      ]}
     ],
-    titleNL: 'Van Handmatig Zoeken naar Goudmijnen van Data: De AI Leadgeneratie Revolutie',
-    subtitleNL: 'Hoe een intelligent lead scraping en verrijkingssysteem de salespijplijn van een B2B-consultancybureau transformeerde, met 5x tot 7x meer gekwalificeerde leads en zonder handmatige bottlenecks.',
+    titleNL: 'Homemade Full-Stack Marktplaats (Thuisbezorgd-Schaal)',
+    subtitleNL: 'Compleet multi-sided bezorgplatform over web, iOS, Android, merchant-portalen, B2B-catering en maaltijdabonnementen.',
     overviewNL: {
-      client: 'Europees B2B Consultancy MKB (multinationale activiteiten)',
-      challenge: 'Handmatig leadonderzoek beperkte de groei tot 50-80 leads per dag',
-      solution: 'Op maat gemaakt AI-gestuurd lead scraping- en verrijkingssysteem',
-      timeline: '10 weken ontwikkeling + integratie + training'
+      client: 'Homemade B.V. — Multi-App Delivery Ecosysteem',
+      challenge: 'Een Thuisbezorgd-schaal marktplaats bouwen die klanten, chefs, catering en admins verbindt op web, iOS en Android',
+      solution: 'Schaalbare REST backend, native iOS & Android apps, merchant/admin-portaal en geautomatiseerde onboarding',
+      timeline: 'Meerjarig productieplatform met 18+ geïntegreerde modules'
     },
     statsNL: [
-      { label: 'Lead Volume', value: '5-7x', desc: 'Van 50 naar 350+ gekwalificeerde leads per dag' },
-      { label: 'Datanauwkeurigheid', value: '90%+', desc: 'Geen handmatige invoerfouten' },
-      { label: 'Kostenbesparing', value: '75%', desc: 'Geen extra onderzoekers nodig' },
-      { label: 'Jaarlijkse ROI', value: '€55k+', desc: 'Significante besparing op data-acquisitie' }
+      { label: 'Platformen', value: '3 Live', desc: 'iOS, Android & Web consumentenapps' },
+      { label: 'Portalen', value: '4 Apps', desc: 'Klant, Chef, Catering & Admin' },
+      { label: 'Ordersync', value: 'Realtime', desc: 'Directe koppeling tussen keuken & klant' },
+      { label: 'Expansie', value: '5× Sneller', desc: 'Geautomatiseerde chef-onboarding' }
     ],
     contentNL: [
-      { type: 'heading', level: 2, text: 'De Uitdaging: Handmatige Leadgeneratie als Knelpunt' },
-      { type: 'paragraph', text: 'Onze klant, een gerenommeerd B2B-consultancybureau, begreep dat groei afhing van een gestage stroom kwalitatieve leads. Hun aanpak was zorgvuldig maar onhoudbaar: een toegewijd team zocht handmatig op bedrijfswebsites, registers en professionele platforms naar prospects.' },
-      { type: 'paragraph', text: 'Dit handmatige proces leek op goud zoeken met een pikhouweel: effectief om kwaliteit te vinden, maar extreem tijdrovend. Het team vond slechts 50-80 gekwalificeerde leads per dag, wat een serieus knelpunt vormde voor hun groeiplannen.' },
-      { type: 'box', title: '💸 De Valkuil van Handmatig Onderzoek', content: '<strong>Huidige Realiteit:</strong><br/>• Maximaal 50-80 leads per dag.<br/>• Hoge loonkosten voor het onderzoeksteam.<br/>• Inconsistente datakwaliteit door menselijke fouten.<br/>• Burn-out door repetitieve taken.<br/><br/><strong>Groeibarrières:</strong><br/>• Lineair stijgende kosten (meer leads = meer personeel).<br/>• Gaten in de salespijplijn door tekort aan prospects.<br/>• Gekochte leadlijsten waren verouderd en misten specificiteit.' },
-      { type: 'heading', level: 2, text: 'De Oplossing: Een Intelligente AI Lead Engine' },
-      { type: 'paragraph', text: 'We ontwikkelden een geavanceerd AI-aangedreven lead scraping- en verrijkingssysteem dat hun specifieke doelgroep begreep, automatisch ideale klantprofielen (ICP) identificeerde en exact de benodigde data verzamelde.' },
-      { type: 'box', title: '🧠 Hoe de AI Lead Engine Werkt', content: '1. <strong>Intelligente Doelwitidentificatie:</strong> ICP-criteria direct in het systeem geprogrammeerd (branche, bedrijfsgrootte, technologieën, titels van besluitvormers).<br/>2. <strong>Autonoom Webscannen:</strong> Scant miljoenen bronnen, waaronder websites, nieuwsportalen en professionele netwerken.<br/>3. <strong>AI-Versterkte Data-extractie:</strong> Maakt gebruik van NLP om relevante bedrijfsdetails en contactgegevens te begrijpen en extraheren.<br/>4. <strong>Geautomatiseerde Verificatie:</strong> Valideert e-mailadressen en verrijkt profielen met contextuele inzichten.<br/>5. <strong>CRM-integratie:</strong> Pust gekwalificeerde leads direct in de bestaande salestools.' },
-      { type: 'heading', level: 3, text: 'Technische Implementatie' },
-      { type: 'paragraph', text: 'Het systeem beschikt over unieke capaciteiten zoals slimme patroonherkenning, validatie via meerdere bronnen, contextuele verrijking (nieuws, financieringsrondes) en realtime pijplijnvoeding.' },
-      { type: 'list', items: [
-        '<strong>Slimme patroonherkenning:</strong> Identificeert ideale prospects op basis van tech-stack combinaties.',
-        '<strong>Multi-bron validatie:</strong> Cross-references gegevens van 3+ bronnen voor maximale nauwkeurigheid.',
-        '<strong>Contextuele verrijking:</strong> Voegt recent nieuws en groeisignalen toe aan leads.',
-        '<strong>Realtime pipeline feed:</strong> Constante stroom van verse leads naar sales.'
-      ]},
-      { type: 'heading', level: 2, text: 'De Resultaten: Explosieve Groei van de Leadgeneratie' },
-      { type: 'paragraph', text: 'Het AI-systeem verhoogde niet alleen het leadvolume, maar transformeerde ook de volledige bedrijfsvoering:' },
-      { type: 'box', title: 'Het Voordeel van Hoogwaardige Data', content: '<strong>Realtime versheid:</strong> Gegevens zijn actueel en nauwkeurig, niet maanden oud.<br/><strong>Perfecte ICP-match:</strong> Elke lead past exact binnen het ideale klantprofiel.<br/><strong>Rijke context:</strong> Inclusief recent nieuws en groeisignalen van het bedrijf.<br/><strong>Geverifieerde contacten:</strong> E-mailadressen worden vooraf gevalideerd om bounces te voorkomen.' },
-      { type: 'testimonial', quote: 'Dit AI-gestuurde lead scrapingsysteem was een openbaring. Het heeft ons team niet vervangen, maar hun rol getransformeerd van saai typewerk naar strategische marktanalyse. Onze salespijplijn is nu altijd gevuld met hoogwaardige leads.', author: 'Managing Partner, Vertrouwelijk MKB' },
-      { type: 'heading', level: 2, text: 'Het Blauwdruk: Automatiseer de Sleur, Ontketen de Groei' },
-      { type: 'paragraph', text: 'Deze transformatie laat zien hoe intelligente automatisering operationele knelpunten kan veranderen in concurrentievoordelen. Door herhalend onderzoek te automatiseren, kreeg het team de ruimte om relaties op te bouwen en deals te sluiten.' }
+      { type: 'heading', level: 2, text: 'Multi-Surface Engineering op Thuisbezorgd-Schaal' },
+      { type: 'paragraph', text: 'Homemade is een compleet bezorgplatform dat consumenten, zelfstandige chefs, zakelijke cateringklanten en operations admins realtime verbindt via iOS, Android en web.' }
     ]
   },
   {
     slug: 'project-4',
-    title: 'From Manual Outreach to Hyper-Personalized Engagement: AI-Powered Sales Revolution',
-    subtitle: 'How intelligent email automation enabled a B2B SaaS company to achieve 10x outreach volume while maintaining authentic personalization and human connection.',
-    category: 'Sales Automation',
-    client: 'Confidential SME',
-    industry: 'B2B SaaS',
-    location: 'Global Remote-first',
-    heroImage: '/images/sales_outreach_ai.png',
+    title: 'Car Listing Monitor — 24-Scraper Pan-European Engine',
+    subtitle: 'Concurrent monitoring engine with 24 scrapers covering all of Europe, bypassing strict anti-bot defenses for instant collector alerts.',
+    category: 'Real-Time Monitoring & Scraping',
+    client: 'Collectors & Automotive Sourcing',
+    industry: 'Automotive Intelligence',
+    location: 'Pan-European (24 Scrapers)',
+    heroImage: '/images/analytics_v2.png',
     overview: {
-      client: 'Global B2B SaaS SME (Remote-first operations)',
-      challenge: 'Scaling personalized email outreach without sacrificing quality or authenticity',
-      solution: 'Custom AI-powered email automation with human oversight and refinement',
-      timeline: '12 weeks development + integration + team training'
+      client: 'Pan-European Collector Car Sourcing Engine',
+      challenge: 'High-demand collector cars sell within minutes across 24 European marketplaces—all protected by Akamai anti-bot defenses',
+      solution: 'Multi-threaded concurrent scraper engine running 24 European market monitors with stealth bypass, smart deduplication, and instant alerts',
+      timeline: 'Production daemon + live web dashboard'
     },
     stats: [
-      { label: 'Outreach Volume', value: '10x', desc: 'From 100 to 1,000+ emails per SDR daily' },
-      { label: 'Time Saved', value: '90%', desc: 'Reduction in manual drafting time' },
-      { label: 'Pipeline Acceleration', value: '5x', desc: 'More qualified leads entering the funnel' },
-      { label: 'Personalization', value: '95%', desc: 'Authenticity maintained at scale' }
+      { label: 'Marketplaces', value: '24 Live', desc: 'Monitoring car markets across all of Europe' },
+      { label: 'Detection', value: 'Real-Time', desc: 'Instant alerts on new listings & price drops' },
+      { label: 'Duplicates', value: 'Zero', desc: 'Smart listing deduplication across sources' },
+      { label: 'Uptime', value: '24/7', desc: 'Continuous automated market polling' }
     ],
-    tools: ['OpenAI GPT API', 'Natural Language Processing', 'Email Automation Platform', 'CRM Integration', 'Analytics Dashboard'],
+    tools: ['Python', 'Flask Web UI', '24 EU Scrapers', 'Stealth Anti-Bot', 'Concurrent Polling'],
     content: [
-      { type: 'heading', level: 2, text: 'The Challenge: The Personalization vs. Scale Dilemma' },
-      { type: 'paragraph', text: 'Our client had built their success on strong relationships and genuinely personalized outreach. Each SDR could realistically send only 100-150 deeply personalized emails per day—a severe constraint when confronted with ambitious expansion goals.' },
-      { type: 'paragraph', text: 'They faced a choice between hiring more SDRs (linear cost increase), using generic email blasts (brand damage), or accepting growth limitations.' },
-      { type: 'box', title: '💸 The Scaling Trap', content: '<strong>Current Reality:</strong><br/>• 100-150 personalized emails per SDR daily.<br/>• High-quality outreach but limited volume.<br/>• Team burnout from repetitive manual drafting.<br/>• Growth bottlenecked by human capacity.<br/><br/><strong>Bad Options:</strong><br/>• <strong>Hire more SDRs:</strong> Linear cost increase, management complexity.<br/>• <strong>Generic email blasts:</strong> Brand damage, poor response rates, spam risk.<br/>• <strong>Accept limitations:</strong> Missed opportunities, competitive disadvantage.' },
-      { type: 'heading', level: 2, text: 'The Solution: AI-Powered Human Amplification' },
-      { type: 'paragraph', text: 'We developed a custom AI-powered email automation system that supercharged their efficiency. The system intelligently handles initial drafting while preserving the human touch that makes their outreach so effective.' },
-      { type: 'box', title: '🧠 How the AI Email System Works', content: '1. <strong>Smart Data Analysis:</strong> Ingests prospect company, role, and recent news.<br/>2. <strong>AI-Assisted Draft Generation:</strong> Creates natural, human-like language drafts.<br/>3. <strong>Human Review & Refinement:</strong> SDRs tweak and add personal touches.<br/>4. <strong>Automated Delivery & Tracking:</strong> Handles scheduling and engagement monitoring.<br/>5. <strong>Performance Optimization:</strong> Learns from response patterns.' },
-      { type: 'heading', level: 3, text: 'Technical Implementation' },
-      { type: 'paragraph', text: 'Key design principles focus on a human-centric workflow (AI drafts, human refines), authentic voice training to avoid rigid language, and contextual personalization using live data sources.' },
+      { type: 'heading', level: 2, text: 'Beating Anti-Bot Defenses Across 24 European Car Marketplaces' },
+      { type: 'paragraph', text: 'Built for rare-car collectors and automotive buyers, this monitoring engine runs 24 dedicated scrapers in parallel across Europe—including AutoScout24.nl, AutoScout24.de, Mobile.de, and regional European portals—sending instant desktop and email alerts the moment a matching vehicle appears.' },
       { type: 'list', items: [
-        '<strong>Smart Data Analysis:</strong> Gathers real-time company news, job updates, and profile highlights.',
-        '<strong>Human-in-the-loop:</strong> SDRs must review and approve every single email draft before it gets scheduled.',
-        '<strong>Custom Tone Profiles:</strong> AI adapts language style to match different sectors and personas.',
-        '<strong>Continuous Feedback Loop:</strong> System tracks opens, replies, and sentiment to adapt templates.'
-      ]},
-      { type: 'heading', level: 2, text: 'The Results: 10x Outreach Revolution' },
-      { type: 'paragraph', text: 'The AI system didn\'t just increase volume—it fundamentally transformed their sales development approach:' },
-      { type: 'box', title: '🎯 The Human-AI Partnership Model', content: '<strong>AI Handles:</strong> Data analysis, initial drafting, scheduling, tracking.<br/><strong>Humans Focus On:</strong> Strategic refinement, personal touches, relationship building.<br/><strong>Result:</strong> Authentic personalization at unprecedented scale.' },
-      { type: 'testimonial', quote: 'This AI-powered tool was the absolute game-changer. It didn\'t just make our team faster; it fundamentally amplified their existing capabilities a hundredfold.', author: 'CEO, Confidential SME' },
-      { type: 'heading', level: 2, text: 'The Blueprint: Turn Bottlenecks into Breakthroughs' },
-      { type: 'paragraph', text: 'This transformation demonstrates how intelligent automation can solve the classic "quality vs. quantity" dilemma. By combining AI efficiency with human insight, the company achieved scale without losing connection.' }
+        '<strong>24 European Scrapers:</strong> Modular concurrent architecture polling 24 European listing sources in parallel.',
+        '<strong>Smart Deduplication:</strong> Tracks every seen vehicle ID so buyers only get alerted on genuinely new postings or price drops.',
+        '<strong>Live Web Dashboard + Alerts:</strong> Configurable search criteria (make, model, price, year) with instant desktop and email notifications.'
+      ]}
     ],
-    titleNL: 'Van Handmatige Outreach naar Hyper-Gepersonaliseerde Engagement: De AI Salesrevolutie',
-    subtitleNL: 'Hoe e-mailautomatisering een B2B SaaS-bedrijf hielp om hun outreach-volume met 10x te verhogen, met behoud van authentieke personalisatie en menselijke connectie.',
+    titleNL: 'Car Listing Monitor — 24-Scraper Pan-Europese Engine',
+    subtitleNL: 'Parallelle monitoring-engine met 24 scrapers door heel Europa die anti-bot protectie omzeilt voor directe meldingen.',
     overviewNL: {
-      client: 'Wereldwijd B2B SaaS MKB (Remote-first operations)',
-      challenge: 'Opschalen van gepersonaliseerde e-mail outreach zonder verlies van kwaliteit of authenticiteit',
-      solution: 'Op maat gemaakte AI-gestuurde e-mailautomatisering met menselijk toezicht',
-      timeline: '12 weken ontwikkeling + integratie + teamtraining'
+      client: 'Pan-Europese Collector Car Sourcing Engine',
+      challenge: 'Zeldzame auto’s zijn binnen minuten verkocht op 24 Europese marktplaatsen — allemaal beschermd door Akamai',
+      solution: 'Multi-threaded engine met 24 Europese scrapers, stealth anti-bot bypass, slimme deduplicatie en directe alerts',
+      timeline: 'Productie-daemon + live webdashboard'
     },
     statsNL: [
-      { label: 'Outreach Volume', value: '10x', desc: 'Van 100 naar 1.000+ gepersonaliseerde e-mails per SDR per dag' },
-      { label: 'Tijdbesparing', value: '90%', desc: 'Minder tijd besteed aan handmatig schrijven' },
-      { label: 'Pijplijn Versnelling', value: '5x', desc: 'Meer gekwalificeerde leads in de funnel' },
-      { label: 'Personalisatie score', value: '95%', desc: 'Authenticiteit en responspercentages behouden' }
+      { label: 'Marktplaatsen', value: '24 Live', desc: 'Monitort automarkten door heel Europa' },
+      { label: 'Detectie', value: 'Realtime', desc: 'Directe meldingen bij nieuw aanbod & prijsdaling' },
+      { label: 'Dubbele Alerts', value: 'Nul', desc: 'Slimme deduplicatie over alle bronnen' },
+      { label: 'Draaitijd', value: '24/7', desc: 'Continue geautomatiseerde marktscan' }
     ],
     contentNL: [
-      { type: 'heading', level: 2, text: 'De Uitdaging: Het Dilemma tussen Personalisatie en Schaal' },
-      { type: 'paragraph', text: 'Onze klant had succes geboekt door sterke relaties en oprecht gepersonaliseerde outreach. Hun sales development representatives (SDR\'s) besteedden veel tijd aan het onderzoeken van elke prospect om ervoor te zorgen dat elke e-mail uniek aanvoelde en aansloot bij de ontvanger.' },
-      { type: 'paragraph', text: 'Deze zorgvuldige aanpak leverde uitstekende responspercentages op, maar vormde ook een blokkade voor groei. Een SDR kon realistisch gezien slechts 100-150 e-mails per dag sturen, wat te weinig was voor de ambitieuze groeidoelen.' },
-      { type: 'box', title: '💸 De Valkuil van Schalen', content: '<strong>Huidige Realiteit:</strong><br/>• 100-150 gepersonaliseerde e-mails per SDR per dag.<br/>• Hoge kwaliteit outreach, maar te laag volume.<br/>• SDR burn-out door repetitief schrijfwerk.<br/>• Groei gelimiteerd door menselijke capaciteit.<br/><br/><strong>Slechte Alternatieven:</strong><br/>• <strong>Meer SDR\'s aannemen:</strong> Lineaire kostenstijging, hoge overhead.<br/>• <strong>Massale bulkmailings:</strong> Merkschade, lage respons, risico op spam.' },
-      { type: 'heading', level: 2, text: 'De Oplossing: AI-Aangedreven Menselijke Versterking' },
-      { type: 'paragraph', text: 'We ontwikkelden een op maat gemaakt AI-aangedreven e-mailautomatiseringssysteem dat de efficiëntie van hun SDR-team vertienvoudigde. Het systeem verzorgt de eerste concepten, terwijl de SDR de controle behoudt en de persoonlijke toon bewaakt.' },
-      { type: 'box', title: '🧠 Hoe het AI E-mailsysteem Werkt', content: '1. <strong>Slimme Data-analyse:</strong> Analyseert prospectgegevens (bedrijf, branche, rol, recent nieuws).<br/>2. <strong>AI-Ondersteunde Concepten:</strong> Genereert gepersonaliseerde e-mailconcepten in natuurlijke taal.<br/>3. <strong>Menselijke Review:</strong> SDR\'s beoordelen en verfijnen de concepten en voegen persoonlijke nuances toe.<br/>4. <strong>Geautomatiseerde Verzending:</strong> Regelt planning, verzending en tracking.<br/>5. <strong>Feedbackloop:</strong> Systeem leert van geopende en beantwoorde mails.' },
-      { type: 'heading', level: 3, text: 'Technische Implementatie' },
-      { type: 'paragraph', text: 'Belangrijke ontwerpprincipes zijn een mensgerichte workflow (AI stelt op, mens verfijnt), training van de merkidentiteit en contextuele personalisatie op basis van live databronnen.' },
-      { type: 'list', items: [
-        '<strong>Slimme Data-analyse:</strong> Verzamelt realtime nieuws, baanswisselingen en profielhoogtepunten.',
-        '<strong>Menselijke controle:</strong> SDR\'s beoordelen en keuren elke e-mail handmatig goed.',
-        '<strong>Aangepaste toonprofielen:</strong> AI past schrijfstijl aan per sector en persona.',
-        '<strong>Feedbackloop:</strong> Systeem leert continu van geopende en beantwoorde mails.'
-      ]},
-      { type: 'heading', level: 2, text: 'De Resultaten: Een 10x Outreach Revolutie' },
-      { type: 'paragraph', text: 'Het AI-systeem verhoogde niet alleen het outreach-volume, maar veranderde de gehele salesaanpak:' },
-      { type: 'box', title: 'Het Mens-AI Samenwerkingsmodel', content: '<strong>AI Beheert:</strong> Data-analyse, eerste concepten, verzending en tracking.<br/><strong>Mens Focust Op:</strong> Geavanceerde verfijning, persoonlijke connectie en relatieopbouw.<br/><strong>Resultaat:</strong> Authentieke personalisatie op ongekende schaal.' },
-      { type: 'testimonial', quote: 'Deze AI-tool was een absolute gamechanger. Het maakte ons team niet alleen sneller, het versterkte hun capaciteiten honderdvoudig.', author: 'CEO, Vertrouwelijk MKB' }
+      { type: 'heading', level: 2, text: '24 Europese Automarktplaatsen Realtime Monitoren' },
+      { type: 'paragraph', text: 'Deze engine draait 24 dedicated scrapers parallel door heel Europa om Akamai anti-bot protectie te passeren, met slimme deduplicatie en directe desktop/e-mailalerts.' }
     ]
   },
   {
     slug: 'project-5',
-    title: 'The Intelligent CRM Revolution: Automating Warehouse & Field Sales Operations',
-    subtitle: 'How a custom, real-time CRM with automated workflows and AI lead-scoring helped a mid-sized European logistics provider eliminate manual coordination, double conversion rates, and save €80,000+ annually.',
-    category: 'Custom Software',
-    client: 'VeloTrans Logistics',
-    industry: 'Logistics & Supply Chain',
-    location: 'Belgium & Germany',
-    heroImage: '/images/custom_crm_logistics.png',
+    title: 'Spoonful POS & Android Ecosystem (Sunmi Hardware)',
+    subtitle: 'Native Kotlin Android POS terminal app and Google Play customer ordering app engineered for dedicated Sunmi POS terminals.',
+    category: 'Native Mobile & POS',
+    client: 'Spoonful',
+    industry: 'Food-Tech & POS Hardware',
+    location: 'The Netherlands',
+    heroImage: '/images/business_workflows_ui_1778858916837.png',
     overview: {
-      client: 'VeloTrans Logistics - European freight forwarding and warehousing provider',
-      challenge: 'Disjointed communication and manual Excel-based tracking blocking business growth',
-      solution: 'Custom real-time CRM integrated with warehouse capacity and AI automated quoting',
-      timeline: '12 weeks development + ERP integration'
+      client: 'Spoonful POS & Customer Ordering',
+      challenge: 'Running reliable in-store POS & customer ordering natively on dedicated Sunmi Android terminals with kiosk screen-lock',
+      solution: 'Custom Kotlin Android app locked to Spoonful POS workflows, paired with Google Play release tracks',
+      timeline: 'Production native Android & Sunmi hardware rollout'
     },
     stats: [
-      { label: 'Annual Cost Savings', value: '€80,000+', desc: 'Eliminated admin overhead and Salesforce licenses' },
-      { label: 'Coordination Time', value: '-90%', desc: 'Transitioned from manual calls to auto-sync' },
-      { label: 'Lead Conversion', value: '2.1x', desc: 'AI-prioritized lead scoring & fast quoting' },
-      { label: 'Order Accuracy', value: '99.8%', desc: 'Eliminated double-bookings & warehouse errors' }
+      { label: 'Hardware', value: 'Sunmi POS', desc: 'Dedicated terminal & kiosk screen-lock' },
+      { label: 'Platform', value: 'Native', desc: 'Built in Kotlin for maximum stability' },
+      { label: 'Distribution', value: 'Play Store', desc: 'Internal testing & production releases' },
+      { label: 'Order Sync', value: 'Real-Time', desc: 'Instant kitchen & receipt flow' }
     ],
-    tools: ['React', 'Supabase PostgreSQL', 'Node.js Serverless', 'OpenAI GPT API', 'Twilio API', 'SendGrid API'],
+    tools: ['Kotlin', 'Android SDK', 'Sunmi POS Hardware', 'Google Play Console', 'REST API'],
     content: [
-      { type: 'heading', level: 2, text: 'The Challenge: A Disjointed Logistics Operation' },
-      { type: 'paragraph', text: 'VeloTrans Logistics, a prominent mid-sized freight forwarding and warehousing provider based in Belgium with hubs extending into Germany, faced a severe operational crisis. Over a five-year period of rapid expansion, the company\'s internal coordination mechanisms had failed to keep pace with sales growth. Field sales representatives were constantly on the road, meeting manufacturing clients and sourcing new business, but they were logging their client interactions on paper notebooks or personal text files. Meanwhile, warehouse staff tracked available pallet slots and fleet loading capacities on manual, disconnected Excel spreadsheets that were updated only once daily. Back-office office coordinators were forced to act as human routing switches, constantly fielding phone calls, parsing WhatsApp messages, and copy-pasting data to align sales expectations with warehouse reality. This operational chaos led to severe bottlenecks: sales reps sold freight space that was already booked, quote requests from prospects were left unanswered for days, and freight trucks often ran half-empty because of outdated routing coordination.' },
-      { type: 'paragraph', text: 'The lack of central visibility created a double-booking problem that directly impacted the company\'s bottom line. Warehouse managers often reported capacity deficits only after sales representatives had already signed agreements with new clients, leading to emergency warehouse rentals at high premiums. Furthermore, the manual quote preparation process meant that sales reps had to call the back office to calculate pricing, causing delays that averaged 4 to 24 hours. In the fast-moving logistics market, where shippers demand instant pricing, these delays caused VeloTrans to lose up to 35% of all qualified inbound leads to faster competitors. The back-office team was burning out, spending their entire day resolving coordination errors and tracking down missing lead sheets rather than focusing on customer retention or strategic operations.' },
-      { type: 'box', title: '💸 The Operational Coordination Deficit', content: '<strong>The Manual Workflow Trap:</strong><br/>• A single freight shipment required up to 14 manual touchpoints between sales, back-office, and warehouse.<br/>• Zero real-time synchronization between road sales teams and the physical warehouse floor.<br/>• Lead response times averaged 12 hours, leading to high lead drop-off rates.<br/>• Off-the-shelf CRM solutions required expensive customizations to handle dynamic cargo dimension calculations.' },
-      { type: 'heading', level: 2, text: 'The Solution: An Intelligent, Unified CRM System' },
-      { type: 'paragraph', text: 'Realizing that their growth was fundamentally blocked by this administrative bottleneck, VeloTrans reached out to AutoFlow Studio to build a custom solution. Instead of trying to force a bloated, generic enterprise CRM to fit their unique logistical workflows, we proposed a custom-built, real-time Intelligent CRM System. This custom CRM would serve as a unified source of truth for all three key departments: the field sales reps, the back-office dispatchers, and the warehouse managers. By leveraging a real-time database architecture, we could synchronize sales bookings and warehouse capacities instantly, eliminating the need for manual routing and phone calls.' },
-      { type: 'paragraph', text: 'The core design of the VeloTrans Intelligent CRM was centered around speed, mobility, and ease of use. For the field sales reps, we built a mobile-responsive interface that allowed them to input cargo requirements, dimensions, and customer details directly from their smartphones while standing in a client\'s warehouse. The mobile system integrated with the phone\'s camera, enabling reps to upload photos of freight directly into the customer profile. The back-office received an advanced administrative dashboard featuring a persistent activity sidebar that tracked all ongoing interactions and dispatch updates in real-time. Warehouse managers were equipped with a simple tablet-optimized dashboard to log incoming and outgoing pallets in seconds, automatically updating the central capacity database.' },
-      { type: 'list', items: [
-        '<strong>Real-Time Capacity Synchronization:</strong> Connects warehouse storage levels and fleet cargo capacities to the sales dashboard instantly, preventing double-bookings.',
-        '<strong>Mobile-Responsive Sales Portal:</strong> Allows field sales reps to log customer visits, upload photos of cargo, and create pipeline updates directly from the road.',
-        '<strong>Persistent Activity Feed:</strong> Office coordinators can view every logged phone call, customer email, and status update in a live timeline without reloading the page.',
-        '<strong>OpenAI-Powered Lead Parser:</strong> Automatically parses incoming raw email inquiries, extracts cargo dimensions, weight, pickup location, and delivery details, and inputs them as pre-filled lead cards.',
-        '<strong>Automated SMS & WhatsApp Dispatch Alerts:</strong> Sends instant notifications to warehouse managers and delivery drivers when a shipment is booked or rescheduled.'
-      ]},
-      { type: 'heading', level: 3, text: 'Technical Implementation Details' },
-      { type: 'paragraph', text: 'The technical architecture of the system was engineered for maximum performance, real-time updates, and security. We utilized React for the front-end interface, styling it with a custom Vanilla CSS design system that incorporated modern, glassmorphic visual aesthetics. The backend was powered by Supabase, leveraging its PostgreSQL real-time database capabilities through WebSockets to push live updates to all connected clients instantly. This meant that the moment a warehouse worker scanned a pallet out of the warehouse, the sales rep\'s dashboard miles away immediately updated to show the newly available capacity. We integrated the OpenAI GPT API to handle unstructured email ingestion, transforming messy email inquiries into highly structured JSON data payloads that automatically populated the sales CRM.' },
-      { type: 'paragraph', text: 'Security and reliability were paramount. Because the system handled sensitive client pricing and warehouse inventory data, we implemented Row-Level Security (RLS) in the Supabase PostgreSQL database, ensuring that sales representatives could only view their own leads, while administrators retained full system-wide access. The background automation workers were built using serverless Node.js functions, executing complex routing calculations and dispatching automated emails via SendGrid and SMS alerts via Twilio. This architecture allowed VeloTrans to bypass expensive hosting and server maintenance fees, keeping their recurring system operating costs under €100 per month.' },
-      { type: 'heading', level: 2, text: 'The Results: A Scalable Operational Engine' },
-      { type: 'paragraph', text: 'The implementation of the custom CRM brought immediate, transformational changes to VeloTrans Logistics. Within the first two weeks of launch, manual phone coordination between sales and the warehouse dropped by 90%. Field sales representatives no longer had to call the office to confirm warehouse slot availability; they could check the live capacity indicator on their mobile phones and sign contracts with clients immediately, with 100% confidence. Double-booking errors, which had previously cost the company thousands of euros in client refunds and emergency rentals, were completely eliminated.' },
-      { type: 'paragraph', text: 'The most significant impact, however, was on conversion rates. By integrating the AI-powered lead parser and automated quoting workflow, VeloTrans was able to cut their average lead response time from 12 hours to under 2 minutes. When a prospective client emailed VeloTrans requesting a quote, the AI parsed the email, calculated the pricing based on regional rate sheets, drafted a customized PDF proposal, and placed it in the sales rep\'s queue for approval. With one click, the rep sent the proposal. The prospect received a professional quote in less than five minutes of their initial email. This rapid response rate doubled their inbound conversion rates, turning previously wasted leads into profitable customer contracts.' },
-      { type: 'box', title: '📈 Measurable Business Outcomes', content: '<strong>VeloTrans Logistics Outcomes:</strong><br/>• <strong>€80,000+ Annual Cost Savings:</strong> Eliminated costly software licenses and reduced admin overhead.<br/>• <strong>2.1x Lead Conversion Rate:</strong> Automated response speed secured contracts before competitors could reply.<br/>• <strong>90% Coordination Time Reduction:</strong> Reclaimed hours previously spent on manual calls and emails.<br/>• <strong>Zero Double-Bookings:</strong> Dynamic real-time database sync ensured 100% capacity accuracy.' },
-      { type: 'testimonial', quote: 'The custom CRM developed by AutoFlow Studio transformed our entire operation. For the first time, our field reps, warehouse staff, and back-office are operating on a single source of truth. We doubled our lead conversions in three months, and our team is finally focused on growing the business rather than managing spreadsheets. It is the best investment we have ever made.', author: 'Marcus De Backer, Chief Operations Officer, VeloTrans Logistics' },
-      { type: 'heading', level: 2, text: 'Blueprint: Turn Custom Software Into Your Competitive Advantage' },
-      { type: 'paragraph', text: 'The VeloTrans case study represents a powerful blueprint for mid-sized logistics and service businesses. While many organizations believe that high-cost enterprise software is the only path to modernization, VeloTrans proved that custom-built solutions tailored specifically to existing workflows yield a far higher ROI. Rather than changing their operations to fit a rigid CRM template, they built software around their strengths. By automating the routine coordination processes and data entry, they freed their human staff to do what they do best: build relationships, negotiate with partners, and deliver exceptional service.' },
-      { type: 'box', title: '🚀 Key Takeaways', content: '• <strong>Customize for the Edge Case:</strong> Logistics involves unique calculations (cargo volume, regional rates). Off-the-shelf CRMs struggle with these, making custom code the superior choice.<br/>• <strong>Real-time Speed Wins:</strong> The faster you respond to a B2B inquiry, the higher your chances of closing the deal. Automate the drafting process to respond in minutes, not hours.<br/>• <strong>Protect Your Data:</strong> Robust database security (RLS) is essential when sharing data across field reps and external partners.<br/>• <strong>Empower, Don\'t Replace:</strong> The goal of automation is to eliminate administrative drag, letting sales reps spend more time in front of customers.' }
+      { type: 'heading', level: 2, text: 'Native Kotlin Engineered for Physical POS Hardware' },
+      { type: 'paragraph', text: 'Engineered natively in Kotlin for Sunmi POS terminals, this app locks physical in-store hardware directly to Spoonful ordering and merchant workflows with real-time backend synchronization.' }
     ],
-    titleNL: 'De Intelligente CRM-Revolutie: Magazijn- en Buitendienstoperaties Automatiseren',
-    subtitleNL: 'Hoe een op maat gemaakt, realtime CRM met geautomatiseerde workflows en AI-leadscoring een middelgrote Europese logistieke dienstverlener hielp om handmatige coördinatie te elimineren, conversieratio\'s te verdubbelen en jaarlijks €80.000+ te besparen.',
+    titleNL: 'Spoonful POS & Android Ecosysteem (Sunmi Hardware)',
+    subtitleNL: 'Native Kotlin Android POS-terminalapp en Google Play klantenapp gebouwd voor fysieke Sunmi POS-terminals.',
     overviewNL: {
-      client: 'VeloTrans Logistics - Europese freight forwarder en warehousing provider',
-      challenge: 'Gefragmenteerde communicatie en handmatige Excel-gebaseerde tracking remden de groei',
-      solution: 'Op maat gemaakt realtime CRM geïntegreerd met magazijncapaciteit en AI-offertes',
-      timeline: '12 weken ontwikkeling + ERP-integratie'
+      client: 'Spoonful POS & Klantenapp',
+      challenge: 'Betrouwbare in-store POS en klantenbestellingen draaien op dedicated Sunmi Android-terminals met kiosk screen-lock',
+      solution: 'Maatwerk Kotlin Android-app gekoppeld aan backend orderflows en Google Play Console releases',
+      timeline: 'Productie native Android & Sunmi hardware-uitrol'
     },
     statsNL: [
-      { label: 'Jaarlijkse Kostenbesparing', value: '€80.000+', desc: 'Geen Salesforce-licenties of administratieve overhead meer' },
-      { label: 'Coördinatietijd', value: '-90%', desc: 'Overgestapt van handmatige gesprekken naar automatische synchronisatie' },
-      { label: 'Leadconversie', value: '2.1x', desc: 'AI-prioritering en directe offertegeneratie' },
-      { label: 'Ordernauwkeurigheid', value: '99.8%', desc: 'Fouten door dubbele boekingen volledig geëlimineerd' }
+      { label: 'Hardware', value: 'Sunmi POS', desc: 'Dedicated terminal & kiosk screen-lock' },
+      { label: 'Platform', value: 'Native', desc: 'Gebouwd in Kotlin voor maximale stabiliteit' },
+      { label: 'Distributie', value: 'Play Store', desc: 'Interne test- & productiereleases' },
+      { label: 'Ordersync', value: 'Realtime', desc: 'Directe keuken- & bonflow' }
     ],
     contentNL: [
-      { type: 'heading', level: 2, text: 'De Uitdaging: Gefragmenteerde Logistieke Operaties' },
-      { type: 'paragraph', text: 'VeloTrans Logistics, een grote logistieke dienstverlener in België en Duitsland, kampte met een operationele crisis door te snelle groei. Buitendienstmedewerkers noteerden klantinformatie in papieren schriftjes of losse tekstbestanden. Magazijnmedewerkers hielden de opslagruimte en vrachtwagencapaciteit bij in handmatige Excel-sheets die slechts eenmaal per dag werden bijgewerkt. De binnendienst functioneerde als menselijke telefooncentrale en probeerde continu via WhatsApp de verkoop- en magazijngegevens op elkaar af te stemmen. Dit zorgde voor ernstige knelpunten: er werd vrachtruimte verkocht die al bezet was, offertes bleven dagen liggen en vrachtwagens reden deels leeg rond.' },
-      { type: 'paragraph', text: 'Het gebrek aan gecentraliseerd inzicht veroorzaakte dubbelboekingen die de winstgevendheid direct schaadden. VeloTrans verloor tot 35% van al hun inkomende leads aan snellere concurrenten omdat het handmatig opstellen van een offerte uren tot dagen in beslag nam. De binnendienst liep tegen een burn-out aan door de constante brandjes die ze moesten blussen en het herstellen van administratieve fouten.' },
-      { type: 'box', title: '💸 Het Logistieke Coördinatieprobleem', content: '<strong>De Handmatige Workflow:</strong><br/>• Eén enkele zending vereiste tot 14 handmatige acties tussen verkoop, kantoor en magazijn.<br/>• Geen realtime synchronisatie tussen de buitendienst en de magazijnvloer.<br/>• Reactietijd op offertes gemiddeld 12 uur, wat leidde tot veel afgehaakte leads.<br/>• Standaard CRM\'s pasten niet bij hun specifieke volumeberekeningen.' },
-      { type: 'heading', level: 2, text: 'De Oplossing: Een Intelligent, Geïntegreerd CRM-Systeem' },
-      { type: 'paragraph', text: 'VeloTrans koos voor AutoFlow Studio om een realtime Intelligent CRM-systeem te bouwen. In plaats van een log en duur standaardpakket, ontwikkelden we software die exact paste bij hun logistieke processen. Dit CRM fungeert nu als de enige bron van waarheid voor de buitendienst, binnendienst en het magazijn.' },
-      { type: 'paragraph', text: 'Voor de buitendienst bouwden we een mobiel portaal om direct bij de klant ladinggegevens en foto\'s in te voeren. De binnendienst kreeg een administratief dashboard met een live activity feed, en het magazijn kreeg een tablet-dashboard om realtime inkomende en uitgaande pallets te registreren.' },
-      { type: 'list', items: [
-        '<strong>Realtime Capaciteitssynchronisatie:</strong> Directe koppeling van opslagruimte aan het verkoopdashboard om dubbelboekingen te voorkomen.',
-        '<strong>Mobiel Sales Portaal:</strong> Sales reps loggen klantbezoeken en uploaden foto\'s direct vanaf de weg.',
-        '<strong>Live Activiteitenstroom:</strong> Kantoormedewerkers zien elke statuswijziging, mail en notitie direct in hun feed.',
-        '<strong>AI Email Parser:</strong> OpenAI GPT leest inkomende aanvragen, extraheert afmetingen en gewicht en maakt automatisch een concept-offerte aan.',
-        '<strong>Automatische Dispatch Alerts:</strong> Directe notificaties via WhatsApp/SMS naar chauffeurs en magazijnmanagers.'
-      ]},
-      { type: 'heading', level: 3, text: 'Technische Realisatie' },
-      { type: 'paragraph', text: 'Het systeem is gebouwd met React en Tailwind CSS aan de voorkant, en een Supabase PostgreSQL database met realtime WebSockets aan de achterkant. Zodra een magazijnmedewerker een pallet scant, ziet de salesmedewerker direct de bijgewerkte capaciteit op zijn scherm. We integreerden de OpenAI GPT API om de ongestructureerde e-mailstroom te automatiseren, en serverloze Node.js-functies om offertes en alerts (via SendGrid en Twilio) te versturen.' },
-      { type: 'heading', level: 2, text: 'De Resultaten: Een Schaalbare Logistieke Motor' },
-      { type: 'paragraph', text: 'De implementatie leverde direct spectaculaire resultaten op: de handmatige afstemming daalde met 90% in de eerste twee weken. Fouten door dubbele boekingen behoorden direct tot het verleden. Dankzij de AI-offertetool daalde de reactietijd van 12 uur naar minder dan 2 minuten, wat de conversieratio van inkomende leads direct verdubbelde.' },
-      { type: 'box', title: '📈 Meetbare Bedrijfsresultaten', content: '<strong>Resultaten VeloTrans Logistics:</strong><br/>• <strong>€80.000+ Jaarlijkse Besparing:</strong> Geen dure softwarelicenties en minder administratieve overhead.<br/>• <strong>2.1x Hogere Leadconversie:</strong> Directe offertes zorgden dat deals werden gesloten voordat concurrenten reageerden.<br/>• <strong>90% Minder Binnendienst Overleg:</strong> Geen eindeloze telefoontjes meer over capaciteit.<br/>• <strong>Foutloos Magazijnbeheer:</strong> Realtime updates garanderen 100% datanauwkeurigheid.' },
-      { type: 'testimonial', quote: 'Het custom CRM van AutoFlow Studio heeft onze hele organisatie getransformeerd. We werken nu allemaal met dezelfde realtime gegevens. Onze conversie verdubbelde in drie maanden en ons team kan zich eindelijk richten op groei in plaats van op spreadsheets.', author: 'Marcus De Backer, Chief Operations Officer, VeloTrans Logistics' }
+      { type: 'heading', level: 2, text: 'Native Kotlin voor Fysieke POS Hardware' },
+      { type: 'paragraph', text: 'Gebouwd in Kotlin om fysieke Sunmi POS-terminals om te zetten in stabiele, vergrendelde bestel- en merchantstations.' }
+    ]
+  },
+  {
+    slug: 'project-6',
+    title: 'Rijschool Teez — Full-Stack Driving School Platform',
+    subtitle: 'Custom student registration, vehicle showcase, transparent pricing tiers, admin portal, and instant automated email confirmations.',
+    category: 'Custom Web Platforms',
+    client: 'Rijschool Teez',
+    industry: 'Education & Mobility',
+    location: 'The Netherlands',
+    heroImage: '/images/website_integrations_ui_1778858900750.png',
+    overview: {
+      client: 'Rijschool Teez',
+      challenge: 'Replacing static brochure sites with a complete student onboarding, pricing, and admin management platform',
+      solution: 'Custom web application with live student registration, admin portal, and automated transactional email delivery',
+      timeline: 'Full-stack production build & deployment'
+    },
+    stats: [
+      { label: 'Intake', value: '24/7', desc: 'Self-service student registration & booking' },
+      { label: 'Confirmations', value: 'Instant', desc: 'Automated email dispatch on signup' },
+      { label: 'Management', value: '1 Portal', desc: 'Centralized admin dashboard for leads' },
+      { label: 'Ownership', value: '100%', desc: 'Zero monthly SaaS booking fees' }
+    ],
+    tools: ['React', 'TypeScript', 'Admin Portal', 'Automated Email API'],
+    content: [
+      { type: 'heading', level: 2, text: 'Complete Digital Platform for a Modern Driving School' },
+      { type: 'paragraph', text: 'Built from scratch for Rijschool Teez, the platform unifies lesson packages, vehicle showcase, FAQ, online student registration, automated email notifications, and an internal admin portal in one fast web experience.' }
+    ],
+    titleNL: 'Rijschool Teez — Full-Stack Rijschool Platform',
+    subtitleNL: 'Maatwerk leerlingregistratie, lesauto-overzicht, transparante pakketten, adminportaal en directe automatische bevestigingen.',
+    overviewNL: {
+      client: 'Rijschool Teez',
+      challenge: 'Een statische website vervangen door een compleet platform voor aanmeldingen, pakketten en adminbeheer',
+      solution: 'Maatwerk webapplicatie met online leerlingregistratie, adminportaal en automatische e-mailafhandeling',
+      timeline: 'Full-stack productiebuild & deployment'
+    },
+    statsNL: [
+      { label: 'Aanmeldingen', value: '24/7', desc: 'Zelfstandige leerlingregistratie & boeking' },
+      { label: 'Bevestiging', value: 'Direct', desc: 'Automatische e-mail bij elke aanvraag' },
+      { label: 'Beheer', value: '1 Portaal', desc: 'Centraal admindashboard voor leads' },
+      { label: 'Eigendom', value: '100%', desc: 'Geen maandelijkse SaaS-licentiekosten' }
+    ],
+    contentNL: [
+      { type: 'heading', level: 2, text: 'Compleet Digitaal Platform voor Rijschool Teez' },
+      { type: 'paragraph', text: 'Gebouwd op maat voor Rijschool Teez met online inschrijvingen, prijspakketten, een intern adminportaal en directe automatische e-mailbevestiging.' }
+    ]
+  },
+  {
+    slug: 'project-7',
+    title: 'Custom B2B & Partner CRM Suite',
+    subtitle: 'Multiple battle-tested custom CRMs shipped in production for partner pipelines, revenue tracking, and team scheduling—with zero per-seat SaaS fees.',
+    category: 'Production CRMs',
+    client: 'Multiple B2B & Food-Tech Teams',
+    industry: 'B2B & Operations',
+    location: 'The Netherlands',
+    heroImage: '/images/crm_dashboard_mockup.png',
+    overview: {
+      client: 'Multi-Team Production CRM Deployments',
+      challenge: 'Growing teams outgrew rigid off-the-shelf CRMs and hated paying escalating per-seat subscription fees',
+      solution: 'Custom-engineered CRMs tailored to each team’s exact sales stages, partner onboarding flows, and calendar scheduling',
+      timeline: 'Multiple live production CRM deployments'
+    },
+    stats: [
+      { label: 'Seat Fees', value: '€0/user', desc: 'Zero per-seat SaaS scaling tax' },
+      { label: 'Views', value: '4 Modes', desc: 'Kanban, table, calendar & team tasks' },
+      { label: 'Fit', value: '100%', desc: 'Built around each team’s exact pipeline' },
+      { label: 'Speed', value: 'Real-Time', desc: 'Instant sync across sales & ops' }
+    ],
+    tools: ['Custom CRM', 'Role-Based Access', 'Calendar Sync', 'Serverless APIs'],
+    content: [
+      { type: 'heading', level: 2, text: 'Production CRMs Built for Real Operational Speed' },
+      { type: 'paragraph', text: 'Instead of forcing teams into rigid templates, we engineered and deployed multiple custom production CRMs—covering B2B sales pipelines, merchant/partner onboarding, and integrated calendar scheduling—all owned outright with zero per-seat fees.' }
+    ],
+    titleNL: 'Maatwerk B2B & Partner CRM Suite',
+    subtitleNL: 'Meerdere op maat gebouwde CRM-systemen in productie voor partnerpipelines, omzettracking en teamplanning — zonder per-seat kosten.',
+    overviewNL: {
+      client: 'Meerdere B2B & Food-Tech Teams',
+      challenge: 'Groeiende teams liepen vast in rigide standaard-CRM’s en hoge abonnementskosten per gebruiker',
+      solution: 'Maatwerk CRM’s afgestemd op exacte salesfasen, partner-onboarding en geïntegreerde planning',
+      timeline: 'Meerdere live productie-implementaties'
+    },
+    statsNL: [
+      { label: 'Licentiekosten', value: '€0/seat', desc: 'Geen stijgende kosten bij teamgroei' },
+      { label: 'Weergaven', value: '4 Modi', desc: 'Kanban, tabel, kalender & taken' },
+      { label: 'Aansluiting', value: '100%', desc: 'Exact gebouwd rond het eigen salesproces' },
+      { label: 'Snelheid', value: 'Realtime', desc: 'Directe synchronisatie tussen sales & ops' }
+    ],
+    contentNL: [
+      { type: 'heading', level: 2, text: 'Productie-CRM’s Gebouwd voor Echte Snelheid' },
+      { type: 'paragraph', text: 'In plaats van teams in vaste sjablonen te dwingen, bouwden we meerdere maatwerk CRM-systemen voor salespipelines, partner-onboarding en planning — volledig in eigen beheer.' }
+    ]
+  },
+  {
+    slug: 'project-8',
+    title: 'Fresh Leads App & Geo-Intelligence Scraper Suite',
+    subtitle: 'Multi-country B2B & HoReCa discovery engine: 5,810+ mapped venues, PC4 GeoJSON heatmaps, KvK extraction, and OSINT/LinkedIn enrichment.',
+    category: 'Data & Geo-Intelligence',
+    client: 'Fresh Leads / Multi-Country Outbound',
+    industry: 'B2B Data Intelligence',
+    location: 'NL, BE, DE, UK, US & CA',
+    heroImage: '/images/outreach-automation.webp',
+    overview: {
+      client: 'Fresh Leads Geo-Intelligence Platform',
+      challenge: 'Finding verified decision-makers by postal district and vertical across 6 countries without stale third-party databases',
+      solution: 'Interactive Mapbox & PC4 GeoJSON district analyzers, Dutch KvK registry extractors, cross-border B2B scrapers, and automated OSINT enrichment',
+      timeline: 'Production intelligence suite across 6 countries'
+    },
+    stats: [
+      { label: 'Venues Mapped', value: '5,810+', desc: '4,976 Amsterdam + 834 Enschede spots' },
+      { label: 'Coverage', value: '6 Countries', desc: 'NL, BE, DE, UK, US & CA verticals' },
+      { label: 'Verification', value: 'KvK + OSINT', desc: 'Registry, domain & LinkedIn enrichment' },
+      { label: 'Export', value: '1-Click', desc: 'Clean CRM-ready decision-maker lists' }
+    ],
+    tools: ['Mapbox GL JS', 'GeoJSON PC4', 'KvK Registry API', 'Python Scrapers', 'OSINT Enrichment'],
+    content: [
+      { type: 'heading', level: 2, text: 'From Raw Geo-Data to Verified Decision-Maker Leads' },
+      { type: 'paragraph', text: 'Combining interactive Mapbox GL JS heatmaps across 4,976 Amsterdam and 834 Enschede venues, PC4 GeoJSON district scoring, Dutch Chamber of Commerce (KvK) extraction, and cross-border B2B scrapers across 6 countries, this platform turns raw geographic data into verified, CRM-ready prospect lists.' }
+    ],
+    titleNL: 'Fresh Leads App & Geo-Intelligence Scraper Suite',
+    subtitleNL: 'Internationale B2B & HoReCa discovery-engine: 5.810+ locaties in kaart, PC4 GeoJSON-heatmaps, KvK-extractie en OSINT-verrijking.',
+    overviewNL: {
+      client: 'Fresh Leads Geo-Intelligence Platform',
+      challenge: 'Geverifieerde beslissers vinden per postcodegebied en sector in 6 landen zonder verouderde leadlijsten',
+      solution: 'Interactieve Mapbox & PC4 GeoJSON-wijkanalyses, KvK-extractie, internationale B2B-scrapers en automatische OSINT-verrijking',
+      timeline: 'Productie data-suite over 6 landen'
+    },
+    statsNL: [
+      { label: 'In Kaart', value: '5.810+', desc: '4.976 Amsterdam + 834 Enschede zaken' },
+      { label: 'Dekking', value: '6 Landen', desc: 'NL, BE, DE, UK, US & CA sectoren' },
+      { label: 'Verrijking', value: 'KvK + OSINT', desc: 'Register-, domein- & LinkedIn-validatie' },
+      { label: 'Export', value: '1-Klik', desc: 'Direct bruikbare CRM-leadlijsten' }
+    ],
+    contentNL: [
+      { type: 'heading', level: 2, text: 'Van Ruwe Geo-Data naar Geverifieerde Leads' },
+      { type: 'paragraph', text: 'Door interactieve Mapbox GL JS kaarten over 5.810+ horecalocaties, PC4 GeoJSON-analyses en KvK-extractie te combineren levert dit platform direct geverifieerde B2B-leads op.' }
+    ]
+  },
+  {
+    slug: 'project-9',
+    title: 'WhatsApp AI Agent, Batch AI & Custom MCP Servers',
+    subtitle: 'Custom Model Context Protocol servers giving AI agents persistent memory, live database access, and autonomous WhatsApp & media execution.',
+    category: 'AI Agents & MCP Tooling',
+    client: 'AI Infrastructure & Operations',
+    industry: 'AI Tooling & MCP',
+    location: 'The Netherlands',
+    heroImage: '/images/ai_chatbot_ui_1778858881732.png',
+    overview: {
+      client: 'Custom MCP Servers & Autonomous Agent Infrastructure',
+      challenge: 'Giving AI assistants real persistent memory, live operational database access, and safe WhatsApp/social execution',
+      solution: 'Custom Model Context Protocol servers, conversational WhatsApp CRM agents with human-in-the-loop guardrails, and batch media pipelines',
+      timeline: 'Production AI infrastructure & developer tooling'
+    },
+    stats: [
+      { label: 'Response Time', value: 'Instant', desc: '24/7 WhatsApp & CRM lead handling' },
+      { label: 'Guardrails', value: '100%', desc: 'Human approval on sensitive actions' },
+      { label: 'Context', value: 'Persistent', desc: 'Cross-session memory via custom MCP' },
+      { label: 'Production', value: 'Batch AI', desc: 'Automated visual & copy pipelines' }
+    ],
+    tools: ['Model Context Protocol (MCP)', 'WhatsApp API', 'Claude & OpenAI', 'Batch AI', 'Docker'],
+    content: [
+      { type: 'heading', level: 2, text: 'Real AI Plumbing: MCP Servers & Autonomous Agents' },
+      { type: 'paragraph', text: 'Beyond simple prompt wrappers, we build custom Model Context Protocol servers that connect AI models to persistent memory, email workflows, and live operational databases—paired with 24/7 WhatsApp CRM agents and high-throughput batch creative generators.' }
+    ],
+    titleNL: 'WhatsApp AI Agent, Batch AI & Eigen MCP Servers',
+    subtitleNL: 'Eigen Model Context Protocol servers die AI-agents persistent geheugen, live databasetoegang en autonome WhatsApp-opvolging geven.',
+    overviewNL: {
+      client: 'Eigen MCP Servers & Autonome Agent-Infrastructuur',
+      challenge: 'AI-assistenten voorzien van persistent geheugen, directe databasetoegang en veilige WhatsApp-opvolging',
+      solution: 'Eigen Model Context Protocol servers, WhatsApp CRM-agents met menselijke goedkeuring en batch media-pipelines',
+      timeline: 'Productie AI-infrastructuur & tooling'
+    },
+    statsNL: [
+      { label: 'Reactietijd', value: 'Direct', desc: '24/7 WhatsApp & CRM leadopvolging' },
+      { label: 'Veiligheid', value: '100%', desc: 'Menselijk akkoord bij gevoelige acties' },
+      { label: 'Context', value: 'Persistent', desc: 'Geheugen over sessies via eigen MCP' },
+      { label: 'Productie', value: 'Batch AI', desc: 'Geautomatiseerde beeld- & tekstpipelines' }
+    ],
+    contentNL: [
+      { type: 'heading', level: 2, text: 'Echte AI-Infrastructuur: MCP Servers & Agents' },
+      { type: 'paragraph', text: 'We bouwen eigen Model Context Protocol servers die AI-modellen verbinden met persistent geheugen en live databases, gecombineerd met 24/7 WhatsApp CRM-agents.' }
+    ]
+  },
+  {
+    slug: 'project-10',
+    title: 'Multi-Channel Outbound, SMS & Server-Side Ad Tracking',
+    subtitle: 'High-throughput messaging and attribution stack: server-side Meta Conversions API, Twilio SMS gateway, and MX-verified email outreach.',
+    category: 'Outbound & Ad Infrastructure',
+    client: 'Growth & Attribution Engineering',
+    industry: 'Marketing & Messaging Infra',
+    location: 'Global',
+    heroImage: '/images/sales_outreach_ai.png',
+    overview: {
+      client: 'In-House Outbound & Attribution Stack',
+      challenge: 'Browser ad blockers broke conversion tracking, while multi-channel outreach across email, SMS, and communities was fragmented',
+      solution: 'Server-side Meta CAPI event pipeline, Twilio SMS dispatch platform, Go messaging engine, and MX-verified email sequencing',
+      timeline: 'Modular production outbound & tracking stack'
+    },
+    stats: [
+      { label: 'Attribution', value: 'Server-Side', desc: 'Accurate Meta CAPI event tracking' },
+      { label: 'Channels', value: '3 Live', desc: 'Email, SMS & community outreach' },
+      { label: 'Deliverability', value: 'MX Verified', desc: 'Automated domain & bounce checks' },
+      { label: 'Follow-Up', value: '10× Scale', desc: 'Automated multi-step sequences' }
+    ],
+    tools: ['Meta Conversions API', 'Twilio SMS', 'Go (Golang)', 'MX/SMTP Validation', 'Webhooks'],
+    content: [
+      { type: 'heading', level: 2, text: 'Full-Stack Messaging & Server-Side Attribution' },
+      { type: 'paragraph', text: 'From server-side Meta Conversions API tracking to automated Twilio SMS campaigns, a compiled Go community messaging engine, and MX-verified email sequencing, every acquisition channel runs on reliable, owned infrastructure.' }
+    ],
+    titleNL: 'Multi-Channel Outbound, SMS & Server-Side Ad Tracking',
+    subtitleNL: 'Messaging- en attributiestack: server-side Meta Conversions API, Twilio SMS-gateway en MX-geverifieerde e-mailverzending.',
+    overviewNL: {
+      client: 'Eigen Outbound & Attributie Stack',
+      challenge: 'Adblockers verstoorden conversietracking en outbound over e-mail, SMS en communities was versnipperd',
+      solution: 'Server-side Meta CAPI pipeline, Twilio SMS-platform, Go messaging-engine en MX-geverifieerde e-mailsequencing',
+      timeline: 'Modulaire productie outbound- & trackingstack'
+    },
+    statsNL: [
+      { label: 'Attributie', value: 'Server-Side', desc: 'Nauwkeurige Meta CAPI conversietracking' },
+      { label: 'Kanalen', value: '3 Live', desc: 'E-mail, SMS & community outreach' },
+      { label: 'Deliverability', value: 'MX Verified', desc: 'Automatische domein- & bouncechecks' },
+      { label: 'Opvolging', value: '10× Schaal', desc: 'Geautomatiseerde multi-step flows' }
+    ],
+    contentNL: [
+      { type: 'heading', level: 2, text: 'Full-Stack Messaging & Server-Side Attributie' },
+      { type: 'paragraph', text: 'Van server-side Meta Conversions API tracking tot geautomatiseerde Twilio SMS-campagnes, een snelle Go messaging-engine en MX-geverifieerde e-mailsequencing.' }
     ]
   }
 ];

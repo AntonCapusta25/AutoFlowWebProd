@@ -28,8 +28,8 @@ const card = {
 const socialBtn = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
   width: '44px', height: '44px', borderRadius: '50%',
-  background: 'linear-gradient(135deg,#d1bbfb,#a78bfa)',
-  color: 'white', textDecoration: 'none', transition: 'transform 0.2s, box-shadow 0.2s',
+  background: 'linear-gradient(135deg,#ffffff,#d1bbfb)',
+  color: '#0b0b10', textDecoration: 'none', transition: 'transform 0.2s, box-shadow 0.2s',
   boxShadow: '0 4px 15px rgba(209, 187, 251,0.25)',
 }
 
@@ -55,13 +55,10 @@ export default function Contact({ lang = 'en' }) {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
             <img src="/images/logo.webp" alt="AutoFlow Studio Logo" style={{ height: '48px', width: 'auto' }} />
           </div>
-          <span style={{ display:'inline-block',background:'rgba(209, 187, 251,0.12)',border:'1px solid rgba(209, 187, 251,0.3)',color:'#d1bbfb',padding:'6px 18px',borderRadius:'20px',fontSize:'0.75rem',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'20px' }}>
-            {t.badge}
-          </span>
-          <h1 style={{ color:'#F8FAFC',fontSize:'clamp(2rem,5vw,3.2rem)',fontWeight:800,marginBottom:'16px',lineHeight:1.15 }}>
+          <h1 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2.5rem, 5vw, 4rem)', fontWeight:700, letterSpacing:'-0.035em', marginBottom:'18px', lineHeight:1.04 }}>
             {t.title}
           </h1>
-          <p style={{ color:'#94A3B8',fontSize:'1.05rem',lineHeight:1.7,maxWidth:'520px',margin:'0 auto' }}>
+          <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.66)', fontSize:'clamp(1rem, 1.2vw, 1.15rem)', lineHeight:1.65, maxWidth:'520px', margin:'0 auto' }}>
             {t.sub}
           </p>
         </div>
@@ -152,13 +149,13 @@ export default function Contact({ lang = 'en' }) {
               </span>
               
               <h2 style={{
-                fontFamily: "'Bebas Neue', 'Space Grotesk', sans-serif",
-                fontSize: 'clamp(2.3rem, 6vw, 4.2rem)',
-                fontWeight: 'normal',
+                fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+                fontSize: 'clamp(2rem, 3.8vw, 3.1rem)',
+                fontWeight: 700,
                 color: '#FFFFFF',
                 marginBottom: '20px',
-                lineHeight: 1.05,
-                letterSpacing: '0.02em',
+                lineHeight: 1.08,
+                letterSpacing: '-0.03em',
                 textShadow: '0 4px 15px rgba(0,0,0,0.5)'
               }}>
                 {t.formTitle}

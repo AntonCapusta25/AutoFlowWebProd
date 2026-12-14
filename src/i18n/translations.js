@@ -147,8 +147,8 @@ export const translations = {
     },
     portfolio: {
       badge: 'Our Work',
-      title: 'Real Automation Projects',
-      sub: 'Measurable results from real businesses. Every project is built custom for maximum ROI.',
+      title: 'Software We Are Proud Of',
+      sub: 'Production platforms, native apps, internal CRMs, scrapers, and MCP tooling we built and shipped.',
       viewCase: 'View Case Study →',
       caseStudy: 'CASE STUDY',
     },
@@ -363,8 +363,8 @@ export const translations = {
     },
     portfolio: {
       badge: 'Ons Werk',
-      title: 'Echte Automatiseringsprojecten',
-      sub: 'Meetbare resultaten van echte bedrijven. Elk project is op maat gebouwd voor maximale ROI.',
+      title: 'Software Waar We Trots Op Zijn',
+      sub: 'Productieplatforms, native apps, interne CRM’s, scrapers en MCP-tooling die we hebben gebouwd en opgeleverd.',
       viewCase: 'Bekijk Case Study →',
       caseStudy: 'CASE STUDY',
     },

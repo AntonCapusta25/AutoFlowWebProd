@@ -65,11 +65,8 @@ export default function Blog({ lang = 'en' }) {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
             <img src="/images/logo.webp" alt="AutoFlow Studio Logo" style={{ height: '48px', width: 'auto' }} />
           </div>
-          <span style={{ display:'inline-block',background:'rgba(209, 187, 251,0.12)',border:'1px solid rgba(209, 187, 251,0.3)',color:'#d1bbfb',padding:'6px 18px',borderRadius:'20px',fontSize:'0.75rem',fontWeight:700,letterSpacing:'0.12em',textTransform:'uppercase',marginBottom:'20px' }}>
-            {t.blog.badge}
-          </span>
-          <h1 style={{ color:'#F8FAFC',fontSize:'clamp(2rem,5vw,3.2rem)',fontWeight:800,marginBottom:'16px',lineHeight:1.15 }}>{t.blog.title}</h1>
-          <p style={{ color:'#94A3B8',fontSize:'1.05rem',lineHeight:1.7,maxWidth:'500px',margin:'0 auto' }}>{t.blog.sub}</p>
+          <h1 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2.5rem, 5vw, 4rem)', fontWeight:700, letterSpacing:'-0.035em', marginBottom:'18px', lineHeight:1.04 }}>{t.blog.title}</h1>
+          <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.66)', fontSize:'clamp(1rem, 1.2vw, 1.15rem)', lineHeight:1.65, maxWidth:'500px', margin:'0 auto' }}>{t.blog.sub}</p>
         </div>
       </section>
 
@@ -81,9 +78,6 @@ export default function Blog({ lang = 'en' }) {
                 Loading articles...
               </div>
             ) : posts.map((post) => {
-              const imgMatch = post.body.match(/<img[^>]+src=["']([^"']+)["']/)
-              const imgSrc = imgMatch ? imgMatch[1] : 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800'
-              
               return (
                 <article key={post.slug}
                   style={{ 
@@ -97,15 +91,10 @@ export default function Blog({ lang = 'en' }) {
                   }}
                   onMouseOver={e=>{e.currentTarget.style.transform='translateY(-5px)';e.currentTarget.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,0.1), inset 0 2px 20px rgba(255,255,255,0.25), 0 40px 80px rgba(0,0,0,0.9)';e.currentTarget.style.borderColor='rgba(209, 187, 251,0.3)'}}
                   onMouseOut={e=>{e.currentTarget.style.transform='none';e.currentTarget.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,0.05), inset 0 2px 20px rgba(255,255,255,0.15), 0 30px 60px rgba(0,0,0,0.8)';e.currentTarget.style.borderColor='rgba(255,255,255,0.1)'}}>
-                  <div style={{ height:'200px', overflow:'hidden', position:'relative', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
-                    <img src={imgSrc} alt={post.title} style={{ width:'100%', height:'100%', objectFit:'cover', transition:'transform 0.5s ease' }}
-                      onMouseOver={e => e.currentTarget.style.transform = 'scale(1.05)'}
-                      onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'} />
-                  </div>
                   <div style={{ padding:'28px',display:'flex',flexDirection:'column',flex:1 }}>
-                    <span style={{ color:'#64748B',fontSize:'0.75rem',fontWeight:600,letterSpacing:'0.08em',textTransform:'uppercase',marginBottom:'12px' }}>{post.date}</span>
-                    <h2 style={{ color:'#F8FAFC',fontSize:'1.05rem',fontWeight:700,lineHeight:1.4,marginBottom:'12px',flex:0 }}>{post.title}</h2>
-                    <p style={{ color:'#94A3B8',fontSize:'0.875rem',lineHeight:1.65,marginBottom:'24px',flex:1 }}>
+                    <span style={{ fontFamily:"ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace", color:'rgba(255, 255, 255, 0.45)', fontSize:'11px', fontWeight:600, letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>{post.date}</span>
+                    <h2 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'1.2rem', fontWeight:700, letterSpacing:'-0.02em', lineHeight:1.3, marginBottom:'12px', flex:0 }}>{post.title}</h2>
+                    <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.64)', fontSize:'0.92rem', lineHeight:1.65, marginBottom:'24px', flex:1 }}>
                       {post.desc.length > 140 ? post.desc.slice(0,140)+'…' : post.desc}
                     </p>
                     <Link to={`${base}/${post.slug}`}

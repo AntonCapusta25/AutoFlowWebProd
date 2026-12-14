@@ -180,7 +180,6 @@ export default function About({ lang = 'en' }) {
           <div className="about-glow about-glow-b" />
           <div className="about-container about-hero-grid">
             <motion.div variants={fadeUp} initial="hidden" animate="show">
-              <Label>{t.badge}</Label>
               <h1 className="about-h1">
                 {t.heroTitleA}
                 <br />
@@ -212,15 +211,6 @@ export default function About({ lang = 'en' }) {
         </section>
       </SectionTransition>
 
-      {/* ── Video ── */}
-      <SectionTransition zIndex={2} bg="#07070a">
-        <section className="about-section about-section-tight">
-          <div className="about-container">
-            <VideoBlock t={t} />
-          </div>
-        </section>
-      </SectionTransition>
-
       {/* ── Story ── */}
       <SectionTransition zIndex={3} bg="#050505">
         <section className="about-section">
@@ -231,7 +221,6 @@ export default function About({ lang = 'en' }) {
               whileInView="show"
               viewport={{ once: true, amount: 0.3 }}
             >
-              <Label>{t.storyLabel}</Label>
               <h2 className="about-h2">{t.storyTitle}</h2>
               {t.story.map((p, i) => (
                 <p key={i} className="about-body">{p}</p>
@@ -261,7 +250,6 @@ export default function About({ lang = 'en' }) {
         <section className="about-section about-principles-section">
           <div className="about-container about-principles-grid">
             <div className="about-principles-left">
-              <Label>{t.principlesLabel}</Label>
               <h2 className="about-h2">{t.principlesTitle}</h2>
               <p className="about-lead">
                 {lang === 'nl'
@@ -340,19 +328,19 @@ const styles = `
     border: 1px solid rgba(209,187,251,0.28); margin-bottom: 24px;
   }
   .about-h1 {
-    font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02;
-    font-size: clamp(2.6rem, 5.4vw, 4.6rem); margin: 0 0 28px;
+    font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
+    font-size: clamp(2.6rem, 5.2vw, 4.5rem); margin: 0 0 28px; color: #ffffff;
   }
   .about-h1-accent {
-    background: linear-gradient(120deg, #ffffff 0%, ${ACCENT} 55%, #a78bfa 100%);
+    background: linear-gradient(120deg, #ffffff 0%, ${ACCENT} 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .about-h2 {
-    font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08;
-    font-size: clamp(2rem, 3.6vw, 3.1rem); margin: 0 0 28px; max-width: 18ch;
+    font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08;
+    font-size: clamp(2rem, 3.8vw, 3.1rem); margin: 0 0 28px; max-width: 18ch; color: #ffffff;
   }
-  .about-lead { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; line-height: 1.7; color: #a3acbd; max-width: 54ch; margin: 0 0 40px; }
-  .about-body { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; line-height: 1.75; color: #94a3b8; max-width: 58ch; margin: 0 0 20px; }
+  .about-lead { font-family: 'Inter', sans-serif; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.65; color: rgba(255, 255, 255, 0.66); max-width: 54ch; margin: 0 0 40px; }
+  .about-body { font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.66); max-width: 58ch; margin: 0 0 20px; }
 
   .about-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .about-btn-primary {
@@ -370,7 +358,7 @@ const styles = `
   /* Hero */
   .about-hero { padding: 170px 0 100px; position: relative; }
   .about-glow { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px); }
-  .about-glow-a { width: 520px; height: 520px; top: 40px; right: -120px; background: radial-gradient(circle, rgba(156,39,176,0.22) 0%, transparent 70%); }
+  .about-glow-a { width: 520px; height: 520px; top: 40px; right: -120px; background: radial-gradient(circle, rgba(209,187,251,0.12) 0%, transparent 70%); }
   .about-glow-b { width: 420px; height: 420px; bottom: -80px; left: -140px; background: radial-gradient(circle, rgba(209,187,251,0.12) 0%, transparent 70%); }
   .about-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: center; }
   .about-hero-media { position: relative; height: 620px; }
@@ -476,19 +464,19 @@ const styles = `
     display: inline-block;
   }
   .about-stack-card h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     margin: 0 0 16px;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     color: #fff;
   }
   .about-stack-card p {
-    font-family: 'Space Grotesk', sans-serif;
-    color: #94a3b8;
-    line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+    color: rgba(255, 255, 255, 0.66);
+    line-height: 1.65;
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1rem;
     max-width: 48ch;
   }
 
@@ -496,7 +484,7 @@ const styles = `
   .about-cta-section { padding-bottom: 140px; }
   .about-cta {
     display: grid; grid-template-columns: 1fr 1fr; border-radius: 40px; overflow: hidden;
-    background: linear-gradient(135deg, rgba(209,187,251,0.08), rgba(156,39,176,0.06));
+    background: linear-gradient(135deg, rgba(209,187,251,0.08), rgba(209,187,251,0.02));
     border: 1px solid rgba(209,187,251,0.18);
   }
   .about-cta-img { min-height: 420px; }

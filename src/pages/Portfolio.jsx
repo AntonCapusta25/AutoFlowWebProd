@@ -1,11 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PROJECTS } from '../data/projectsData'
+import { SHIPPED_SOFTWARE, SOFTWARE_CATEGORIES } from '../data/shippedSoftware'
 import { getT } from '../i18n/translations'
 import ClientTestimonials from '../components/ClientTestimonials'
 import CTASection from '../components/CTASection'
 
 export default function Portfolio({ lang = 'en' }) {
+  const [activeCat, setActiveCat] = useState('all')
+
   useEffect(() => {
     document.title = 'Portfolio - AutoFlow Studio'
     window.scrollTo(0, 0)
@@ -14,14 +17,18 @@ export default function Portfolio({ lang = 'en' }) {
   const t = getT(lang).portfolio
   const isNl = lang === 'nl'
 
-  // Pick 6 headline metrics from AutoFlowWebProd's existing PROJECTS stats
+  const filteredSoftware = activeCat === 'all'
+    ? SHIPPED_SOFTWARE
+    : SHIPPED_SOFTWARE.filter((item) => item.cat === activeCat)
+
+  // Pick 6 headline metrics from real PROJECTS stats
   const metricPicks = [
-    [4, 0], // VeloTrans Logistics
-    [3, 0], // Outreach
-    [1, 0], // AI Support
-    [2, 0], // Lead Engine
-    [0, 0], // Homemade B.V.
-    [4, 1], // VeloTrans Logistics
+    [0, 0], // Homemade B.V. AI Photo
+    [2, 0], // Homemade Thuisbezorgd-Scale Platform
+    [3, 0], // Car Listing Monitor
+    [4, 0], // Spoonful POS
+    [5, 0], // Rijschool Teez
+    [8, 0], // MCP & WhatsApp AI
   ]
     .map(([pi, si]) => {
       const proj = PROJECTS[pi]
@@ -37,7 +44,7 @@ export default function Portfolio({ lang = 'en' }) {
     <main className="main-content af-work-page">
       <style>{`
         .af-work-page {
-          background: #000000;
+          background: #050505;
           color: rgba(255, 255, 255, 0.92);
         }
         .af-work-wrap {
@@ -72,23 +79,21 @@ export default function Portfolio({ lang = 'en' }) {
           background: rgba(255, 255, 255, 0.08);
         }
         .af-work-h1 {
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif !important;
-          font-weight: 400 !important;
-          font-size: clamp(56px, 8.4vw, 120px) !important;
-          line-height: 0.9 !important;
-          letter-spacing: 0.005em;
-          text-transform: uppercase;
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          font-size: clamp(2.6rem, 5.2vw, 4.5rem) !important;
+          line-height: 1.02 !important;
+          letter-spacing: -0.035em;
           color: #ffffff;
           margin: 0 0 24px;
-          max-width: 16ch;
+          max-width: 18ch;
         }
         .af-work-h2 {
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif !important;
-          font-weight: 400 !important;
-          font-size: clamp(44px, 6vw, 88px) !important;
-          line-height: 0.92 !important;
-          letter-spacing: 0.005em;
-          text-transform: uppercase;
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
+          line-height: 1.08 !important;
+          letter-spacing: -0.025em;
           color: #ffffff;
           margin: 0;
         }
@@ -131,13 +136,15 @@ export default function Portfolio({ lang = 'en' }) {
           background: rgba(213, 195, 243, 0.05);
         }
         .af-metric:hover .af-metric__c {
-          color: #d5c3f3;
+          color: #d1bbfb;
         }
         .af-metric__v {
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
-          font-size: clamp(50px, 5.5vw, 84px);
-          line-height: 0.9;
-          color: #d5c3f3;
+          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          font-size: clamp(2.25rem, 4vw, 3.5rem);
+          line-height: 1;
+          color: #d1bbfb;
         }
         .af-metric__v sup {
           font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
@@ -201,17 +208,17 @@ export default function Portfolio({ lang = 'en' }) {
           text-transform: uppercase;
         }
         .af-case__fig {
-          color: #d5c3f3;
+          color: #d1bbfb;
         }
         .af-case__sector {
           color: rgba(255, 255, 255, 0.42);
         }
         .af-case__title {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-          font-weight: 600 !important;
-          font-size: clamp(20px, 2vw, 24px);
-          line-height: 1.25;
-          letter-spacing: -0.015em;
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          font-size: clamp(1.25rem, 2vw, 1.55rem);
+          line-height: 1.2;
+          letter-spacing: -0.02em;
           color: #ffffff;
           margin: 0;
         }
@@ -237,11 +244,12 @@ export default function Portfolio({ lang = 'en' }) {
         }
         .af-case__metrics b {
           display: block;
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
-          font-size: 32px;
-          line-height: 1;
-          color: #d5c3f3;
-          font-weight: 400;
+          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-size: 1.75rem;
+          line-height: 1.05;
+          letter-spacing: -0.025em;
+          color: #d1bbfb;
+          font-weight: 700;
         }
         .af-case__metrics span {
           display: block;
@@ -305,16 +313,99 @@ export default function Portfolio({ lang = 'en' }) {
             grid-template-columns: 1fr;
           }
         }
+        .af-ship-filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin: 28px 0 32px;
+        }
+        .af-ship-pill {
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          color: rgba(255, 255, 255, 0.72);
+          padding: 9px 16px;
+          border-radius: 999px;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        .af-ship-pill:hover {
+          border-color: rgba(209, 187, 251, 0.45);
+          color: #ffffff;
+        }
+        .af-ship-pill.active {
+          background: rgba(209, 187, 251, 0.14);
+          border-color: #d1bbfb;
+          color: #ffffff;
+        }
+        .af-ship-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .af-ship-card {
+          background: #08080a;
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          border-radius: 16px;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .af-ship-card:hover {
+          border-color: rgba(209, 187, 251, 0.35);
+          transform: translateY(-2px);
+        }
+        .af-ship-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .af-ship-type {
+          font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: #d1bbfb;
+        }
+        .af-ship-org {
+          font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 11px;
+          color: rgba(255, 255, 255, 0.42);
+        }
+        .af-ship-name {
+          font-size: 17px;
+          font-weight: 600;
+          color: #ffffff;
+          margin: 0;
+          word-break: break-word;
+        }
+        .af-ship-desc {
+          font-size: 13.5px;
+          line-height: 1.5;
+          color: rgba(255, 255, 255, 0.62);
+          margin: 0;
+        }
+        @media (max-width: 980px) {
+          .af-ship-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 600px) {
+          .af-ship-grid {
+            grid-template-columns: 1fr;
+          }
+        }
       `}</style>
 
       {/* Hero */}
       <section className="af-work-phero">
         <div className="af-work-wrap">
-          <div className="af-work-fig">
-            <b>FIG. 00</b> {t.badge}
-          </div>
           <h1 className="af-work-h1">{t.title}</h1>
-          <p className="af-work-lead">{t.subtitle}</p>
+          <p className="af-work-lead">{t.sub || t.subtitle}</p>
         </div>
       </section>
 
@@ -389,6 +480,49 @@ export default function Portfolio({ lang = 'en' }) {
                 </article>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Complete Shipped Software & Tools Index */}
+      <section className="af-work-sec">
+        <div className="af-work-wrap">
+          <div className="af-work-fig">
+            <b>FIG. 02</b> {isNl ? 'VOLLEDIGE SOFTWARE-INDEX' : 'COMPLETE ENGINEERING INDEX'}
+          </div>
+          <h2 className="af-work-h2">
+            {isNl ? 'ALLE OPGELEVERDE REPO’S & TOOLS' : 'ALL SHIPPED SOFTWARE & TOOLS'}
+          </h2>
+          <p className="af-work-lead" style={{ marginTop: '14px' }}>
+            {isNl
+              ? `Elke applicatie, MCP-server, scraper, POS-terminalapp en productie-CRM die we hebben gebouwd — ${SHIPPED_SOFTWARE.length} opgeleverde systemen en repositories.`
+              : `Every application, MCP server, scraper, POS terminal app, and production CRM we shipped — ${SHIPPED_SOFTWARE.length} production systems and repositories.`}
+          </p>
+
+          <div className="af-ship-filters">
+            {SOFTWARE_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className={`af-ship-pill${activeCat === cat.id ? ' active' : ''}`}
+                onClick={() => setActiveCat(cat.id)}
+              >
+                {isNl ? cat.labelNL : cat.labelEN}
+              </button>
+            ))}
+          </div>
+
+          <div className="af-ship-grid">
+            {filteredSoftware.map((item) => (
+              <article key={`${item.org}-${item.name}`} className="af-ship-card">
+                <div className="af-ship-top">
+                  <span className="af-ship-type">{item.type}</span>
+                  <span className="af-ship-org">{item.org}</span>
+                </div>
+                <h3 className="af-ship-name">{item.name}</h3>
+                <p className="af-ship-desc">{isNl ? item.descNL : item.descEN}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

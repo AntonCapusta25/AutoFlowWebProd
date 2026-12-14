@@ -56,10 +56,10 @@ export default function ProjectDetail({ lang = 'en' }) {
           <div style={{ display: 'inline-block', padding: '6px 16px', borderRadius: '100px', background: 'rgba(209, 187, 251, 0.1)', border: '1px solid rgba(209, 187, 251, 0.2)', color: '#d1bbfb', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.05em', marginBottom: '24px' }}>
             {project.category.toUpperCase()}
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, lineHeight: 1.1, marginBottom: '24px', background: 'linear-gradient(to bottom, #FFFFFF 0%, #94A3B8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1 style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.4rem, 4.8vw, 4rem)', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.06, marginBottom: '24px', color: '#ffffff' }}>
             {title}
           </h1>
-          <p style={{ fontSize: '1.25rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '800px' }}>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 'clamp(1.05rem, 1.25vw, 1.2rem)', color: 'rgba(255, 255, 255, 0.66)', lineHeight: 1.65, maxWidth: '800px' }}>
             {subtitle}
           </p>
           

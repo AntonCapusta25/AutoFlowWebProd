@@ -252,13 +252,12 @@ export default function SolutionHero({
             </div>
 
             <h1 className="solution-hero-title" style={{ 
-              fontFamily: "'Bebas Neue', 'Space Grotesk', 'Inter', sans-serif", 
-              fontWeight: 'normal', 
-              lineHeight: 1.05, 
+              fontFamily: "'Space Grotesk', 'Inter', sans-serif", 
+              fontWeight: 700, 
+              lineHeight: 1.04, 
               marginBottom: '24px', 
-              letterSpacing: '0.03em',
-              textShadow: '0 4px 25px rgba(0,0,0,0.8)',
-              textTransform: 'uppercase'
+              letterSpacing: '-0.035em',
+              textShadow: '0 4px 25px rgba(0,0,0,0.8)'
             }}>
               <div style={{ color: '#FFFFFF' }}>{headlinePrefix}</div>
               <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'center' }}>

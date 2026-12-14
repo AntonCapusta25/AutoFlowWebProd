@@ -20,6 +20,9 @@ const Blog          = lazy(() => import('./pages/Blog'))
 const BlogPost      = lazy(() => import('./pages/BlogPost'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const About         = lazy(() => import('./pages/About'))
+const Pricing       = lazy(() => import('./pages/Pricing'))
+const Solutions     = lazy(() => import('./pages/Solutions'))
+const SolutionDetail = lazy(() => import('./pages/SolutionDetail'))
 
 // ── Landing / Targeted Solutions pages (lazy) — temporarily disabled ───────
 // const B2BAutomation = lazy(() => import('./pages/Landing/B2BAutomation'))
@@ -60,8 +63,7 @@ export default function App() {
 function AppContent() {
   const location = useLocation()
   const isAdmin = location.pathname.startsWith('/admin')
-  const isLandingPage = location.pathname.includes('/solutions/')
-  const hideGlobalLayout = isAdmin || isLandingPage
+  const hideGlobalLayout = isAdmin
 
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [initialQuery, setInitialQuery] = useState('')
@@ -125,6 +127,7 @@ function AppContent() {
           <Route path="/portfolio"         element={<Portfolio lang="en" />} />
           <Route path="/projects/:slug"    element={<ProjectDetail lang="en" />} />
           <Route path="/about"             element={<About lang="en" />} />
+          <Route path="/pricing"           element={<Pricing lang="en" />} />
           <Route path="/contact"           element={<Contact lang="en" />} />
           <Route path="/privacy-policy"    element={<PrivacyPolicy />} />
           <Route path="/cookie-policy"     element={<CookiePolicy />} />
@@ -139,9 +142,11 @@ function AppContent() {
           <Route path="/solutions/marketing-agency" element={<MarketingAutomation lang="en" />} />
           <Route path="/nl/solutions/marketing-agency" element={<MarketingAutomation lang="nl" />} />
           */}
-          {/* While disabled, send any /solutions/* traffic to the homepage */}
-          <Route path="/solutions/*" element={<Navigate to="/" replace />} />
-          <Route path="/nl/solutions/*" element={<Navigate to="/nl" replace />} />
+          {/* ── Solutions routes (1-to-1 from Claude-website) ── */}
+          <Route path="/solutions"         element={<Solutions lang="en" />} />
+          <Route path="/solutions/:slug"   element={<SolutionDetail lang="en" />} />
+          <Route path="/nl/solutions"      element={<Solutions lang="nl" />} />
+          <Route path="/nl/solutions/:slug" element={<SolutionDetail lang="nl" />} />
 
           {/* ── Dutch routes (/nl/) ── */}
           <Route path="/nl"                element={<Home lang="nl" />} />
@@ -150,6 +155,7 @@ function AppContent() {
           <Route path="/nl/portfolio"      element={<Portfolio lang="nl" />} />
           <Route path="/nl/projects/:slug" element={<ProjectDetail lang="nl" />} />
           <Route path="/nl/about"          element={<About lang="nl" />} />
+          <Route path="/nl/pricing"        element={<Pricing lang="nl" />} />
           <Route path="/nl/contact"        element={<Contact lang="nl" />} />
 
           {/* ── Admin routes ── */}

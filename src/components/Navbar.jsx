@@ -44,14 +44,19 @@ export default function Navbar() {
   const t = getT(lang)
 
   const solutionsList = [
-    { to: prefix + '/solutions/b2b-automation', label: isNl ? 'B2B Automatisering' : 'B2B Operations' },
-    { to: prefix + '/solutions/horeca-hospitality', label: isNl ? 'Horeca & Hospitality' : 'Horeca & Hospitality' },
-    { to: prefix + '/solutions/marketing-agency', label: isNl ? 'Digital Marketing Bureau' : 'Digital Marketing Agency' },
+    { to: prefix + '/solutions', label: isNl ? 'Alle Oplossingen' : 'All Solutions' },
+    { to: prefix + '/solutions/ai-agents', label: 'AI Agents' },
+    { to: prefix + '/solutions/custom-crm', label: 'Custom CRM Systems' },
+    { to: prefix + '/solutions/lead-generation', label: 'Lead Generation' },
+    { to: prefix + '/solutions/workflow-automation', label: 'Workflow Automation' },
+    { to: prefix + '/solutions/api-integrations', label: 'API & Data Integrations' },
+    { to: prefix + '/solutions/custom-software', label: 'Custom Software' },
   ]
 
-  const isSolutionsPage = location.pathname.includes('/solutions')
-  const isB2bPage = location.pathname.includes('/solutions/b2b-automation')
-  const isHorecaOrMarketing = location.pathname.includes('/solutions/horeca-hospitality') || location.pathname.includes('/solutions/marketing-agency')
+  const isSolutionsPage = false
+  const isPricingPage = location.pathname === '/pricing' || location.pathname === '/nl/pricing'
+  const isB2bPage = false
+  const isHorecaOrMarketing = false
 
   let logoSrc = '/images/logo.webp'
   if (isB2bPage) {
@@ -197,6 +202,14 @@ export default function Navbar() {
                 display: none !important;
             }
         }
+        ${isPricingPage ? `
+          .navbar {
+            background: rgba(5, 5, 8, 0.94) !important;
+            backdrop-filter: blur(18px) !important;
+            -webkit-backdrop-filter: blur(18px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+          }
+        ` : ''}
       `}</style>
 
       <nav className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
@@ -207,13 +220,6 @@ export default function Navbar() {
 
           {/* Desktop Nav Links */}
           <ul className="nav-links desktop-nav">
-            <li>
-              <Link to={prefix || '/'} className={location.pathname === (prefix || '/') ? 'active' : ''}>
-                {t.nav.home}
-              </Link>
-            </li>
-            
-            {/* Solutions Dropdown Trigger — temporarily disabled
             <li 
               className="nav-dropdown-item"
               onMouseEnter={() => setSolutionsOpen(true)}
@@ -255,13 +261,7 @@ export default function Navbar() {
                 ))}
               </div>
             </li>
-            */}
 
-            <li>
-              <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''}>
-                {t.nav.blog}
-              </Link>
-            </li>
             <li>
               <Link to={prefix + '/portfolio'} className={location.pathname.startsWith(prefix + '/portfolio') ? 'active' : ''}>
                 {t.nav.portfolio}
@@ -273,8 +273,18 @@ export default function Navbar() {
               </Link>
             </li>
             <li>
+              <Link to={prefix + '/pricing'} className={location.pathname === (prefix + '/pricing') ? 'active' : ''}>
+                {isNl ? 'Prijzen' : 'Pricing'}
+              </Link>
+            </li>
+            <li>
               <Link to={prefix + '/contact'} className={location.pathname === (prefix + '/contact') ? 'active' : ''}>
                 {t.nav.contact}
+              </Link>
+            </li>
+            <li>
+              <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''}>
+                {t.nav.blog}
               </Link>
             </li>
           </ul>
@@ -314,13 +324,6 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       <div className={`mobile-menu-overlay${menuOpen ? ' active' : ''}`}>
         <ul className="mobile-nav-links">
-          <li>
-            <Link to={prefix || '/'} className={location.pathname === (prefix || '/') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
-              {t.nav.home}
-            </Link>
-          </li>
-          
-          {/* Mobile solutions collapsible accordion — temporarily disabled
           <li className="mobile-dropdown-item" style={{ width: '100%' }}>
             <button 
               className="mobile-dropdown-btn" 
@@ -345,7 +348,7 @@ export default function Navbar() {
             
             <div 
               style={{
-                maxHeight: solutionsOpen ? '320px' : '0px',
+                maxHeight: solutionsOpen ? '360px' : '0px',
                 overflow: 'hidden',
                 transition: 'max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                 paddingLeft: '16px',
@@ -373,13 +376,7 @@ export default function Navbar() {
               ))}
             </div>
           </li>
-          */}
 
-          <li>
-            <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
-              {t.nav.blog}
-            </Link>
-          </li>
           <li>
             <Link to={prefix + '/portfolio'} className={location.pathname.startsWith(prefix + '/portfolio') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
               {t.nav.portfolio}
@@ -391,8 +388,18 @@ export default function Navbar() {
             </Link>
           </li>
           <li>
+            <Link to={prefix + '/pricing'} className={location.pathname === (prefix + '/pricing') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
+              {isNl ? 'Prijzen' : 'Pricing'}
+            </Link>
+          </li>
+          <li>
             <Link to={prefix + '/contact'} className={location.pathname === (prefix + '/contact') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
               {t.nav.contact}
+            </Link>
+          </li>
+          <li>
+            <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
+              {t.nav.blog}
             </Link>
           </li>
           <li>

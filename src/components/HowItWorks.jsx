@@ -181,17 +181,16 @@ export default function HowItWorks({ lang = 'en' }) {
           letter-spacing: 0;
         }
         .af-hw__h2 {
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif !important;
-          font-weight: 400 !important;
-          font-size: clamp(42px, 5vw, 72px) !important;
-          line-height: 0.92 !important;
-          letter-spacing: 0.005em;
-          text-transform: uppercase;
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          font-size: clamp(2rem, 3.8vw, 3.3rem) !important;
+          line-height: 1.06 !important;
+          letter-spacing: -0.03em;
           color: #ffffff;
           margin: 0;
         }
         .af-hw__h2 .hl {
-          color: #d5c3f3;
+          color: #d1bbfb;
         }
         .af-hw__rail {
           position: relative;
@@ -214,10 +213,10 @@ export default function HowItWorks({ lang = 'en' }) {
         .af-hw__rail > i b {
           display: block;
           height: 100%;
-          background: #d5c3f3;
+          background: #d1bbfb;
           transform-origin: left;
           transform: scaleX(var(--p));
-          box-shadow: 0 0 14px rgba(213, 195, 243, 0.75);
+          box-shadow: 0 0 14px rgba(209, 187, 251, 0.75);
         }
         .af-hw__rail span {
           font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
@@ -228,7 +227,7 @@ export default function HowItWorks({ lang = 'en' }) {
           transition: color 0.35s ease;
         }
         .af-hw__rail span.is-on {
-          color: #d5c3f3;
+          color: #d1bbfb;
         }
         .af-hw__viewport {
           overflow: visible;
@@ -261,20 +260,21 @@ export default function HowItWorks({ lang = 'en' }) {
                       transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
         }
         .af-hw__card.is-on {
-          border-color: rgba(213, 195, 243, 0.28);
+          border-color: rgba(209, 187, 251, 0.28);
         }
         .af-hw__card.is-current {
-          background: #d5c3f3;
-          border-color: #d5c3f3;
-          color: #000000;
+          background: #d1bbfb;
+          border-color: #d1bbfb;
+          color: #09090b;
           transform: translateY(-6px);
-          box-shadow: 0 28px 70px -24px rgba(213, 195, 243, 0.45);
+          box-shadow: 0 28px 70px -24px rgba(209, 187, 251, 0.45);
         }
         .af-hw__num {
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
-          font-size: clamp(64px, 5.5vw, 92px);
-          line-height: 0.82;
-          letter-spacing: 0;
+          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-weight: 700;
+          font-size: clamp(2.5rem, 3.8vw, 3.75rem);
+          line-height: 0.9;
+          letter-spacing: -0.04em;
           color: rgba(255, 255, 255, 0.08);
           transition: color 0.45s ease;
         }
@@ -282,12 +282,11 @@ export default function HowItWorks({ lang = 'en' }) {
           color: rgba(0, 0, 0, 0.16);
         }
         .af-hw__card-title {
-          font-family: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif !important;
-          font-weight: 400 !important;
-          font-size: clamp(30px, 2.8vw, 42px) !important;
-          line-height: 0.95 !important;
-          letter-spacing: 0.01em;
-          text-transform: uppercase;
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+          line-height: 1.15 !important;
+          letter-spacing: -0.025em;
           color: #ffffff;
           margin: 4px 0 0;
         }

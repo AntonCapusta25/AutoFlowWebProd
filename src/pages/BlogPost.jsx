@@ -147,8 +147,8 @@ export default function BlogPost({ lang = 'en' }) {
           <div style={{ display:'inline-block',background:'rgba(209, 187, 251,0.12)',border:'1px solid rgba(209, 187, 251,0.3)',color:'#d1bbfb',padding:'4px 14px',borderRadius:'20px',fontSize:'0.75rem',fontWeight:700,letterSpacing:'0.1em',textTransform:'uppercase',marginBottom:'20px' }}>
             {post.date}
           </div>
-          <h1 style={{ color:'#F8FAFC',fontSize:'clamp(1.6rem,4vw,2.6rem)',fontWeight:800,lineHeight:1.2,marginBottom:'16px' }}>{post.title}</h1>
-          <p style={{ color:'#94A3B8',fontSize:'1rem',lineHeight:1.7 }}>{post.desc}</p>
+          <h1 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2rem, 4.2vw, 3.2rem)', fontWeight:700, letterSpacing:'-0.03em', lineHeight:1.1, marginBottom:'16px' }}>{post.title}</h1>
+          <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.66)', fontSize:'1.05rem', lineHeight:1.65 }}>{post.desc}</p>
         </div>
       </section>
 
@@ -180,7 +180,7 @@ export default function BlogPost({ lang = 'en' }) {
 
       <section style={{ padding: '80px 24px', background: '#0a0a0a', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <h2 style={{ color: 'white', fontSize: '1.75rem', fontWeight: 800, marginBottom: '32px', textAlign: 'left', fontFamily: 'inherit' }}>
+          <h2 style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: '#ffffff', fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.025em', marginBottom: '32px', textAlign: 'left' }}>
             {isNl ? 'Gerelateerde Artikelen' : 'Related Articles'}
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>

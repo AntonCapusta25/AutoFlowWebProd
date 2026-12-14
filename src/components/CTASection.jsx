@@ -67,13 +67,13 @@ export default function CTASection({ lang = 'en' }) {
           {/* Content Container */}
           <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', margin: '0 auto' }}>
             <h2 style={{
-              fontFamily: "'Bebas Neue', 'Space Grotesk', sans-serif",
-              fontSize: 'clamp(2.5rem, 6.5vw, 4.8rem)',
-              fontWeight: 'normal',
+              fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+              fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)',
+              fontWeight: 700,
               color: '#FFFFFF',
               marginBottom: '24px',
-              lineHeight: 1.05,
-              letterSpacing: '0.02em',
+              lineHeight: 1.06,
+              letterSpacing: '-0.03em',
               textShadow: '0 4px 15px rgba(0,0,0,0.5)'
             }}>
               {t.blog.ctaTitle}
@@ -96,19 +96,20 @@ export default function CTASection({ lang = 'en' }) {
                 onClick={() => window.dispatchEvent(new CustomEvent('open-booking'))}
                 className="cta-button"
                 style={{
-                  padding: '20px 48px',
-                  fontSize: '1.25rem',
+                  padding: '18px 40px',
+                  fontSize: '1.05rem',
+                  fontFamily: "'Inter', sans-serif",
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
-                  background: 'var(--primary-gradient)',
-                  boxShadow: '0 10px 30px var(--primary-glow)',
-                  borderRadius: '50px',
+                  background: 'linear-gradient(135deg, #ffffff, #d1bbfb)',
+                  boxShadow: '0 10px 30px -10px rgba(209, 187, 251, 0.55)',
+                  borderRadius: '999px',
                   border: 'none',
-                  color: 'white',
+                  color: '#0b0b10',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  transition: 'all 0.3s ease-in-out'
+                  transition: 'all 0.25s ease'
                 }}
               >
                 {t.blog.ctaBtn}
