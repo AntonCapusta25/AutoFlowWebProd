@@ -27,6 +27,18 @@ export default function Navbar() {
     setSolutionsOpen(false)
   }, [location.pathname])
 
+  // Lock body scroll while mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   const switchLang = (toLang) => {
     const currentPath = location.pathname
     if (toLang === 'nl') {
@@ -312,7 +324,10 @@ export default function Navbar() {
             </div>
 
             <button
+              type="button"
               className="mobile-menu-btn"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
               onClick={() => setMenuOpen(o => !o)}
             >
               {menuOpen ? '✕' : '☰'}
@@ -324,37 +339,42 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       <div className={`mobile-menu-overlay${menuOpen ? ' active' : ''}`}>
         <ul className="mobile-nav-links">
-          <li className="mobile-dropdown-item" style={{ width: '100%' }}>
+          <li className="mobile-dropdown-item" style={{ width: '100%', borderBottom: '1px solid rgba(255, 255, 255, 0.06)' }}>
             <button 
+              type="button"
               className="mobile-dropdown-btn" 
               onClick={() => setSolutionsOpen(o => !o)}
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: 'white',
-                fontSize: '1.5rem',
-                fontWeight: 600,
+                color: location.pathname.includes('/solutions') ? '#d1bbfb' : '#ffffff',
+                fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+                fontSize: 'clamp(1.35rem, 5.5vw, 1.65rem)',
+                fontWeight: 700,
+                letterSpacing: '-0.025em',
                 width: '100%',
                 textAlign: 'left',
-                padding: '12px 24px',
+                padding: '13px 12px',
                 display: 'flex',
                 justifyContent: 'space-between',
-                alignItems: 'center'
+                alignItems: 'center',
+                cursor: 'pointer'
               }}
             >
               <span>{t.nav.solutions}</span>
-              <span style={{ transform: solutionsOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }}>▼</span>
+              <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.55)', transform: solutionsOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}>▾</span>
             </button>
             
             <div 
               style={{
-                maxHeight: solutionsOpen ? '360px' : '0px',
+                maxHeight: solutionsOpen ? '420px' : '0px',
                 overflow: 'hidden',
-                transition: 'max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                paddingLeft: '16px',
+                transition: 'max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
+                paddingLeft: '12px',
+                paddingBottom: solutionsOpen ? '10px' : '0px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '8px'
+                gap: '2px'
               }}
             >
               {solutionsList.map(s => (
@@ -364,10 +384,13 @@ export default function Navbar() {
                   className={`mobile-sub-link ${location.pathname === s.to ? 'active' : ''}`}
                   onClick={() => { setSolutionsOpen(false); setMenuOpen(false); }}
                   style={{
-                    color: location.pathname === s.to ? 'white' : '#94a3b8',
-                    fontSize: '1.15rem',
+                    fontFamily: "'Inter', sans-serif",
+                    color: location.pathname === s.to ? '#d1bbfb' : 'rgba(255, 255, 255, 0.68)',
+                    fontSize: '0.98rem',
+                    fontWeight: location.pathname === s.to ? 600 : 500,
                     textDecoration: 'none',
-                    padding: '8px 24px',
+                    padding: '9px 12px',
+                    textAlign: 'left',
                     display: 'block'
                   }}
                 >
