@@ -317,20 +317,30 @@ export default function HowItWorks({ lang = 'en' }) {
           border-top-color: rgba(0, 0, 0, 0.14);
         }
         @media (max-width: 860px) {
+          .af-hw__sticky {
+            padding-block: 56px;
+          }
+          .af-hw__wrap {
+            padding-inline: 16px;
+          }
+          .af-hw__h2 {
+            font-size: clamp(1.85rem, 6.8vw, 2.5rem) !important;
+            line-height: 1.08 !important;
+          }
           .af-hw__track {
             flex-direction: column;
             width: auto;
-            padding: 0 24px;
+            padding: 24px 16px 0;
             gap: 14px;
           }
           .af-hw__card {
             width: auto;
             min-height: 0;
             grid-template-rows: auto;
-            padding: 24px;
+            padding: 22px;
           }
           .af-hw__num {
-            font-size: 52px;
+            font-size: 2.2rem;
           }
           .af-hw__rail {
             display: none;

@@ -681,13 +681,46 @@ export default function Hero({ lang = 'en' }) {
           100% { transform: translateX(-50%); }
         }
 
+        .af-wf-hero-video {
+          width: 100%;
+          height: auto;
+          min-height: 420px;
+          display: block;
+          object-fit: cover;
+        }
         @media (max-width: 960px) {
           .af-wf-hero {
             min-height: auto;
-            padding-top: 98px;
+            padding: 92px 16px 0;
           }
           .af-wf-grid {
             grid-template-columns: 1fr;
+            gap: 28px;
+            padding: 12px 0 24px;
+          }
+          .af-wf-h1 {
+            font-size: clamp(2.2rem, 8.2vw, 3.1rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+          }
+          .af-wf-highlight {
+            padding: 1px 10px 4px;
+          }
+          .af-wf-sub {
+            font-size: 1rem;
+            line-height: 1.55;
+            margin-bottom: 22px;
+          }
+          .af-wf-micro {
+            margin-bottom: 4px;
+          }
+          .af-wf-hero-video {
+            min-height: 220px;
+            aspect-ratio: 16 / 9;
+          }
+          .af-wf-marquee-strip {
+            padding: 16px 0 22px;
           }
           .af-wf-agent-card {
             position: relative;
@@ -699,6 +732,11 @@ export default function Hero({ lang = 'en' }) {
         @media (max-width: 560px) {
           .af-wf-kpis {
             grid-template-columns: 1fr;
+          }
+          .af-wf-btn-primary,
+          .af-wf-btn-secondary {
+            padding: 14px 22px;
+            font-size: 0.94rem;
           }
         }
       `}</style>
@@ -772,13 +810,7 @@ export default function Hero({ lang = 'en' }) {
                   controls
                   muted
                   playsInline
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    minHeight: '420px',
-                    display: 'block',
-                    objectFit: 'cover',
-                  }}
+                  className="af-wf-hero-video"
                 />
                 <button
                   type="button"

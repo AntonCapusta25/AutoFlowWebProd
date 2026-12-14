@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * SectionTransition
@@ -20,6 +20,17 @@ export default function SectionTransition({
   bg = '#050505',
 }) {
   const containerRef = useRef(null)
+  const [isMobile, setIsMobile] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth <= 960 : false)
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 960px)')
+    const onChange = () => setIsMobile(mq.matches)
+    onChange()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   // Track scroll from when the section is at top of viewport to when its bottom hits top
   const { scrollYProgress } = useScroll({
@@ -27,10 +38,13 @@ export default function SectionTransition({
     offset: ['start start', 'end start'],
   })
 
-  // Subtle depth exit: scale down and dim as the next section curtains over it
+  // Subtle depth exit: scale down and dim as the next section curtains over it (desktop only)
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.95])
   const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.92, 0.55])
   const y = useTransform(scrollYProgress, [0, 1], [0, 40])
+
+  const useSticky = isSticky && !isMobile
+  const useDepth = enableExitDepth && !isMobile
 
   return (
     <div
@@ -38,18 +52,18 @@ export default function SectionTransition({
       id={id}
       className={`section-curtain-wrap ${className}`}
       style={{
-        position: isSticky ? 'sticky' : 'relative',
-        top: isSticky ? 0 : undefined,
+        position: useSticky ? 'sticky' : 'relative',
+        top: useSticky ? 0 : undefined,
         zIndex,
         backgroundColor: bg,
         // Curtain drop shadow over previous section
-        boxShadow: zIndex > 1 ? '0 -35px 70px -10px rgba(0, 0, 0, 0.98)' : 'none',
+        boxShadow: zIndex > 1 && !isMobile ? '0 -35px 70px -10px rgba(0, 0, 0, 0.98)' : 'none',
         borderTop: zIndex > 1 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none',
         ...style,
       }}
     >
       <motion.div
-        style={enableExitDepth ? { scale, opacity, y, originY: 0 } : {}}
+        style={useDepth ? { scale, opacity, y, originY: 0 } : {}}
         className="section-curtain-inner"
       >
         {children}

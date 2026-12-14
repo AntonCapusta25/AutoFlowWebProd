@@ -588,12 +588,29 @@ export default function ExpertiseSection({ lang = 'en' }) {
         }
 
         @media (max-width: 960px) {
+          .af-exp {
+            padding: 64px 16px;
+          }
           .af-exp-wrap {
             grid-template-columns: 1fr;
+            gap: 32px;
+          }
+          .af-exp-h2 {
+            font-size: clamp(1.85rem, 6.8vw, 2.5rem);
+            line-height: 1.08;
+            margin-bottom: 28px;
+          }
+          .af-exp-btn {
+            padding: 18px 0;
+            grid-template-columns: 32px 1fr 24px;
+            gap: 10px;
+          }
+          .af-exp-body {
+            padding: 0 0 20px 42px;
           }
           .af-exp-stage {
-            min-height: 340px;
-            padding: 24px;
+            min-height: 290px;
+            padding: 20px;
           }
         }
       `}</style>

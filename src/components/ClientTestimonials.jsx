@@ -471,8 +471,29 @@ export default function ClientTestimonials({ lang = 'en' }) {
           display: block;
         }
         @media (max-width: 960px) {
+          .af-testimonials {
+            padding: 64px 0;
+          }
+          .af-testimonials-wrap {
+            padding: 0 16px;
+          }
           .af-story {
             grid-template-columns: minmax(0, 1fr);
+            gap: 28px;
+          }
+          .af-story__quote {
+            font-size: clamp(1.65rem, 6.5vw, 2.3rem);
+            line-height: 1.12;
+          }
+          .af-story__nums {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+          }
+          .af-story__nums dt {
+            font-size: clamp(1.35rem, 5.5vw, 1.85rem);
+          }
+          .af-story__nums dd {
+            font-size: 11.5px;
           }
         }
       `}</style>
