@@ -252,11 +252,11 @@ export default function SolutionHero({
             </div>
 
             <h1 className="solution-hero-title" style={{ 
-              fontFamily: "'Space Grotesk', 'Inter', sans-serif", 
+              fontFamily: "'Bebas Neue', 'Inter', sans-serif", 
               fontWeight: 700, 
               lineHeight: 1.04, 
               marginBottom: '24px', 
-              letterSpacing: '-0.035em',
+              letterSpacing: '0.02em',
               textShadow: '0 4px 25px rgba(0,0,0,0.8)'
             }}>
               <div style={{ color: '#FFFFFF' }}>{headlinePrefix}</div>
@@ -342,7 +342,7 @@ export default function SolutionHero({
               boxShadow: '0 20px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)',
             }}>
               <label style={{
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.1em',
                 color: isBlue ? '#93c5fd' : '#fca5a5', textTransform: 'uppercase', whiteSpace: 'nowrap', flexShrink: 0,
               }}>
@@ -368,7 +368,7 @@ export default function SolutionHero({
                     : 'rgba(255,255,255,0.08)',
                   color: inputVal.trim() ? '#fff' : 'rgba(255,255,255,0.4)',
                   border: 'none', borderRadius: '8px', padding: '12px 32px',
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontFamily: "'Bebas Neue', sans-serif",
                   fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
                   transition: 'all 0.2s', letterSpacing: '0.05em',
                   boxShadow: inputVal.trim() ? (isBlue ? '0 8px 25px rgba(59, 130, 246, 0.4)' : '0 8px 25px rgba(239, 68, 68, 0.4)') : 'none',

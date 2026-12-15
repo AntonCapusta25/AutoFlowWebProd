@@ -12,8 +12,8 @@ export default function FAQ({ lang = 'en' }) {
       <div style={{ maxWidth: '900px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '60px' }}>
           <h2 style={{
-            fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.5rem, 4vw, 3.5rem)',
-            fontWeight: 800, color: '#F8FAFC', marginBottom: '16px', letterSpacing: '-0.02em'
+            fontFamily: "'Bebas Neue', 'Inter', sans-serif", fontSize: 'clamp(2.5rem, 4vw, 3.5rem)',
+            fontWeight: 400, color: '#F8FAFC', marginBottom: '16px', letterSpacing: '0.02em'
           }}>
             {t.faq.title}
           </h2>
@@ -41,7 +41,7 @@ export default function FAQ({ lang = 'en' }) {
                 }}
               >
                 <span style={{
-                  fontFamily: "'Space Grotesk', sans-serif", fontSize: '1.15rem', fontWeight: 600, color: '#F8FAFC'
+                  fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.25rem', fontWeight: 400, letterSpacing: '0.02em', color: '#F8FAFC'
                 }}>
                   {item.q}
                 </span>

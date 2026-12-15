@@ -253,7 +253,7 @@ export default function ExpertiseSection({ lang = 'en' }) {
         .af-exp-sec {
           background: #050505;
           color: #ffffff;
-          padding: clamp(80px, 9vw, 130px) 24px;
+          padding: clamp(60px, 7.5vh, 130px) clamp(16px, 3vw, 24px);
           border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
         .af-exp-wrap {
@@ -262,7 +262,7 @@ export default function ExpertiseSection({ lang = 'en' }) {
           display: grid;
           grid-template-columns: 1.02fr 0.98fr;
           gap: clamp(36px, 5vw, 72px);
-          align-items: center;
+          align-items: start;
         }
         .af-exp-eyebrow {
           font-family: ui-monospace, 'SF Mono', monospace;
@@ -274,12 +274,12 @@ export default function ExpertiseSection({ lang = 'en' }) {
           margin-bottom: 14px;
         }
         .af-exp-h2 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
-          font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-          font-weight: 700;
-          line-height: 1.08;
-          letter-spacing: -0.03em;
-          margin: 0 0 36px;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
+          font-size: clamp(2.1rem, min(4.2vw, 6.4vh), 3.8rem);
+          font-weight: 400;
+          line-height: 1.02;
+          letter-spacing: 0.02em;
+          margin: 0 0 clamp(22px, 3vh, 36px);
           color: #ffffff;
         }
         .af-exp-dim {
@@ -289,6 +289,12 @@ export default function ExpertiseSection({ lang = 'en' }) {
           list-style: none;
           margin: 0;
           padding: 0;
+          min-height: 440px;
+        }
+        .af-exp-stage {
+          min-height: 440px;
+          display: flex;
+          align-items: center;
         }
         .af-exp-item {
           border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -300,7 +306,7 @@ export default function ExpertiseSection({ lang = 'en' }) {
           width: 100%;
           background: transparent;
           border: none;
-          padding: 22px 4px;
+          padding: clamp(14px, 1.9vh, 22px) 4px;
           display: grid;
           grid-template-columns: 40px 1fr 24px;
           align-items: center;
@@ -319,9 +325,10 @@ export default function ExpertiseSection({ lang = 'en' }) {
           color: #d1bbfb;
         }
         .af-exp-name {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
-          font-size: clamp(1.2rem, 1.8vw, 1.55rem);
-          font-weight: 600;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
+          font-size: clamp(1.35rem, 2vw, 1.75rem);
+          font-weight: 400;
+          letter-spacing: 0.02em;
         }
         .af-exp-sign {
           font-size: 20px;
@@ -361,8 +368,8 @@ export default function ExpertiseSection({ lang = 'en' }) {
         .af-exp-stage {
           background: linear-gradient(145deg, #eee6ff 0%, #dfd0ff 100%);
           border-radius: 24px;
-          min-height: 440px;
-          padding: 36px;
+          min-height: clamp(320px, 44vh, 440px);
+          padding: clamp(24px, 3vw, 36px);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -457,7 +464,7 @@ export default function ExpertiseSection({ lang = 'en' }) {
           margin-bottom: 4px;
         }
         .af-exp-crm-kpis strong {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 1.55rem;
           color: #09090b;
         }
@@ -629,7 +636,11 @@ export default function ExpertiseSection({ lang = 'en' }) {
             {categories.map((c, i) => {
               const isOn = activeIdx === i
               return (
-                <li key={c.id} className={`af-exp-item${isOn ? ' is-on' : ''}`}>
+                <li
+                  key={c.id}
+                  className={`af-exp-item${isOn ? ' is-on' : ''}`}
+                  onMouseEnter={() => setActiveIdx(i)}
+                >
                   <button
                     type="button"
                     className="af-exp-btn"

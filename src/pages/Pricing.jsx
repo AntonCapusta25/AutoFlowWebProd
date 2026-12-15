@@ -420,7 +420,7 @@ const styles = `
     --lilac-deep: #8b6fd1;
     --accent: #d1bbfb;
     --lilac-a10: rgba(209, 187, 251, 0.1);
-    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-display: 'Bebas Neue', 'Inter', sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
     --wrap: 1240px;
@@ -508,7 +508,7 @@ const styles = `
     color: #000;
     font-size: clamp(40px, 4.8vw, 74px);
     line-height: 1.02;
-    letter-spacing: -0.035em;
+    letter-spacing: 0.02em;
     max-width: 16ch;
     text-wrap: balance;
   }
@@ -546,7 +546,7 @@ const styles = `
     text-transform: none;
     font-size: clamp(30px, 3.4vw, 50px);
     line-height: 1.06;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.02em;
     color: var(--head, var(--white));
     text-wrap: balance;
   }
@@ -600,9 +600,9 @@ const styles = `
   .cw-pricing .paper .plan--free { background: #fff; border-color: #000; }
   .cw-pricing .plan.dark-card { border-color: transparent; }
   .cw-pricing .plan__top { display: flex; justify-content: space-between; align-items: center; }
-  .cw-pricing .plan__name { font-size: 22px; font-weight: 600; color: var(--white); letter-spacing: -0.02em; }
+  .cw-pricing .plan__name { font-size: 22px; font-weight: 600; color: var(--white); letter-spacing: 0.02em; }
   .cw-pricing .plan__price { display: flex; align-items: flex-end; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-  .cw-pricing .plan__price b { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; font-size: clamp(56px, 6.5vw, 88px); line-height: 0.9; color: var(--white); }
+  .cw-pricing .plan__price b { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; font-size: clamp(56px, 6.5vw, 88px); line-height: 0.9; color: var(--white); }
   .cw-pricing .paper .plan--free .plan__price b { color: #000; }
   .cw-pricing .plan__price > span { font-size: 13px; color: var(--text-3); line-height: 1.35; padding-bottom: 6px; }
   .cw-pricing .plan__cta { margin-top: auto; padding-top: 12px; }
@@ -659,7 +659,7 @@ const styles = `
   .cw-pricing .end__inner .sx { color: rgba(255, 255, 255, 0.45); }
   .cw-pricing .hx {
     font-family: var(--font-display); font-weight: 700; color: #fff;
-    font-size: clamp(42px, 5.5vw, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance;
+    font-size: clamp(42px, 5.5vw, 80px); line-height: 1.02; letter-spacing: 0.02em; max-width: 14ch; text-wrap: balance;
   }
   .cw-pricing .hx__dim { color: var(--text-3); }
   .cw-pricing .end--cta .end__lead { max-width: 56ch; text-align: left; }

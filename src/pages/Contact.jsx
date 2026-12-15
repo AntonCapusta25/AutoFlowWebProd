@@ -55,7 +55,7 @@ export default function Contact({ lang = 'en' }) {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
             <img src="/images/logo.webp" alt="AutoFlow Studio Logo" style={{ height: '48px', width: 'auto' }} />
           </div>
-          <h1 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2.5rem, 5vw, 4rem)', fontWeight:700, letterSpacing:'-0.035em', marginBottom:'18px', lineHeight:1.04 }}>
+          <h1 style={{ fontFamily:"'Bebas Neue', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2.5rem, 5vw, 4rem)', fontWeight:700, letterSpacing: '0.02em', marginBottom:'18px', lineHeight:1.04 }}>
             {t.title}
           </h1>
           <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.66)', fontSize:'clamp(1rem, 1.2vw, 1.15rem)', lineHeight:1.65, maxWidth:'520px', margin:'0 auto' }}>
@@ -149,13 +149,13 @@ export default function Contact({ lang = 'en' }) {
               </span>
               
               <h2 style={{
-                fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+                fontFamily: "'Bebas Neue', 'Inter', sans-serif",
                 fontSize: 'clamp(2rem, 3.8vw, 3.1rem)',
                 fontWeight: 700,
                 color: '#FFFFFF',
                 marginBottom: '20px',
                 lineHeight: 1.08,
-                letterSpacing: '-0.03em',
+                letterSpacing: '0.02em',
                 textShadow: '0 4px 15px rgba(0,0,0,0.5)'
               }}>
                 {t.formTitle}

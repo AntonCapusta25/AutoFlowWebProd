@@ -67,13 +67,13 @@ export default function CTASection({ lang = 'en' }) {
           {/* Content Container */}
           <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', margin: '0 auto' }}>
             <h2 style={{
-              fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+              fontFamily: "'Bebas Neue', 'Inter', sans-serif",
               fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)',
               fontWeight: 700,
               color: '#FFFFFF',
               marginBottom: '24px',
               lineHeight: 1.06,
-              letterSpacing: '-0.03em',
+              letterSpacing: '0.02em',
               textShadow: '0 4px 15px rgba(0,0,0,0.5)'
             }}>
               {t.blog.ctaTitle}

@@ -20,17 +20,21 @@ export default function SectionTransition({
   bg = '#050505',
 }) {
   const containerRef = useRef(null)
-  const [isMobile, setIsMobile] = useState(
-    () => (typeof window !== 'undefined' ? window.innerWidth <= 960 : false)
+  const [disableEffects, setDisableEffects] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth <= 960 || window.innerHeight < 700 : false)
   )
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 960px)')
-    const onChange = () => setIsMobile(mq.matches)
-    onChange()
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
+    const checkViewport = () => {
+      const tooShort = containerRef.current
+        ? containerRef.current.offsetHeight > window.innerHeight + 24
+        : false
+      setDisableEffects(window.innerWidth <= 960 || window.innerHeight < 700 || (isSticky && tooShort))
+    }
+    checkViewport()
+    window.addEventListener('resize', checkViewport)
+    return () => window.removeEventListener('resize', checkViewport)
+  }, [isSticky])
 
   // Track scroll from when the section is at top of viewport to when its bottom hits top
   const { scrollYProgress } = useScroll({
@@ -43,8 +47,8 @@ export default function SectionTransition({
   const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.92, 0.55])
   const y = useTransform(scrollYProgress, [0, 1], [0, 40])
 
-  const useSticky = isSticky && !isMobile
-  const useDepth = enableExitDepth && !isMobile
+  const useSticky = isSticky && !disableEffects
+  const useDepth = enableExitDepth && !disableEffects
 
   return (
     <div
@@ -57,7 +61,7 @@ export default function SectionTransition({
         zIndex,
         backgroundColor: bg,
         // Curtain drop shadow over previous section
-        boxShadow: zIndex > 1 && !isMobile ? '0 -35px 70px -10px rgba(0, 0, 0, 0.98)' : 'none',
+        boxShadow: zIndex > 1 && !disableEffects ? '0 -35px 70px -10px rgba(0, 0, 0, 0.98)' : 'none',
         borderTop: zIndex > 1 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none',
         ...style,
       }}

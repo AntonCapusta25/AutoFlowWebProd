@@ -135,15 +135,15 @@ export default function HowItWorks({ lang = 'en' }) {
         .af-hw.is-h .af-hw__sticky {
           position: sticky;
           top: 0;
-          height: 100vh;
+          height: 100svh;
           overflow: hidden;
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           grid-template-rows: auto auto;
           align-content: center;
-          gap: clamp(36px, 5vw, 56px);
-          padding-top: 84px;
-          padding-bottom: 40px;
+          gap: clamp(24px, 3.6vh, 56px);
+          padding-top: clamp(72px, 8vh, 84px);
+          padding-bottom: clamp(24px, 3vh, 40px);
         }
         .af-hw__wrap {
           width: 100%;
@@ -181,11 +181,11 @@ export default function HowItWorks({ lang = 'en' }) {
           letter-spacing: 0;
         }
         .af-hw__h2 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
-          font-weight: 700 !important;
-          font-size: clamp(2rem, 3.8vw, 3.3rem) !important;
+          font-family: 'Bebas Neue', 'Inter', sans-serif !important;
+          font-weight: 400 !important;
+          font-size: clamp(2.2rem, min(4vw, 6.2vh), 3.6rem) !important;
           line-height: 1.06 !important;
-          letter-spacing: -0.03em;
+          letter-spacing: 0.02em;
           color: #ffffff;
           margin: 0;
         }
@@ -270,11 +270,11 @@ export default function HowItWorks({ lang = 'en' }) {
           box-shadow: 0 28px 70px -24px rgba(209, 187, 251, 0.45);
         }
         .af-hw__num {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-weight: 700;
           font-size: clamp(2.5rem, 3.8vw, 3.75rem);
           line-height: 0.9;
-          letter-spacing: -0.04em;
+          letter-spacing: 0.02em;
           color: rgba(255, 255, 255, 0.08);
           transition: color 0.45s ease;
         }
@@ -282,11 +282,11 @@ export default function HowItWorks({ lang = 'en' }) {
           color: rgba(0, 0, 0, 0.16);
         }
         .af-hw__card-title {
-          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-family: 'Bebas Neue', 'Inter', sans-serif !important;
           font-weight: 700 !important;
           font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
           line-height: 1.15 !important;
-          letter-spacing: -0.025em;
+          letter-spacing: 0.02em;
           color: #ffffff;
           margin: 4px 0 0;
         }

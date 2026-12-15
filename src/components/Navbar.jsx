@@ -86,9 +86,10 @@ export default function Navbar() {
         .nav-dropdown-item {
             position: relative;
         }
-        .dropdown-toggle-btn:hover {
-            background: ${isSolutionsPage ? 'rgba(15, 23, 42, 0.06)' : 'rgba(255, 255, 255, 0.2)'} !important;
-            transform: translateY(-2px);
+        .dropdown-toggle-btn:hover,
+        .dropdown-toggle-btn.active {
+            background: ${isSolutionsPage ? 'rgba(15, 23, 42, 0.06)' : 'rgba(255, 255, 255, 0.16)'} !important;
+            transform: translateY(-1px);
         }
         .dropdown-arrow {
             display: inline-block;
@@ -209,7 +210,7 @@ export default function Navbar() {
           }
         ` : ''}
 
-        @media (max-width: 768px) {
+        @media (max-width: 960px) {
             .desktop-nav {
                 display: none !important;
             }
@@ -238,26 +239,29 @@ export default function Navbar() {
               onMouseLeave={() => setSolutionsOpen(false)}
             >
               <button 
+                type="button"
                 onClick={() => setSolutionsOpen(o => !o)}
                 className={`dropdown-toggle-btn ${location.pathname.includes('/solutions') ? 'active' : ''}`}
                 style={{
                   background: 'transparent',
                   border: 'none',
                   color: 'white',
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: '0.95rem',
                   fontWeight: 500,
-                  padding: '10px 15px',
-                  borderRadius: '20px',
+                  lineHeight: 1.2,
+                  padding: '10px 14px',
+                  borderRadius: '999px',
                   cursor: 'pointer',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  transition: 'all 0.3s ease',
-                  fontSize: '1rem',
-                  fontFamily: 'inherit'
+                  transition: 'all 0.25s ease',
+                  whiteSpace: 'nowrap'
                 }}
               >
-                {t.nav.solutions}
-                <span className={`dropdown-arrow ${solutionsOpen ? 'open' : ''}`}>▾</span>
+                <span>{t.nav.solutions}</span>
+                <span className={`dropdown-arrow ${solutionsOpen ? 'open' : ''}`} style={{ fontSize: '0.75rem', lineHeight: 1 }}>▾</span>
               </button>
 
               <div className={`nav-dropdown-menu ${solutionsOpen ? 'show' : ''}`}>
@@ -275,6 +279,11 @@ export default function Navbar() {
             </li>
 
             <li>
+              <Link to={prefix + '/pricing'} className={location.pathname === (prefix + '/pricing') ? 'active' : ''}>
+                {isNl ? 'Prijzen' : 'Pricing'}
+              </Link>
+            </li>
+            <li>
               <Link to={prefix + '/portfolio'} className={location.pathname.startsWith(prefix + '/portfolio') ? 'active' : ''}>
                 {t.nav.portfolio}
               </Link>
@@ -285,18 +294,13 @@ export default function Navbar() {
               </Link>
             </li>
             <li>
-              <Link to={prefix + '/pricing'} className={location.pathname === (prefix + '/pricing') ? 'active' : ''}>
-                {isNl ? 'Prijzen' : 'Pricing'}
+              <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''}>
+                {t.nav.blog}
               </Link>
             </li>
             <li>
               <Link to={prefix + '/contact'} className={location.pathname === (prefix + '/contact') ? 'active' : ''}>
                 {t.nav.contact}
-              </Link>
-            </li>
-            <li>
-              <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''}>
-                {t.nav.blog}
               </Link>
             </li>
           </ul>
@@ -348,10 +352,10 @@ export default function Navbar() {
                 background: 'transparent',
                 border: 'none',
                 color: location.pathname.includes('/solutions') ? '#d1bbfb' : '#ffffff',
-                fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+                fontFamily: "'Bebas Neue', 'Inter', sans-serif",
                 fontSize: 'clamp(1.35rem, 5.5vw, 1.65rem)',
                 fontWeight: 700,
-                letterSpacing: '-0.025em',
+                letterSpacing: '0.02em',
                 width: '100%',
                 textAlign: 'left',
                 padding: '13px 12px',
@@ -401,6 +405,11 @@ export default function Navbar() {
           </li>
 
           <li>
+            <Link to={prefix + '/pricing'} className={location.pathname === (prefix + '/pricing') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
+              {isNl ? 'Prijzen' : 'Pricing'}
+            </Link>
+          </li>
+          <li>
             <Link to={prefix + '/portfolio'} className={location.pathname.startsWith(prefix + '/portfolio') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
               {t.nav.portfolio}
             </Link>
@@ -411,18 +420,13 @@ export default function Navbar() {
             </Link>
           </li>
           <li>
-            <Link to={prefix + '/pricing'} className={location.pathname === (prefix + '/pricing') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
-              {isNl ? 'Prijzen' : 'Pricing'}
+            <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
+              {t.nav.blog}
             </Link>
           </li>
           <li>
             <Link to={prefix + '/contact'} className={location.pathname === (prefix + '/contact') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
               {t.nav.contact}
-            </Link>
-          </li>
-          <li>
-            <Link to={prefix + '/blog'} className={location.pathname.startsWith(prefix + '/blog') ? 'active' : ''} onClick={() => setMenuOpen(false)}>
-              {t.nav.blog}
             </Link>
           </li>
           <li>

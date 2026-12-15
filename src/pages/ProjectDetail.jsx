@@ -54,7 +54,7 @@ export default function ProjectDetail({ lang = 'en' }) {
           <div style={{ display: 'inline-block', padding: '6px 14px', borderRadius: '999px', background: 'rgba(209, 187, 251, 0.1)', border: '1px solid rgba(209, 187, 251, 0.28)', color: '#d1bbfb', fontFamily: "ui-monospace, 'SF Mono', monospace", fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', marginBottom: '24px' }}>
             {project.category.toUpperCase()}
           </div>
-          <h1 style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.4rem, 4.8vw, 4rem)', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.06, marginBottom: '24px', color: '#ffffff' }}>
+          <h1 style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif", fontSize: 'clamp(2.4rem, 4.8vw, 4rem)', fontWeight: 700, letterSpacing: '0.02em', lineHeight: 1.06, marginBottom: '24px', color: '#ffffff' }}>
             {title}
           </h1>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 'clamp(1.05rem, 1.25vw, 1.2rem)', color: 'rgba(255, 255, 255, 0.66)', lineHeight: 1.65, maxWidth: '800px' }}>
@@ -100,7 +100,7 @@ export default function ProjectDetail({ lang = 'en' }) {
                 switch(block.type) {
                   case 'heading':
                     const Tag = block.level === 3 ? 'h3' : 'h2'
-                    return <Tag key={i} style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: '#ffffff', fontSize: block.level === 3 ? '1.35rem' : '1.9rem', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.15, marginTop: i === 0 ? '0' : '44px', marginBottom: '18px' }} dangerouslySetInnerHTML={{ __html: block.text }} />
+                    return <Tag key={i} style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif", color: '#ffffff', fontSize: block.level === 3 ? '1.35rem' : '1.9rem', fontWeight: 700, letterSpacing: '0.02em', lineHeight: 1.15, marginTop: i === 0 ? '0' : '44px', marginBottom: '18px' }} dangerouslySetInnerHTML={{ __html: block.text }} />
                   case 'paragraph':
                     return <p key={i} style={{ marginBottom: '22px', color: 'rgba(255, 255, 255, 0.74)', lineHeight: 1.75 }} dangerouslySetInnerHTML={{ __html: block.text }} />
                   case 'list':

@@ -203,7 +203,7 @@ export default function MultiStepBooking({ isOpen, onClose, initialQuery = '', l
               transition={{ duration: 0.4 }}
             >
               <h2 style={{
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
                 color: 'white', marginBottom: '40px', lineHeight: 1.2
               }}>
@@ -253,7 +253,7 @@ export default function MultiStepBooking({ isOpen, onClose, initialQuery = '', l
                         background: form[step.field] === opt.id ? themeConfig.gradient : 'rgba(255,255,255,0.05)',
                         border: '1px solid rgba(255,255,255,0.1)',
                         color: 'white', cursor: 'pointer', fontSize: '1.1rem',
-                        transition: 'all 0.2s ease', fontFamily: "'Space Grotesk', sans-serif"
+                        transition: 'all 0.2s ease', fontFamily: "'Bebas Neue', sans-serif"
                       }}
                     >
                       {opt.label[lang]}
@@ -319,7 +319,7 @@ export default function MultiStepBooking({ isOpen, onClose, initialQuery = '', l
               style={{ textAlign: 'center' }}
             >
               <div style={{ fontSize: '5rem', marginBottom: '20px' }}>🎉</div>
-              <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '2.5rem', color: 'white', marginBottom: '10px' }}>
+              <h2 style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '2.5rem', color: 'white', marginBottom: '10px' }}>
                 Awesome!
               </h2>
               <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.2rem' }}>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Hero from '../components/Hero'
 import ExpertiseSection from '../components/ExpertiseSection'
+import FreeCrmSection from '../components/FreeCrmSection'
 import SectionTransition from '../components/SectionTransition'
 import { getT } from '../i18n/translations'
 const ICONS = {
@@ -192,12 +193,12 @@ const FlowStyles = () => (
       z-index: 2;
     }
     .bento-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bebas Neue', sans-serif;
       font-size: 1.4rem;
       font-weight: 700;
       color: #FFFFFF;
       margin-bottom: 12px;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.02em;
       z-index: 2;
     }
     .bento-desc {
@@ -310,7 +311,7 @@ const FlowStyles = () => (
       text-transform: uppercase;
     }
     .service-stack-number {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bebas Neue', sans-serif;
       font-weight: 800;
       font-size: 0.95rem;
       color: #111111;
@@ -319,10 +320,10 @@ const FlowStyles = () => (
       padding: 8px 14px;
     }
     .service-stack-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(2.6rem, 4vw, 4.5rem);
       line-height: 0.98;
-      letter-spacing: -0.04em;
+      letter-spacing: 0.02em;
       color: #F8FAFC;
       margin: 0 0 18px;
       text-wrap: balance;
@@ -661,8 +662,8 @@ const ProcessSection = ({ lang }) => {
               {t.timeline.badge}
             </p>
             <h2 style={{
-              fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(2.1rem, 3.8vw, 3.3rem)',
-              fontWeight: 700, color: '#FFFFFF', marginBottom: '48px', letterSpacing: '-0.03em', lineHeight: 1.08
+              fontFamily: "'Bebas Neue', 'Inter', sans-serif", fontSize: 'clamp(2.1rem, 3.8vw, 3.3rem)',
+              fontWeight: 700, color: '#FFFFFF', marginBottom: '48px', letterSpacing: '0.02em', lineHeight: 1.08
             }}>
               {t.timeline.title}
             </h2>
@@ -713,7 +714,7 @@ const ProcessSection = ({ lang }) => {
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
                       <span style={{
-                        fontFamily: "'Space Grotesk', sans-serif",
+                        fontFamily: "'Bebas Neue', sans-serif",
                         fontSize: '1.25rem',
                         fontWeight: 800,
                         color: activeStep === idx ? '#d1bbfb' : '#334155'
@@ -721,10 +722,10 @@ const ProcessSection = ({ lang }) => {
                         {idx + 1}
                       </span>
                       <h3 style={{
-                        fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+                        fontFamily: "'Bebas Neue', 'Inter', sans-serif",
                         fontSize: '1.35rem',
                         fontWeight: 700,
-                        letterSpacing: '-0.02em',
+                        letterSpacing: '0.02em',
                         margin: 0,
                         color: activeStep === idx ? '#FFFFFF' : '#475569'
                       }}>
@@ -844,7 +845,7 @@ const ProcessSection = ({ lang }) => {
                   border: '1px solid rgba(255,255,255,0.12)',
                   borderRadius: '999px',
                   padding: '10px 22px',
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontFamily: "'Bebas Neue', sans-serif",
                   fontSize: '0.88rem',
                   fontWeight: 700,
                   color: '#FFFFFF'
@@ -884,10 +885,10 @@ const ProcessSection = ({ lang }) => {
                 <p style={{
                   margin: 0,
                   color: '#FFFFFF',
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontFamily: "'Bebas Neue', sans-serif",
                   fontSize: '1.45rem',
                   fontWeight: 800,
-                  letterSpacing: '-0.03em'
+                  letterSpacing: '0.02em'
                 }}>
                   {t.timeline.steps[activeStep].title}
                 </p>
@@ -1095,8 +1096,13 @@ export default function Home({ lang = 'en' }) {
         <ExpertiseSection lang={lang} />
       </SectionTransition>
 
+      {/* ── Free CRM Mirrored Section ── */}
+      <SectionTransition zIndex={3} bg="#050505">
+        <FreeCrmSection lang={lang} />
+      </SectionTransition>
+
       {/* ── Process Section ── */}
-      <SectionTransition zIndex={3} enableExitDepth={false} bg="#050505">
+      <SectionTransition zIndex={4} enableExitDepth={false} bg="#050505">
         <HowItWorks lang={lang} />
       </SectionTransition>
 
@@ -1113,8 +1119,8 @@ export default function Home({ lang = 'en' }) {
                 {t.startupDreams.superTitle}
               </p>
               <h2 style={{
-                fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontSize: 'clamp(3rem, 5vw, 4rem)',
-                fontWeight: 800, color: '#F8FAFC', marginBottom: '24px', letterSpacing: '-0.02em', lineHeight: 1.1
+                fontFamily: "'Bebas Neue', 'Inter', sans-serif", fontSize: 'clamp(3rem, 5vw, 4rem)',
+                fontWeight: 800, color: '#F8FAFC', marginBottom: '24px', letterSpacing: '0.02em', lineHeight: 1.1
               }}>
                 {t.startupDreams.title}
                 <span style={{
@@ -1217,8 +1223,8 @@ export default function Home({ lang = 'en' }) {
       {false && (
         <section className="work-examples">
           <div className="container">
-            <h2 className="section-title" style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>{t.caseStudies.title}</h2>
-            <p className="section-subtitle" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{t.caseStudies.sub}</p>
+            <h2 className="section-title" style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif" }}>{t.caseStudies.title}</h2>
+            <p className="section-subtitle" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{t.caseStudies.sub}</p>
           </div>
           <div className="carousel-container">
             <div className="carousel-wrapper">
@@ -1242,18 +1248,18 @@ export default function Home({ lang = 'en' }) {
                             style={{ width: '100%', height: '100%', position: 'absolute', inset: 0, border: 'none' }}
                           />
                         </div>
-                        <div className="video-title" style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>{s.videoTitle}</div>
+                        <div className="video-title" style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif" }}>{s.videoTitle}</div>
                         <div className="video-description">{s.videoDesc}</div>
                       </div>
                     </div>
                     <div className="work-content">
-                      <h2 style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>{s.title}</h2>
-                      <p style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{s.desc}</p>
+                      <h2 style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif" }}>{s.title}</h2>
+                      <p style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{s.desc}</p>
                       <div className="work-stats">
                         {s.stats.map((st, j) => (
                           <div key={j} className="stat-item">
-                            <div className="stat-number" style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>{st.n}</div>
-                            <div className="stat-label" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{st.l}</div>
+                            <div className="stat-number" style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif" }}>{st.n}</div>
+                            <div className="stat-label" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{st.l}</div>
                           </div>
                         ))}
                       </div>
@@ -1309,7 +1315,7 @@ export default function Home({ lang = 'en' }) {
 
         <div style={{ width: '100%', position: 'relative', zIndex: 1, overflow: 'hidden' }}>
           <div style={{ textAlign: 'center', marginBottom: '80px', padding: '0 24px' }}>
-            <h2 style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif", color: '#F8FAFC', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px', letterSpacing: '-0.03em' }}>
+            <h2 style={{ fontFamily: "'Bebas Neue', 'Inter', sans-serif", color: '#F8FAFC', fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px', letterSpacing: '0.02em' }}>
               {t.testimonials.title}<br />
               <span style={{
                 background: 'linear-gradient(135deg, #d1bbfb 20%, #a78bfa 80%)',
@@ -1373,7 +1379,7 @@ export default function Home({ lang = 'en' }) {
                           </div>
                         </div>
                         <p style={{
-                          fontFamily: "'Space Grotesk', sans-serif",
+                          fontFamily: "'Bebas Neue', sans-serif",
                           color: '#CBD5E1',
                           lineHeight: 1.6,
                           fontSize: '0.95rem',
@@ -1437,7 +1443,7 @@ export default function Home({ lang = 'en' }) {
                           </div>
                         </div>
                         <p style={{
-                          fontFamily: "'Space Grotesk', sans-serif",
+                          fontFamily: "'Bebas Neue', sans-serif",
                           color: '#CBD5E1',
                           lineHeight: 1.6,
                           fontSize: '0.95rem',
@@ -1548,13 +1554,13 @@ export default function Home({ lang = 'en' }) {
               {/* Content Container */}
               <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', margin: '0 auto' }}>
                 <h2 style={{
-                  fontFamily: "'Space Grotesk', 'Inter', sans-serif",
+                  fontFamily: "'Bebas Neue', 'Inter', sans-serif",
                   fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)',
                   fontWeight: 700,
                   color: '#FFFFFF',
                   marginBottom: '24px',
                   lineHeight: 1.06,
-                  letterSpacing: '-0.03em',
+                  letterSpacing: '0.02em',
                   textShadow: '0 4px 15px rgba(0,0,0,0.5)'
                 }}>
                   {t.blog.ctaTitle}

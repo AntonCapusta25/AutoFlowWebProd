@@ -307,11 +307,11 @@ export default function ClientTestimonials({ lang = 'en' }) {
           -webkit-backdrop-filter: blur(6px);
         }
         .af-story__quote {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: clamp(2rem, 3.6vw, 3.2rem);
           font-weight: 700;
           line-height: 1.1;
-          letter-spacing: -0.03em;
+          letter-spacing: 0.02em;
           color: #ffffff;
           margin: 0;
         }
@@ -380,10 +380,10 @@ export default function ClientTestimonials({ lang = 'en' }) {
           padding: 18px 12px 0 0;
         }
         .af-story__nums dt {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: clamp(1.75rem, 2.5vw, 2.35rem);
           font-weight: 700;
-          letter-spacing: -0.03em;
+          letter-spacing: 0.02em;
           line-height: 1;
           color: #d1bbfb;
         }

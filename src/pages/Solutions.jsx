@@ -49,11 +49,11 @@ export default function Solutions({ lang = 'en' }) {
           align-items: center;
         }
         .af-sol-h1 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: clamp(2.5rem, 4.8vw, 4.2rem);
           font-weight: 700;
           line-height: 1.04;
-          letter-spacing: -0.03em;
+          letter-spacing: 0.02em;
           margin: 0 0 20px;
           color: #ffffff;
         }
@@ -179,10 +179,10 @@ export default function Solutions({ lang = 'en' }) {
           margin-right: 8px;
         }
         .af-sol-h2 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: clamp(2rem, 3.8vw, 3.2rem);
           font-weight: 700;
-          letter-spacing: -0.025em;
+          letter-spacing: 0.02em;
           line-height: 1.08;
           margin: 0 0 16px;
         }
@@ -250,7 +250,7 @@ export default function Solutions({ lang = 'en' }) {
           margin-bottom: 6px;
         }
         .af-sol-row-name {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 1.5rem;
           font-weight: 700;
           margin: 0 0 6px;
@@ -267,7 +267,7 @@ export default function Solutions({ lang = 'en' }) {
           gap: 14px;
         }
         .af-sol-proof b {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 1.9rem;
           font-weight: 700;
           color: #d1bbfb;
@@ -351,7 +351,7 @@ export default function Solutions({ lang = 'en' }) {
           color: #d1bbfb;
         }
         .af-path-card h3 {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 1.5rem;
           margin: 0;
         }

@@ -247,10 +247,10 @@ export default function Hero({ lang = 'en' }) {
     <>
       <style>{`
         .af-wf-hero {
-          min-height: 100vh;
+          min-height: 100svh;
           background: radial-gradient(ellipse 75% 55% at 72% 28%, rgba(209, 187, 251, 0.04) 0%, rgba(5, 5, 5, 0) 65%), #050505;
           color: #ffffff;
-          padding: 108px 24px 0;
+          padding: clamp(84px, 9.5vh, 108px) clamp(16px, 3vw, 24px) 0;
           border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           position: relative;
           overflow: hidden;
@@ -272,9 +272,9 @@ export default function Hero({ lang = 'en' }) {
           flex: 1;
           display: grid;
           grid-template-columns: 0.85fr 1.15fr;
-          gap: clamp(32px, 4.5vw, 60px);
+          gap: clamp(24px, 3.8vw, 60px);
           align-items: center;
-          padding: clamp(20px, 3vw, 40px) 0 clamp(32px, 4vw, 52px);
+          padding: clamp(12px, 2.2vh, 40px) 0 clamp(16px, 2.8vh, 48px);
         }
         .af-wf-eyebrow {
           display: inline-flex;
@@ -297,47 +297,47 @@ export default function Hero({ lang = 'en' }) {
           display: inline-block;
         }
         .af-wf-h1 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
-          font-size: clamp(2.9rem, 5.2vw, 4.85rem);
-          font-weight: 700;
-          line-height: 1.02;
-          letter-spacing: -0.035em;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
+          font-size: clamp(2.8rem, min(5.8vw, 9vh), 5.8rem);
+          font-weight: 400;
+          line-height: 0.96;
+          letter-spacing: 0.02em;
           color: #ffffff;
-          margin: 0 0 24px;
+          margin: 0 0 clamp(14px, 2vh, 24px);
         }
         .af-wf-highlight {
           background: #d1bbfb;
           color: #09090b;
-          padding: 2px 12px 5px;
+          padding: 2px 14px 4px;
           border-radius: 6px;
           display: inline-block;
-          line-height: 0.96;
+          line-height: 0.94;
         }
         .af-wf-sub {
           font-family: 'Inter', sans-serif;
-          font-size: clamp(1.05rem, 1.25vw, 1.22rem);
-          line-height: 1.6;
+          font-size: clamp(0.95rem, min(1.18vw, 2.1vh), 1.22rem);
+          line-height: 1.55;
           color: rgba(255, 255, 255, 0.66);
           max-width: 500px;
-          margin: 0 0 30px;
+          margin: 0 0 clamp(18px, 2.5vh, 30px);
         }
         .af-wf-actions {
           display: flex;
           align-items: center;
           gap: 12px;
           flex-wrap: wrap;
-          margin-bottom: 12px;
+          margin-bottom: 10px;
         }
         .af-wf-btn-primary {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 16px 30px;
+          padding: clamp(12px, 1.5vh, 16px) clamp(20px, 2vw, 30px);
           border-radius: 999px;
           background: linear-gradient(135deg, #ffffff, #d1bbfb);
           color: #0b0b10;
           font-family: 'Inter', sans-serif;
-          font-size: 1rem;
+          font-size: clamp(0.92rem, 1vw, 1rem);
           font-weight: 700;
           border: none;
           cursor: pointer;
@@ -352,12 +352,12 @@ export default function Hero({ lang = 'en' }) {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 16px 24px;
+          padding: clamp(12px, 1.5vh, 16px) clamp(18px, 1.8vw, 24px);
           border-radius: 999px;
           background: transparent;
           color: #e2e8f0;
           font-family: 'Inter', sans-serif;
-          font-size: 1rem;
+          font-size: clamp(0.92rem, 1vw, 1rem);
           font-weight: 600;
           border: 1px solid rgba(255, 255, 255, 0.14);
           cursor: pointer;
@@ -371,7 +371,7 @@ export default function Hero({ lang = 'en' }) {
           font-family: 'Inter', sans-serif;
           font-size: 12.5px;
           color: rgba(255, 255, 255, 0.45);
-          margin: 0 0 28px;
+          margin: 0 0 clamp(6px, 1.2vh, 22px);
         }
         .af-wf-proof {
           display: inline-flex;
@@ -514,7 +514,7 @@ export default function Hero({ lang = 'en' }) {
           margin: 0 0 4px;
         }
         .af-wf-kpi-val {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 20px;
           font-weight: 700;
           color: #ffffff;
@@ -630,7 +630,7 @@ export default function Hero({ lang = 'en' }) {
         .af-wf-marquee-strip {
           width: 100%;
           border-top: 1px solid rgba(255, 255, 255, 0.08);
-          padding: 18px 0 24px;
+          padding: clamp(12px, 1.8vh, 20px) 0 clamp(14px, 2vh, 24px);
           overflow: hidden;
           position: relative;
           mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
@@ -684,7 +684,8 @@ export default function Hero({ lang = 'en' }) {
         .af-wf-hero-video {
           width: 100%;
           height: auto;
-          min-height: 420px;
+          aspect-ratio: 16 / 9;
+          max-height: min(56vh, 520px);
           display: block;
           object-fit: cover;
         }
@@ -699,9 +700,9 @@ export default function Hero({ lang = 'en' }) {
             padding: 12px 0 24px;
           }
           .af-wf-h1 {
-            font-size: clamp(2.2rem, 8.2vw, 3.1rem);
-            line-height: 1.05;
-            letter-spacing: -0.03em;
+            font-size: clamp(2.75rem, 10vw, 3.8rem);
+            line-height: 0.98;
+            letter-spacing: 0.02em;
             margin-bottom: 16px;
           }
           .af-wf-highlight {

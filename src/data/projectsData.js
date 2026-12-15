@@ -18,7 +18,7 @@ export const PROJECTS = [
       { label: 'Annual Cost Savings', value: '€45,000+', desc: 'Eliminated professional photography costs' },
       { label: 'Hours Saved', value: '1,000+', desc: 'Reclaimed from photo coordination' },
       { label: 'Growth Multiplier', value: '5x', desc: 'Faster chef onboarding across cities' },
-      { label: 'Visual Quality', value: '100%', desc: 'Consistency across all dishes' }
+      { label: 'Turnaround', value: '< 60s', desc: 'Raw smartphone upload to studio-ready dish photo' }
     ],
     tools: ['Computer Vision AI', 'Image Processing APIs', 'React Integration', 'Cloud Storage'],
     content: [
@@ -56,7 +56,7 @@ export const PROJECTS = [
       { label: 'Jaarlijkse Kostenbesparing', value: '€45.000+', desc: 'Elimineerde behoefte aan professionele fotografie' },
       { label: 'Uren Bespaard', value: '1.000+', desc: 'Tijd teruggewonnen van foto-coördinatie' },
       { label: 'Groei Multiplicator', value: '5x', desc: 'Sneller koks onboarden door heel Nederland' },
-      { label: 'Visuele Consistentie', value: '100%', desc: 'Elke foto behoudt professionele merkstandaarden' }
+      { label: 'Doorlooptijd', value: '< 60s', desc: 'Van smartphonefoto naar studioklare gerechtfoto' }
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'De Uitdaging: Groei Geblokkeerd door Fotokwaliteit' },
@@ -94,9 +94,9 @@ export const PROJECTS = [
       timeline: '4 weeks from discovery to live rollout'
     },
     stats: [
-      { label: 'Core Workflow', value: '100%', desc: 'Booking to invoice automated' },
-      { label: 'Manual Admin', value: 'Eliminated', desc: 'Zero double-entry across spreadsheets' },
-      { label: 'Delivery', value: '4 wks', desc: 'Built and deployed into daily operations' },
+      { label: 'Delivery Time', value: '4 wks', desc: 'From discovery to live production rollout' },
+      { label: 'Manual Admin', value: '0 hrs/wk', desc: 'Zero spreadsheet double-entry' },
+      { label: 'Pipeline', value: 'End-to-End', desc: 'Automated from booking to invoice' },
       { label: 'Client Rating', value: '5.0★', desc: 'Verified video testimonial on homepage' }
     ],
     tools: ['Custom CRM', 'Automated Invoicing', 'Booking Sync', 'Webhook Pipelines'],
@@ -124,9 +124,9 @@ export const PROJECTS = [
       timeline: '4 weken van intake tot livegang'
     },
     statsNL: [
-      { label: 'Kernproces', value: '100%', desc: 'Van boeking tot factuur geautomatiseerd' },
-      { label: 'Handmatige Admin', value: 'Geëlimineerd', desc: 'Geen dubbel werk in spreadsheets' },
-      { label: 'Oplevering', value: '4 wkn', desc: 'Gebouwd en direct in gebruik genomen' },
+      { label: 'Oplevering', value: '4 wkn', desc: 'Van intake tot livegang in productie' },
+      { label: 'Handmatig Werk', value: '0 u/wk', desc: 'Geen dubbel werk meer in spreadsheets' },
+      { label: 'Pipeline', value: 'End-to-End', desc: 'Geautomatiseerd van boeking tot factuur' },
       { label: 'Klantbeoordeling', value: '5.0★', desc: 'Geverifieerde videotestimonial' }
     ],
     contentNL: [
@@ -147,66 +147,64 @@ export const PROJECTS = [
   {
     slug: 'project-3',
     title: 'Homemade Full-Stack Marketplace (Thuisbezorgd-Scale Platform)',
-    subtitle: 'Full multi-sided food delivery platform spanning web, iOS, Android, merchant portals, B2B catering, and recurring meal subscriptions.',
+    subtitle: 'Full multi-sided food delivery ecosystem: API layer, database, 2 native mobile apps (Customer & Admin/Chef) with full web counterparts, plus internal sales & onboarding suites.',
     category: 'Marketplace Architecture',
     client: 'Homemade B.V.',
     industry: 'Food-Tech & Delivery Marketplace',
     location: 'The Netherlands',
     heroImage: '/images/workflows-dark.png',
     overview: {
-      client: 'Homemade B.V. — Multi-App Delivery Ecosystem',
-      challenge: 'Building a Thuisbezorgd-scale marketplace connecting customers, independent chefs, catering clients, and admins across web, iOS, and Android',
-      solution: 'Dedicated REST backend, native iOS & Android consumer apps, merchant/admin portal, and automated partner onboarding',
+      client: 'Homemade B.V. — Multi-App Delivery & Sales Ecosystem',
+      challenge: 'Building a Thuisbezorgd-scale marketplace connecting customers, home chefs, B2B catering clients, and internal sales/ops teams across mobile and web',
+      solution: 'Unified API & database layer powering 2 native iOS/Android mobile apps (Customer + Admin/Chef), web apps for both sides, B2B catering, subscriptions, and internal sales/onboarding dashboards',
       timeline: 'Multi-year production platform across 18+ integrated modules'
     },
     stats: [
-      { label: 'Platforms', value: '3 Live', desc: 'iOS, Android & Web consumer apps' },
-      { label: 'Core Portals', value: '4 Apps', desc: 'Customer, Chef, Catering & Admin' },
-      { label: 'Order Sync', value: 'Real-Time', desc: 'Live dispatch between kitchen & customer' },
-      { label: 'Expansion', value: '5× Faster', desc: 'Automated chef onboarding & launch' }
+      { label: 'Mobile Apps', value: '4 Native', desc: 'Customer iOS/Android + Admin/Chef iOS/Android' },
+      { label: 'Web Platforms', value: '4 Live', desc: 'Customer Web, Admin Portal, Catering & Onboarding' },
+      { label: 'Integrated Modules', value: '18+', desc: 'Shared REST API, DB, subscriptions & sales CRM' },
+      { label: 'Chef Expansion', value: '5×', desc: 'Faster onboarding via internal sales & ops suite' }
     ],
-    tools: ['Java REST API', 'React Native', 'TypeScript', 'Native iOS & Android', 'Automated E2E'],
+    tools: ['Java REST API', 'React Native', 'TypeScript', 'Firestore & SQL DB', 'Capacitor iOS/Android', 'Playwright E2E'],
     content: [
       { type: 'heading', level: 2, text: 'Thuisbezorgd-Scale Multi-Surface Engineering' },
-      { type: 'paragraph', text: 'Homemade is a full multi-sided food-delivery marketplace connecting diners, independent home chefs, corporate catering clients, and operations admins in real time across iOS, Android, and web.' },
-      { type: 'paragraph', text: 'Unlike simple single-vendor storefronts, a multi-sided food marketplace has to coordinate live kitchen availability, per-dish prep windows, multi-chef cart rules, payout splits, corporate invoicing, and instant notifications across every device simultaneously.' },
-      { type: 'heading', level: 2, text: 'Platform Architecture & Core Surfaces' },
+      { type: 'paragraph', text: 'Homemade is a full multi-sided food-delivery marketplace built on a shared API and database layer, connecting diners, independent home chefs, corporate catering clients, and internal sales and operations teams across mobile and web.' },
+      { type: 'paragraph', text: 'Unlike simple single-vendor storefronts, the platform runs two distinct native mobile app tracks (Customer iOS/Android and Admin/Chef iOS/Android) alongside full web versions for both customers and admins, plus dedicated internal dashboards for chef onboarding and sales teams.' },
+      { type: 'heading', level: 2, text: 'Full-Stack Architecture Across Every Layer' },
       { type: 'list', items: [
-        '<strong>Core Marketplace API:</strong> High-reliability Java REST backend handling live menus, order routing, delivery zones, chef payouts, and role-based security rules.',
-        '<strong>Merchant & Admin Portal:</strong> Unified command center wrapped for both web and native mobile devices, backed by automated end-to-end test suites.',
-        '<strong>Consumer Mobile Apps:</strong> Native iOS and Android ordering apps shipped to TestFlight and Google Play with real-time order tracking.',
-        '<strong>Growth Verticals:</strong> Dedicated B2B catering portal, recurring meal subscriptions, and automated chef onboarding workflows.'
+        '<strong>API Layer & Database:</strong> Scalable Java REST API and serverless endpoints backed by Firestore/SQL databases handling live menus, order routing, delivery zones, chef payouts, and role-based security.',
+        '<strong>Customer Mobile & Web Apps:</strong> Native iOS and Android ordering apps (TestFlight & Google Play) paired with a fast Customer Web storefront for discovery, checkout, and live order tracking.',
+        '<strong>Admin & Chef Mobile + Web Portals:</strong> Unified command center available as a Web Portal and native iOS/Android apps for managing kitchens, orders, menus, and operations—backed by Playwright E2E test suites.',
+        '<strong>Internal Sales & Onboarding Suite:</strong> Custom chef onboarding pipelines, internal sales dashboards, B2B catering portal, and recurring meal subscription modules.'
       ]},
-      { type: 'heading', level: 2, text: 'Operational Impact' },
-      { type: 'paragraph', text: 'By owning the full software stack across backend, web, and mobile, Homemade scaled across 18+ integrated modules without off-the-shelf marketplace lock-in—making chef onboarding 5× faster and keeping kitchen-to-customer order sync real time.' },
-      { type: 'box', title: 'Full-Stack Ownership', content: '3 live consumer platforms (iOS, Android, Web) and 4 specialized portals operating on one unified API.' }
+      { type: 'box', title: 'Complete Marketplace Ownership', content: '4 native mobile builds (Customer + Admin/Chef on iOS & Android), 4 live web platforms, and an internal sales & onboarding suite running on one unified API and database.' }
     ],
     titleNL: 'Homemade Full-Stack Marktplaats (Thuisbezorgd-Schaal)',
-    subtitleNL: 'Compleet multi-sided bezorgplatform over web, iOS, Android, merchant-portalen, B2B-catering en maaltijdabonnementen.',
+    subtitleNL: 'Compleet bezorgecosysteem: API-laag, database, 2 native mobiele apps (Klant & Admin/Chef) met volledige webversies, plus interne sales- en onboarding-suites.',
     overviewNL: {
-      client: 'Homemade B.V. — Multi-App Delivery Ecosysteem',
-      challenge: 'Een Thuisbezorgd-schaal marktplaats bouwen die klanten, chefs, catering en admins verbindt op web, iOS en Android',
-      solution: 'Schaalbare REST backend, native iOS & Android apps, merchant/admin-portaal en geautomatiseerde onboarding',
+      client: 'Homemade B.V. — Multi-App Delivery & Sales Ecosysteem',
+      challenge: 'Een Thuisbezorgd-schaal marktplaats bouwen die klanten, thuiskoks, B2B-catering en interne sales/ops-teams verbindt op mobiel en web',
+      solution: 'Centrale API & database die 2 native iOS/Android apps (Klant + Admin/Chef), webversies voor beide kanten, catering en interne sales-dashboards aanstuurt',
       timeline: 'Meerjarig productieplatform met 18+ geïntegreerde modules'
     },
     statsNL: [
-      { label: 'Platformen', value: '3 Live', desc: 'iOS, Android & Web consumentenapps' },
-      { label: 'Portalen', value: '4 Apps', desc: 'Klant, Chef, Catering & Admin' },
-      { label: 'Ordersync', value: 'Realtime', desc: 'Directe koppeling tussen keuken & klant' },
-      { label: 'Expansie', value: '5× Sneller', desc: 'Geautomatiseerde chef-onboarding' }
+      { label: 'Mobiele Apps', value: '4 Native', desc: 'Klant iOS/Android + Admin/Chef iOS/Android' },
+      { label: 'Webplatformen', value: '4 Live', desc: 'Klantweb, Adminportaal, Catering & Onboarding' },
+      { label: 'Modules', value: '18+', desc: 'Gedeelde REST API, DB, abonnementen & sales-CRM' },
+      { label: 'Expansie', value: '5×', desc: 'Snellere groei via interne sales- & onboardingtools' }
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Multi-Surface Engineering op Thuisbezorgd-Schaal' },
-      { type: 'paragraph', text: 'Homemade is een compleet bezorgplatform dat consumenten, zelfstandige chefs, zakelijke cateringklanten en operations admins realtime verbindt via iOS, Android en web.' },
-      { type: 'paragraph', text: 'Een multi-sided food-marktplaats moet live menukaarten, bereidingstijden, bezorgzones, uitbetalingen aan chefs en zakelijke cateringorders naadloos op elkaar afstemmen.' },
-      { type: 'heading', level: 2, text: 'Architectuur & Kernmodules' },
+      { type: 'paragraph', text: 'Homemade is een compleet bezorgplatform gebouwd op een gedeelde API- en databaselaag, dat consumenten, thuiskoks, zakelijke cateringklanten en interne sales- en operationsteams realtime verbindt op mobiel en web.' },
+      { type: 'paragraph', text: 'Het ecosysteem omvat twee aparte mobiele apps (Klant-app én Admin/Chef-app op zowel iOS als Android), volledige webversies voor klanten en admins, en interne dashboards voor chef-onboarding en salesteams.' },
+      { type: 'heading', level: 2, text: 'Architectuur over Alle Lagen' },
       { type: 'list', items: [
-        '<strong>Core Marketplace API:</strong> Robuuste Java REST-backend voor live menu’s, orderrouting, uitbetalingen en toegangsrechten.',
-        '<strong>Merchant & Admin Portaal:</strong> Centraal commandocentrum voor chefs en operations, ondersteund door geautomatiseerde E2E-tests.',
-        '<strong>Consumentenapps:</strong> Native iOS- en Android-apps gepubliceerd via TestFlight en Google Play met realtime ordertracking.',
-        '<strong>Groei-verticals:</strong> Eigen B2B-cateringportaal, terugkerende maaltijdabonnementen en geautomatiseerde chef-onboarding.'
+        '<strong>API-Laag & Database:</strong> Schaalbare Java REST API en serverless endpoints op Firestore/SQL voor live menu’s, orderrouting, uitbetalingen en rechten.',
+        '<strong>Klant Mobiel & Web:</strong> Native iOS- en Android-apps (TestFlight & Google Play) gekoppeld aan de webshop.',
+        '<strong>Admin & Chef Mobiel + Webportaal:</strong> Centraal beheerportaal beschikbaar als webapp én native iOS/Android apps, afgedekt met Playwright E2E-tests.',
+        '<strong>Interne Sales & Onboarding Suite:</strong> Eigen onboarding-pipelines voor nieuwe koks, interne salesdashboards, B2B-catering en maaltijdabonnementen.'
       ]},
-      { type: 'box', title: 'Volledig Eigendom', content: '3 live consumentenplatformen (iOS, Android, Web) en 4 portalen gekoppeld aan één schaalbare API, met 5× snellere expansie.' }
+      { type: 'box', title: 'Volledig Eigendom', content: '4 native mobiele apps (Klant + Admin/Chef op iOS & Android), 4 live webplatformen en een interne sales-suite op één API en database.' }
     ]
   },
   {
@@ -225,10 +223,10 @@ export const PROJECTS = [
       timeline: 'Production daemon + live web dashboard'
     },
     stats: [
-      { label: 'Marketplaces', value: '24 Live', desc: 'Monitoring car markets across all of Europe' },
-      { label: 'Detection', value: 'Real-Time', desc: 'Instant alerts on new listings & price drops' },
-      { label: 'Duplicates', value: 'Zero', desc: 'Smart listing deduplication across sources' },
-      { label: 'Uptime', value: '24/7', desc: 'Continuous automated market polling' }
+      { label: 'EU Scrapers', value: '24', desc: 'Concurrent European marketplaces monitored' },
+      { label: 'Anti-Bot', value: 'Akamai', desc: 'Stealth bypass across protected portals' },
+      { label: 'Duplicate Alerts', value: '0', desc: 'Smart vehicle ID & price deduplication' },
+      { label: 'Polling Cycle', value: '24/7', desc: 'Continuous automated market daemon' }
     ],
     tools: ['Python', 'Flask Web UI', '24 EU Scrapers', 'Stealth Anti-Bot', 'Concurrent Polling'],
     content: [
@@ -253,9 +251,9 @@ export const PROJECTS = [
       timeline: 'Productie-daemon + live webdashboard'
     },
     statsNL: [
-      { label: 'Marktplaatsen', value: '24 Live', desc: 'Monitort automarkten door heel Europa' },
-      { label: 'Detectie', value: 'Realtime', desc: 'Directe meldingen bij nieuw aanbod & prijsdaling' },
-      { label: 'Dubbele Alerts', value: 'Nul', desc: 'Slimme deduplicatie over alle bronnen' },
+      { label: 'EU Scrapers', value: '24', desc: 'Europese automarkten gelijktijdig gemonitord' },
+      { label: 'Anti-Bot', value: 'Akamai', desc: 'Stealth bypass op streng beveiligde portals' },
+      { label: 'Dubbele Alerts', value: '0', desc: 'Slimme voertuig-ID & prijsdeduplicatie' },
       { label: 'Draaitijd', value: '24/7', desc: 'Continue geautomatiseerde marktscan' }
     ],
     contentNL: [
@@ -274,64 +272,67 @@ export const PROJECTS = [
   },
   {
     slug: 'project-5',
-    title: 'Spoonful POS & Android Ecosystem (Sunmi Hardware)',
-    subtitle: 'Native Kotlin Android POS terminal app and Google Play customer ordering app engineered for dedicated Sunmi POS terminals.',
-    category: 'Native Mobile & POS',
-    client: 'Spoonful',
-    industry: 'Food-Tech & POS Hardware',
+    title: 'Spoonfull — Full-Stack Food Delivery, POS & Sales Ecosystem',
+    subtitle: 'Complete cloud-kitchen & food delivery marketplace: Go API + DB, Customer & Admin web apps, native Android Customer & Sunmi Kotlin POS apps, and an internal sales pipeline suite.',
+    category: 'Marketplace & POS Ecosystem',
+    client: 'Spoonfull',
+    industry: 'Food-Tech & Cloud Kitchens',
     location: 'The Netherlands',
     heroImage: '/images/business_workflows_ui_1778858916837.png',
     overview: {
-      client: 'Spoonful POS & Customer Ordering',
-      challenge: 'Running reliable in-store POS & customer ordering natively on dedicated Sunmi Android terminals with kiosk screen-lock',
-      solution: 'Custom Kotlin Android app locked to Spoonful POS workflows, paired with Google Play release tracks',
-      timeline: 'Production native Android & Sunmi hardware rollout'
+      client: 'Spoonfull — Multi-App Food Delivery & Cloud Kitchen Platform',
+      challenge: 'Building a complete delivery ecosystem uniting customer ordering, merchant/admin operations, physical Sunmi POS terminals, and an internal sales pipeline on one real-time stack',
+      solution: 'Go REST API & SQL database powering Customer Web + Android App, Admin/Merchant Web Portal, Web POS + Sunmi Kotlin POS terminal app, thermal printer package, and internal sales CRM',
+      timeline: 'Full monorepo platform + native Android & Sunmi hardware rollout'
     },
     stats: [
-      { label: 'Hardware', value: 'Sunmi POS', desc: 'Dedicated terminal & kiosk screen-lock' },
-      { label: 'Platform', value: 'Native', desc: 'Built in Kotlin for maximum stability' },
-      { label: 'Distribution', value: 'Play Store', desc: 'Internal testing & production releases' },
-      { label: 'Order Sync', value: 'Real-Time', desc: 'Instant kitchen & receipt flow' }
+      { label: 'Apps & Portals', value: '5 Live', desc: 'Customer Web/App, Admin Web, Web POS & Kotlin POS' },
+      { label: 'Backend Engine', value: 'Go API', desc: 'High-concurrency Go backend & SQL database' },
+      { label: 'Sales Suite', value: 'Custom CRM', desc: 'Internal partner & kitchen onboarding pipeline' },
+      { label: 'POS Hardware', value: 'Sunmi POS', desc: 'Kiosk-locked Kotlin app + thermal receipt printer' }
     ],
-    tools: ['Kotlin', 'Android SDK', 'Sunmi POS Hardware', 'Google Play Console', 'REST API'],
+    tools: ['Go (Golang) API', 'React & TypeScript', 'Kotlin Android SDK', 'Sunmi POS Hardware', 'Thermal Printer SDK', 'Internal Sales CRM'],
     content: [
-      { type: 'heading', level: 2, text: 'Native Kotlin Engineered for Physical POS Hardware' },
-      { type: 'paragraph', text: 'Web wrappers break down on physical store counters: tabs get closed, browsers lose focus, and staff accidentally exit the ordering interface during rush hours. Spoonful needed rock-solid native software running directly on dedicated Sunmi Android POS terminals.' },
-      { type: 'paragraph', text: 'We engineered the POS terminal application natively in Kotlin alongside the Google Play customer ordering app, ensuring instant startup, kiosk screen-lock stability, and real-time synchronization with backend kitchen and receipt workflows.' },
-      { type: 'heading', level: 2, text: 'Engineering Highlights' },
+      { type: 'heading', level: 2, text: 'Full-Stack Cloud Kitchen & Delivery Marketplace' },
+      { type: 'paragraph', text: 'Spoonfull is an end-to-end food delivery and cloud-kitchen marketplace engineered as a unified monorepo—combining a high-concurrency Go API and relational database with customer-facing apps, merchant/admin portals, physical in-store POS hardware, and an internal sales suite.' },
+      { type: 'paragraph', text: 'Every surface stays synchronized in real time: when a customer places an order on the web or Android app, it routes through the Go backend straight to the merchant dashboard and triggers instant printing on kiosk-locked Sunmi POS terminals.' },
+      { type: 'heading', level: 2, text: 'Platform Architecture Across Customer, Admin, POS & Sales' },
       { type: 'list', items: [
-        '<strong>Native Kotlin & Android SDK:</strong> Built directly for Sunmi POS hardware with predictable memory usage and zero browser overhead.',
-        '<strong>Dedicated Kiosk Screen-Lock:</strong> Locks physical terminals strictly to the Spoonful application so counters stay operational all day.',
-        '<strong>Real-Time Order & Kitchen Sync:</strong> Instant REST API synchronization between customer orders, merchant terminals, and receipt flows.',
-        '<strong>Google Play Release Pipeline:</strong> Managed internal testing and production tracks via Google Play Console for smooth multi-device rollouts.'
+        '<strong>Go API Layer & Database:</strong> Fast, strongly typed Go backend managing menus, order state machines, kitchen routing, payouts, and authentication.',
+        '<strong>Customer Web & Android App:</strong> Responsive web ordering app paired with a native Android customer app distributed via Google Play Console.',
+        '<strong>Admin Web Portal & Web POS:</strong> Dedicated operations and merchant dashboards for live order management, menu control, and store monitoring.',
+        '<strong>Native Kotlin Sunmi POS & Thermal Printer:</strong> Kiosk-locked Kotlin Android POS terminal app and custom receipt printer package built for uninterrupted rush-hour counter use.',
+        '<strong>Internal Sales & Pipeline Suite:</strong> Custom internal CRM and partner onboarding dashboard built for the sales team to sign and launch new kitchens.'
       ]},
-      { type: 'box', title: 'Production Hardware Rollout', content: 'Native Kotlin POS + Google Play customer app running live on dedicated Sunmi terminals with zero browser fragility.' }
+      { type: 'box', title: 'Complete Ecosystem', content: '5 live surfaces (Customer Web, Customer Android, Admin Web, Web POS, Sunmi Kotlin POS) + Go API + internal sales suite running in production.' }
     ],
-    titleNL: 'Spoonful POS & Android Ecosysteem (Sunmi Hardware)',
-    subtitleNL: 'Native Kotlin Android POS-terminalapp en Google Play klantenapp gebouwd voor fysieke Sunmi POS-terminals.',
+    titleNL: 'Spoonfull — Full-Stack Food Delivery, POS & Sales Ecosysteem',
+    subtitleNL: 'Compleet bezorg- en cloud-kitchen platform: Go API + DB, Klant- & Admin-webapps, native Android Klant- & Sunmi Kotlin POS-apps, plus een interne sales-suite.',
     overviewNL: {
-      client: 'Spoonful POS & Klantenapp',
-      challenge: 'Betrouwbare in-store POS en klantenbestellingen draaien op dedicated Sunmi Android-terminals met kiosk screen-lock',
-      solution: 'Maatwerk Kotlin Android-app gekoppeld aan backend orderflows en Google Play Console releases',
-      timeline: 'Productie native Android & Sunmi hardware-uitrol'
+      client: 'Spoonfull — Multi-App Delivery & Cloud Kitchen Platform',
+      challenge: 'Een compleet bezorgecosysteem bouwen dat klantbestellingen, adminbeheer, fysieke Sunmi POS-terminals en een interne salespipeline verbindt',
+      solution: 'Go REST API & SQL-database voor Klant Web + Android App, Admin/Merchant Webportaal, Web POS + Sunmi Kotlin POS en een interne sales-CRM',
+      timeline: 'Compleet monorepo-platform + native Android & Sunmi hardware-uitrol'
     },
     statsNL: [
-      { label: 'Hardware', value: 'Sunmi POS', desc: 'Dedicated terminal & kiosk screen-lock' },
-      { label: 'Platform', value: 'Native', desc: 'Gebouwd in Kotlin voor maximale stabiliteit' },
-      { label: 'Distributie', value: 'Play Store', desc: 'Interne test- & productiereleases' },
-      { label: 'Ordersync', value: 'Realtime', desc: 'Directe keuken- & bonflow' }
+      { label: 'Apps & Portalen', value: '5 Live', desc: 'Klant Web/App, Admin Web, Web POS & Kotlin POS' },
+      { label: 'Backend Engine', value: 'Go API', desc: 'Snelle Go-backend & relationele SQL-database' },
+      { label: 'Sales Suite', value: 'Eigen CRM', desc: 'Interne pipeline voor partner- & keukenonboarding' },
+      { label: 'POS Hardware', value: 'Sunmi POS', desc: 'Vergrendelde Kotlin-app + thermische bonprinter' }
     ],
     contentNL: [
-      { type: 'heading', level: 2, text: 'Native Kotlin voor Fysieke POS Hardware' },
-      { type: 'paragraph', text: 'Webwrappers zijn te kwetsbaar op fysieke toonbanken tijdens piekuren. Voor Spoonful ontwikkelden we een native Kotlin Android-app speciaal voor Sunmi POS-terminals, gecombineerd met de consumentenapp in Google Play.' },
-      { type: 'heading', level: 2, text: 'Belangrijkste Onderdelen' },
+      { type: 'heading', level: 2, text: 'Full-Stack Bezorg- & Cloud-Kitchen Marktplaats' },
+      { type: 'paragraph', text: 'Spoonfull is een compleet food-delivery en cloud-kitchen ecosysteem — opgebouwd rond een snelle Go API en relationele database met klantapps, adminportalen, fysieke POS-terminals en een interne sales-suite.' },
+      { type: 'paragraph', text: 'Zodra een klant bestelt via web of de Android-app, stuurt de Go-backend de order direct door naar het merchantportaal en de vergrendelde Sunmi POS-terminal met automatische bonafdruk.' },
+      { type: 'heading', level: 2, text: 'Architectuur over Klant, Admin, POS & Sales' },
       { type: 'list', items: [
-        '<strong>Native Kotlin & Android SDK:</strong> Specifiek geoptimaliseerd voor Sunmi hardware zonder browser-overhead.',
-        '<strong>Kiosk Screen-Lock:</strong> Vergrendelt de terminal direct op de Spoonful-omgeving zodat personeel de app niet per ongeluk verlaat.',
-        '<strong>Realtime Keuken- & Bonflow:</strong> Directe REST API-koppeling tussen klantbestellingen en in-store terminals.',
-        '<strong>Google Play Distributie:</strong> Interne test- en productiereleases via Google Play Console.'
+        '<strong>Go API-Laag & Database:</strong> High-concurrency Go-backend voor menu’s, orderstatussen, keukenrouting en uitbetalingen.',
+        '<strong>Klant Web & Android App:</strong> Webapplicatie en native Android-consumentenapp via Google Play Console.',
+        '<strong>Admin Webportaal & Web POS:</strong> Centraal beheer- en keukendashboard voor live orders, menu’s en locaties.',
+        '<strong>Native Kotlin Sunmi POS & Bonprinter:</strong> Kiosk-vergrendelde Kotlin Android POS-terminalapp met eigen printermodule voor in-store gebruik.',
+        '<strong>Interne Sales-Suite:</strong> Maatwerk CRM en onboarding-dashboard waarmee het salesteam nieuwe keukens en partners aansluit.'
       ]},
-      { type: 'box', title: 'Hardware in Productie', content: 'Betrouwbare native Android POS- en klantenapps die dagelijks draaien op fysieke Sunmi-terminals.' }
+      { type: 'box', title: 'Compleet Ecosysteem', content: '5 live applicaties (Klant Web, Klant Android, Admin Web, Web POS, Sunmi Kotlin POS) + Go API + interne sales-CRM in productie.' }
     ]
   },
   {
@@ -350,10 +351,10 @@ export const PROJECTS = [
       timeline: 'Full-stack production build & deployment'
     },
     stats: [
-      { label: 'Intake', value: '24/7', desc: 'Self-service student registration & booking' },
-      { label: 'Confirmations', value: 'Instant', desc: 'Automated email dispatch on signup' },
-      { label: 'Management', value: '1 Portal', desc: 'Centralized admin dashboard for leads' },
-      { label: 'Ownership', value: '100%', desc: 'Zero monthly SaaS booking fees' }
+      { label: 'Student Intake', value: '24/7', desc: 'Self-service online registration & booking' },
+      { label: 'Email Dispatch', value: '< 2s', desc: 'Automated confirmation on signup' },
+      { label: 'Admin Portal', value: 'Custom', desc: 'Centralized dashboard for student leads' },
+      { label: 'SaaS Fees', value: '€0/mo', desc: 'Zero third-party booking subscriptions' }
     ],
     tools: ['React', 'TypeScript', 'Admin Portal', 'Automated Email API'],
     content: [
@@ -378,10 +379,10 @@ export const PROJECTS = [
       timeline: 'Full-stack productiebuild & deployment'
     },
     statsNL: [
-      { label: 'Aanmeldingen', value: '24/7', desc: 'Zelfstandige leerlingregistratie & boeking' },
-      { label: 'Bevestiging', value: 'Direct', desc: 'Automatische e-mail bij elke aanvraag' },
-      { label: 'Beheer', value: '1 Portaal', desc: 'Centraal admindashboard voor leads' },
-      { label: 'Eigendom', value: '100%', desc: 'Geen maandelijkse SaaS-licentiekosten' }
+      { label: 'Aanmeldingen', value: '24/7', desc: 'Zelfstandige online leerlingregistratie' },
+      { label: 'E-mailverzending', value: '< 2s', desc: 'Automatische bevestiging bij inschrijving' },
+      { label: 'Adminportaal', value: 'Maatwerk', desc: 'Centraal dashboard voor alle leads' },
+      { label: 'SaaS-Kosten', value: '€0/mnd', desc: 'Geen maandelijkse boekingstool-licenties' }
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Compleet Digitaal Platform voor Rijschool Teez' },
@@ -413,9 +414,9 @@ export const PROJECTS = [
     },
     stats: [
       { label: 'Seat Fees', value: '€0/user', desc: 'Zero per-seat SaaS scaling tax' },
-      { label: 'Views', value: '4 Modes', desc: 'Kanban, table, calendar & team tasks' },
-      { label: 'Fit', value: '100%', desc: 'Built around each team’s exact pipeline' },
-      { label: 'Speed', value: 'Real-Time', desc: 'Instant sync across sales & ops' }
+      { label: 'Board Views', value: '4 Modes', desc: 'Kanban, table, calendar & team tasks' },
+      { label: 'Deployments', value: '3+ Live', desc: 'B2B, food-tech & partner sales CRMs' },
+      { label: 'Access Control', value: 'RBAC', desc: 'Role-based permissions across teams' }
     ],
     tools: ['Custom CRM', 'Role-Based Access', 'Calendar Sync', 'Serverless APIs'],
     content: [
@@ -442,8 +443,8 @@ export const PROJECTS = [
     statsNL: [
       { label: 'Licentiekosten', value: '€0/seat', desc: 'Geen stijgende kosten bij teamgroei' },
       { label: 'Weergaven', value: '4 Modi', desc: 'Kanban, tabel, kalender & taken' },
-      { label: 'Aansluiting', value: '100%', desc: 'Exact gebouwd rond het eigen salesproces' },
-      { label: 'Snelheid', value: 'Realtime', desc: 'Directe synchronisatie tussen sales & ops' }
+      { label: 'Live Systemen', value: '3+ Live', desc: 'B2B, food-tech & partner sales CRM’s' },
+      { label: 'Rechten', value: 'RBAC', desc: 'Rolgebaseerde toegang per teamlid' }
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Productie-CRM’s Gebouwd voor Echte Snelheid' },
@@ -536,10 +537,10 @@ export const PROJECTS = [
       timeline: 'Production AI infrastructure & developer tooling'
     },
     stats: [
-      { label: 'Response Time', value: 'Instant', desc: '24/7 WhatsApp & CRM lead handling' },
-      { label: 'Guardrails', value: '100%', desc: 'Human approval on sensitive actions' },
-      { label: 'Context', value: 'Persistent', desc: 'Cross-session memory via custom MCP' },
-      { label: 'Production', value: 'Batch AI', desc: 'Automated visual & copy pipelines' }
+      { label: 'MCP Tooling', value: 'Custom', desc: 'Persistent memory & live DB access' },
+      { label: 'WhatsApp Agent', value: '24/7', desc: 'Automated lead & CRM handling' },
+      { label: 'Safety Gate', value: 'Human', desc: 'Approval required on sensitive actions' },
+      { label: 'Media Engine', value: 'Batch AI', desc: 'Automated Dockerized asset pipelines' }
     ],
     tools: ['Model Context Protocol (MCP)', 'WhatsApp API', 'Claude & OpenAI', 'Batch AI', 'Docker'],
     content: [
@@ -564,10 +565,10 @@ export const PROJECTS = [
       timeline: 'Productie AI-infrastructuur & tooling'
     },
     statsNL: [
-      { label: 'Reactietijd', value: 'Direct', desc: '24/7 WhatsApp & CRM leadopvolging' },
-      { label: 'Veiligheid', value: '100%', desc: 'Menselijk akkoord bij gevoelige acties' },
-      { label: 'Context', value: 'Persistent', desc: 'Geheugen over sessies via eigen MCP' },
-      { label: 'Productie', value: 'Batch AI', desc: 'Geautomatiseerde beeld- & tekstpipelines' }
+      { label: 'MCP Tooling', value: 'Eigen', desc: 'Persistent geheugen & live DB-toegang' },
+      { label: 'WhatsApp Agent', value: '24/7', desc: 'Automatische lead- & CRM-opvolging' },
+      { label: 'Veiligheid', value: 'Human', desc: 'Menselijk akkoord bij gevoelige acties' },
+      { label: 'Media Engine', value: 'Batch AI', desc: 'Geautomatiseerde Docker-pipelines' }
     ],
     contentNL: [
       { type: 'heading', level: 2, text: 'Echte AI-Infrastructuur: MCP Servers & Agents' },

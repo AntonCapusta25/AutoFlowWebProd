@@ -322,13 +322,13 @@ const styles = `
   .about-section-tight { padding: 40px 0 80px; }
 
   .about-label {
-    display: inline-block; font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 700;
+    display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 0.75rem; font-weight: 700;
     letter-spacing: 0.16em; text-transform: uppercase; color: ${ACCENT};
     padding: 6px 16px; border-radius: 999px; background: rgba(209,187,251,0.1);
     border: 1px solid rgba(209,187,251,0.28); margin-bottom: 24px;
   }
   .about-h1 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
+    font-family: 'Bebas Neue', 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.02em; line-height: 1.02;
     font-size: clamp(2.6rem, 5.2vw, 4.5rem); margin: 0 0 28px; color: #ffffff;
   }
   .about-h1-accent {
@@ -336,7 +336,7 @@ const styles = `
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .about-h2 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08;
+    font-family: 'Bebas Neue', 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.02em; line-height: 1.08;
     font-size: clamp(2rem, 3.8vw, 3.1rem); margin: 0 0 28px; max-width: 18ch; color: #ffffff;
   }
   .about-lead { font-family: 'Inter', sans-serif; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.65; color: rgba(255, 255, 255, 0.66); max-width: 54ch; margin: 0 0 40px; }
@@ -387,7 +387,7 @@ const styles = `
   .about-video-caption { position: absolute; left: 48px; bottom: 44px; right: 48px; }
   .about-video-caption .about-label { margin-bottom: 14px; backdrop-filter: blur(8px); }
   .about-video-caption h2 {
-    font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: -0.025em; line-height: 1.08;
+    font-family: 'Inter', sans-serif; font-weight: 800; letter-spacing: 0.02em; line-height: 1.08;
     font-size: clamp(1.6rem, 3vw, 2.6rem); margin: 0; max-width: 20ch;
   }
   .about-play {
@@ -403,7 +403,7 @@ const styles = `
   }
   .about-play.is-disabled { cursor: default; opacity: 0.85; }
   .about-video-soon {
-    position: absolute; top: 28px; right: 28px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600;
+    position: absolute; top: 28px; right: 28px; font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; font-weight: 600;
     color: #e2e8f0; padding: 8px 14px; border-radius: 999px; background: rgba(5,5,5,0.55); border: 1px solid rgba(255,255,255,0.12);
     backdrop-filter: blur(8px);
   }
@@ -446,7 +446,7 @@ const styles = `
     margin-bottom: 32px;
   }
   .about-stack-tag {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -457,18 +457,18 @@ const styles = `
     border: 1px solid rgba(255, 255, 255, 0.06);
   }
   .about-principle-n {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     font-weight: 800;
     color: ${ACCENT};
     font-size: 1.1rem;
     display: inline-block;
   }
   .about-stack-card h3 {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-family: 'Bebas Neue', 'Inter', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     margin: 0 0 16px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
     color: #fff;
   }
   .about-stack-card p {

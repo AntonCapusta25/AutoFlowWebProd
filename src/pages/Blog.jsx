@@ -65,7 +65,7 @@ export default function Blog({ lang = 'en' }) {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
             <img src="/images/logo.webp" alt="AutoFlow Studio Logo" style={{ height: '48px', width: 'auto' }} />
           </div>
-          <h1 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2.5rem, 5vw, 4rem)', fontWeight:700, letterSpacing:'-0.035em', marginBottom:'18px', lineHeight:1.04 }}>{t.blog.title}</h1>
+          <h1 style={{ fontFamily:"'Bebas Neue', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'clamp(2.5rem, 5vw, 4rem)', fontWeight:700, letterSpacing: '0.02em', marginBottom:'18px', lineHeight:1.04 }}>{t.blog.title}</h1>
           <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.66)', fontSize:'clamp(1rem, 1.2vw, 1.15rem)', lineHeight:1.65, maxWidth:'500px', margin:'0 auto' }}>{t.blog.sub}</p>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default function Blog({ lang = 'en' }) {
                   onMouseOut={e=>{e.currentTarget.style.transform='none';e.currentTarget.style.boxShadow='inset 0 0 0 1px rgba(255,255,255,0.05), inset 0 2px 20px rgba(255,255,255,0.15), 0 30px 60px rgba(0,0,0,0.8)';e.currentTarget.style.borderColor='rgba(255,255,255,0.1)'}}>
                   <div style={{ padding:'28px',display:'flex',flexDirection:'column',flex:1 }}>
                     <span style={{ fontFamily:"ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace", color:'rgba(255, 255, 255, 0.45)', fontSize:'11px', fontWeight:600, letterSpacing:'0.12em', textTransform:'uppercase', marginBottom:'12px' }}>{post.date}</span>
-                    <h2 style={{ fontFamily:"'Space Grotesk', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'1.2rem', fontWeight:700, letterSpacing:'-0.02em', lineHeight:1.3, marginBottom:'12px', flex:0 }}>{post.title}</h2>
+                    <h2 style={{ fontFamily:"'Bebas Neue', 'Inter', sans-serif", color:'#FFFFFF', fontSize:'1.2rem', fontWeight:700, letterSpacing: '0.02em', lineHeight:1.3, marginBottom:'12px', flex:0 }}>{post.title}</h2>
                     <p style={{ fontFamily:"'Inter', sans-serif", color:'rgba(255, 255, 255, 0.64)', fontSize:'0.92rem', lineHeight:1.65, marginBottom:'24px', flex:1 }}>
                       {post.desc.length > 140 ? post.desc.slice(0,140)+'…' : post.desc}
                     </p>

@@ -80,21 +80,21 @@ export default function Portfolio({ lang = 'en' }) {
           background: rgba(255, 255, 255, 0.08);
         }
         .af-work-h1 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-family: 'Bebas Neue', 'Inter', sans-serif !important;
           font-weight: 700 !important;
           font-size: clamp(2.6rem, 5.2vw, 4.5rem) !important;
           line-height: 1.02 !important;
-          letter-spacing: -0.035em;
+          letter-spacing: 0.02em;
           color: #ffffff;
           margin: 0 0 24px;
           max-width: 18ch;
         }
         .af-work-h2 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-family: 'Bebas Neue', 'Inter', sans-serif !important;
           font-weight: 700 !important;
           font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
           line-height: 1.08 !important;
-          letter-spacing: -0.025em;
+          letter-spacing: 0.02em;
           color: #ffffff;
           margin: 0;
         }
@@ -140,9 +140,9 @@ export default function Portfolio({ lang = 'en' }) {
           color: #d1bbfb;
         }
         .af-metric__v {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-weight: 700;
-          letter-spacing: -0.03em;
+          letter-spacing: 0.02em;
           font-size: clamp(2.25rem, 4vw, 3.5rem);
           line-height: 1;
           color: #d1bbfb;
@@ -217,11 +217,11 @@ export default function Portfolio({ lang = 'en' }) {
           color: rgba(255, 255, 255, 0.42);
         }
         .af-case__title {
-          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-family: 'Bebas Neue', 'Inter', sans-serif !important;
           font-weight: 700 !important;
           font-size: clamp(1.25rem, 2vw, 1.55rem);
           line-height: 1.2;
-          letter-spacing: -0.02em;
+          letter-spacing: 0.02em;
           color: #ffffff;
           margin: 0;
         }
@@ -247,10 +247,10 @@ export default function Portfolio({ lang = 'en' }) {
         }
         .af-case__metrics b {
           display: block;
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: 1.75rem;
           line-height: 1.05;
-          letter-spacing: -0.025em;
+          letter-spacing: 0.02em;
           color: #d1bbfb;
           font-weight: 700;
         }

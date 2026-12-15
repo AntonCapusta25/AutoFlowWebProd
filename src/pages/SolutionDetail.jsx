@@ -90,11 +90,11 @@ export default function SolutionDetail({ lang = 'en' }) {
           display: block;
         }
         .af-sd-h1 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: clamp(2.5rem, 4.8vw, 4.2rem);
           font-weight: 700;
           line-height: 1.04;
-          letter-spacing: -0.03em;
+          letter-spacing: 0.02em;
           margin: 0 0 20px;
         }
         .af-sd-lead {
@@ -240,10 +240,10 @@ export default function SolutionDetail({ lang = 'en' }) {
         }
         .af-sd-step b { color: #d1bbfb; margin-right: 8px; }
         .af-sd-h2 {
-          font-family: 'Space Grotesk', 'Inter', sans-serif;
+          font-family: 'Bebas Neue', 'Inter', sans-serif;
           font-size: clamp(1.9rem, 3.6vw, 3rem);
           font-weight: 700;
-          letter-spacing: -0.025em;
+          letter-spacing: 0.02em;
           line-height: 1.08;
           margin: 0 0 28px;
         }
@@ -289,7 +289,7 @@ export default function SolutionDetail({ lang = 'en' }) {
           padding: 24px;
         }
         .af-job-card h3 {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 1.3rem;
           margin: 6px 0 16px;
         }
@@ -401,7 +401,7 @@ export default function SolutionDetail({ lang = 'en' }) {
         }
         .af-proof-stat b {
           display: block;
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Bebas Neue', sans-serif;
           font-size: 1.6rem;
           color: #d1bbfb;
         }
