@@ -1,11 +1,34 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { getT } from '../i18n/translations'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [onLightBg, setOnLightBg] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [solutionsOpen, setSolutionsOpen] = useState(false)
+  const closeTimerRef = useRef(null)
+
+  const openSolutions = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+    setSolutionsOpen(true)
+  }
+
+  const scheduleCloseSolutions = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = setTimeout(() => {
+      setSolutionsOpen(false)
+    }, 220)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    }
+  }, [])
   
   const location = useLocation()
   const navigate = useNavigate()
@@ -16,16 +39,53 @@ export default function Navbar() {
   const prefix = isNl ? '/nl' : ''
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const checkNavTheme = () => {
+      setScrolled(window.scrollY > 20)
+      const lightSections = document.querySelectorAll('[data-nav-theme="light"]')
+      let isLight = false
+      const probeY = 56
+      for (const el of lightSections) {
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          isLight = true
+          break
+        }
+      }
+      setOnLightBg(isLight)
+    }
+    checkNavTheme()
+    window.addEventListener('scroll', checkNavTheme, { passive: true })
+    window.addEventListener('resize', checkNavTheme, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', checkNavTheme)
+      window.removeEventListener('resize', checkNavTheme)
+    }
+  }, [location.pathname])
 
   // Close menu and dropdown on route change
   useEffect(() => { 
     setMenuOpen(false) 
     setSolutionsOpen(false)
   }, [location.pathname])
+
+  // Close dropdown on Escape key or click outside
+  useEffect(() => {
+    if (!solutionsOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSolutionsOpen(false)
+    }
+    const onClickOutside = (e) => {
+      if (!e.target.closest('.nav-dropdown-item')) {
+        setSolutionsOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onClickOutside)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onClickOutside)
+    }
+  }, [solutionsOpen])
 
   // Lock body scroll while mobile menu is open
   useEffect(() => {
@@ -56,14 +116,59 @@ export default function Navbar() {
   const t = getT(lang)
 
   const solutionsList = [
-    { to: prefix + '/solutions', label: isNl ? 'Alle Oplossingen' : 'All Solutions' },
-    { to: prefix + '/solutions/ai-agents', label: 'AI Agents' },
-    { to: prefix + '/solutions/custom-crm', label: 'Custom CRM Systems' },
-    { to: prefix + '/solutions/lead-generation', label: 'Lead Generation' },
-    { to: prefix + '/solutions/workflow-automation', label: 'Workflow Automation' },
-    { to: prefix + '/solutions/api-integrations', label: 'API & Data Integrations' },
-    { to: prefix + '/solutions/custom-software', label: 'Custom Software' },
+    {
+      to: prefix + '/solutions/ai-agents',
+      label: isNl ? 'AI Agents' : 'AI Agents',
+      desc: isNl
+        ? 'Agents die klanten helpen, onderzoek doen en eerst goedkeuring vragen.'
+        : 'Agents that answer, research and act, with human approval guardrails.',
+      iconSrc: '/images/clay/chat.png',
+    },
+    {
+      to: prefix + '/solutions/custom-crm',
+      label: isNl ? 'Maatwerk CRM' : 'Custom CRM Systems',
+      desc: isNl
+        ? 'Pipelines, klantbeheer en planning op maat — zonder per-seat kosten.'
+        : 'Pipelines, client portals and scheduling built around your team.',
+      iconSrc: '/images/clay/dashboard.png',
+    },
+    {
+      to: prefix + '/solutions/lead-generation',
+      label: isNl ? 'Leadgeneratie' : 'Lead Generation',
+      desc: isNl
+        ? 'Geverifieerde B2B-prospects, verrijking en geautomatiseerde outreach.'
+        : 'Verified prospect discovery, enrichment and outbound pipelines.',
+      iconSrc: '/images/clay/contacts.png',
+    },
+    {
+      to: prefix + '/solutions/workflow-automation',
+      label: isNl ? 'Workflow Automatisering' : 'Workflow Automation',
+      desc: isNl
+        ? 'Handmatige stappen tussen je tools volledig geautomatiseerd.'
+        : 'Repetitive steps between your tools handled reliably in code.',
+      iconSrc: '/images/clay/lightning.png',
+    },
+    {
+      to: prefix + '/solutions/api-integrations',
+      label: isNl ? 'API & Data Integraties' : 'API & Data Integrations',
+      desc: isNl
+        ? 'Realtime webhooks en koppelingen zodat systemen direct data delen.'
+        : 'Real-time webhooks and sync pipelines replacing copy-paste work.',
+      iconSrc: '/images/clay/chart.png',
+    },
+    {
+      to: prefix + '/solutions/custom-software',
+      label: isNl ? 'Maatwerk Software' : 'Custom Software',
+      desc: isNl
+        ? 'Webapps, mobiele apps en interne tools volledig in eigen eigendom.'
+        : 'Web apps, portals, mobile apps and internal tools you own outright.',
+      iconSrc: '/images/clay/docs.png',
+    },
   ]
+  const allSolutionsLink = {
+    to: prefix + '/solutions',
+    label: isNl ? 'Alle Oplossingen' : 'All Solutions',
+  }
 
   const isSolutionsPage = false
   const isPricingPage = location.pathname === '/pricing' || location.pathname === '/nl/pricing'
@@ -83,12 +188,15 @@ export default function Navbar() {
   return (
     <>
       <style>{`
+        .nav-links.desktop-nav {
+            position: static;
+        }
         .nav-dropdown-item {
-            position: relative;
+            position: static;
         }
         .dropdown-toggle-btn:hover,
         .dropdown-toggle-btn.active {
-            background: ${isSolutionsPage ? 'rgba(15, 23, 42, 0.06)' : 'rgba(255, 255, 255, 0.16)'} !important;
+            background: rgba(255, 255, 255, 0.16) !important;
             transform: translateY(-1px);
         }
         .dropdown-arrow {
@@ -100,62 +208,146 @@ export default function Navbar() {
         }
         .nav-dropdown-menu {
             position: absolute;
-            top: calc(100% + 12px);
-            left: 50%;
-            transform: translateX(-50%) translateY(10px);
-            background: ${isSolutionsPage ? 'rgba(255, 255, 255, 0.98)' : 'rgba(10, 10, 15, 0.95)'};
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid ${isSolutionsPage ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.08)'};
-            border-radius: 18px;
-            padding: 10px;
-            min-width: 260px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            box-shadow: ${isSolutionsPage ? '0 20px 40px -15px rgba(0, 0, 0, 0.12)' : '0 20px 40px -15px rgba(0, 0, 0, 0.6)'};
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            width: 100%;
+            transform: translateY(-6px);
+            border-radius: 28px !important;
+            background: linear-gradient(
+              135deg,
+              rgba(18, 17, 26, 0.96) 0%,
+              rgba(12, 11, 18, 0.98) 60%,
+              rgba(8, 8, 12, 0.99) 100%
+            ) !important;
+            backdrop-filter: blur(36px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(36px) saturate(160%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            padding: 18px !important;
+            box-shadow:
+              inset 0 1px 0 rgba(255, 255, 255, 0.2),
+              inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+              0 30px 70px rgba(0, 0, 0, 0.82) !important;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+            transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
             z-index: 10000;
         }
         .nav-dropdown-menu::before {
             content: '';
             position: absolute;
-            top: -16px;
+            top: -28px;
             left: 0;
             right: 0;
-            height: 16px;
+            height: 28px;
             background: transparent;
         }
         .nav-dropdown-menu.show {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-            transform: translateX(-50%) translateY(0);
+            transform: translateY(0);
         }
-        .dropdown-sub-link {
-            padding: 12px 16px;
-            border-radius: 10px;
-            color: ${isSolutionsPage ? '#475569' : '#cbd5e1'};
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            text-align: left;
+        .nav-mega-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-mega-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .nav-mega-card {
+            display: flex !important;
+            align-items: flex-start !important;
+            gap: 14px;
+            padding: 15px 16px !important;
+            border-radius: 10px !important;
+            background: rgba(255, 255, 255, 0.04) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+            text-decoration: none !important;
+            white-space: normal !important;
+            text-align: left !important;
+            text-shadow: none !important;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .nav-mega-card:hover {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(209, 187, 251, 0.5) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+            transform: translateY(-2px) !important;
+        }
+        .nav-mega-card.sub-active {
+            background: rgba(209, 187, 251, 0.14) !important;
+            border-color: rgba(209, 187, 251, 0.55) !important;
+        }
+        .nav-mega-icon {
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+        .nav-mega-clay-img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
             display: block;
+            filter: drop-shadow(0 6px 14px rgba(209, 187, 251, 0.25));
+            transition: transform 0.2s ease;
         }
-        .dropdown-sub-link:hover {
-            background: ${isSolutionsPage ? 'rgba(15, 23, 42, 0.05)' : 'rgba(255, 255, 255, 0.06)'};
-            color: ${isSolutionsPage ? '#0f172a' : 'white'};
-            padding-left: 20px;
+        .nav-mega-card:hover .nav-mega-clay-img {
+            transform: scale(1.08) translateY(-1px);
         }
-        .dropdown-sub-link.sub-active {
-            background: ${activeBg};
-            color: ${activeColor};
-            font-weight: 700;
+        .nav-mega-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .nav-mega-title {
+            font-family: 'Bebas Neue', 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            line-height: 1.05;
+            color: #ffffff;
+        }
+        .nav-mega-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.81rem;
+            font-weight: 400;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.56);
+        }
+        .nav-mega-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-mega-all {
+            font-family: 'Bebas Neue', 'Inter', sans-serif !important;
+            font-size: 1.1rem !important;
+            font-weight: 400 !important;
+            letter-spacing: 0.02em !important;
+            color: #d1bbfb !important;
+            padding: 6px 12px !important;
+            border-radius: 999px !important;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            text-shadow: none !important;
+        }
+        .nav-mega-all:hover {
+            background: rgba(209, 187, 251, 0.12) !important;
+            transform: none !important;
         }
 
         /* Solutions light page overrides */
@@ -210,10 +402,50 @@ export default function Navbar() {
           }
         ` : ''}
 
+        nav.navbar:hover:not(.menu-open),
+        nav.navbar.dropdown-open:not(.menu-open) {
+            background: linear-gradient(
+              135deg,
+              rgba(18, 17, 26, 0.94) 0%,
+              rgba(10, 10, 16, 0.97) 100%
+            ) !important;
+            backdrop-filter: blur(28px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+        }
+
         @media (max-width: 960px) {
             .desktop-nav {
                 display: none !important;
             }
+        }
+        .navbar.on-light {
+            background: rgba(255, 255, 255, 0.88) !important;
+            border-color: rgba(11, 11, 16, 0.12) !important;
+            box-shadow: 0 12px 36px rgba(11, 11, 16, 0.08) !important;
+        }
+        .navbar.on-light .nav-links a,
+        .navbar.on-light .dropdown-toggle-btn,
+        .navbar.on-light .lang-switch {
+            color: #0b0b10 !important;
+        }
+        .navbar.on-light .nav-links a:hover,
+        .navbar.on-light .dropdown-toggle-btn:hover {
+            background: rgba(11, 11, 16, 0.06) !important;
+            color: #0b0b10 !important;
+        }
+        .navbar.on-light .nav-links a.active,
+        .navbar.on-light .dropdown-toggle-btn.active {
+            background: rgba(11, 11, 16, 0.08) !important;
+            color: #7c5cc4 !important;
+        }
+        .navbar.on-light .nav-cta {
+            background: #0b0b10 !important;
+            color: #ffffff !important;
+        }
+        .navbar.on-light .hamburger-line {
+            background-color: #0b0b10 !important;
         }
         ${isPricingPage ? `
           .navbar {
@@ -225,7 +457,7 @@ export default function Navbar() {
         ` : ''}
       `}</style>
 
-      <nav className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
+      <nav className={`navbar${scrolled ? ' scrolled' : ''}${onLightBg && !solutionsOpen ? ' on-light' : ''}${menuOpen ? ' menu-open' : ''}${solutionsOpen ? ' dropdown-open' : ''}`}>
         <div className="nav-container">
           <Link to={prefix || '/'} className="logo" aria-label="AutoFlow Studio Home">
             <img src={logoSrc} alt="AutoFlow Studio" width="36" height="36" style={{ height: '36px', width: 'auto', display: 'block', borderRadius: isSolutionsPage ? '50%' : '0' }} />
@@ -235,8 +467,8 @@ export default function Navbar() {
           <ul className="nav-links desktop-nav">
             <li 
               className="nav-dropdown-item"
-              onMouseEnter={() => setSolutionsOpen(true)}
-              onMouseLeave={() => setSolutionsOpen(false)}
+              onMouseEnter={openSolutions}
+              onMouseLeave={scheduleCloseSolutions}
             >
               <button 
                 type="button"
@@ -264,17 +496,44 @@ export default function Navbar() {
                 <span className={`dropdown-arrow ${solutionsOpen ? 'open' : ''}`} style={{ fontSize: '0.75rem', lineHeight: 1 }}>▾</span>
               </button>
 
-              <div className={`nav-dropdown-menu ${solutionsOpen ? 'show' : ''}`}>
-                {solutionsList.map(s => (
-                  <Link 
-                    key={s.to}
-                    to={s.to}
-                    className={`dropdown-sub-link ${location.pathname === s.to ? 'sub-active' : ''}`}
-                    onClick={() => setSolutionsOpen(false)}
-                  >
-                    {s.label}
-                  </Link>
-                ))}
+              <div
+                className={`nav-dropdown-menu ${solutionsOpen ? 'show' : ''}`}
+                onMouseEnter={openSolutions}
+                onMouseLeave={scheduleCloseSolutions}
+              >
+                <div className="nav-mega-inner">
+                  <div className="nav-mega-grid">
+                    {solutionsList.map(s => (
+                      <Link
+                        key={s.to}
+                        to={s.to}
+                        className={`nav-mega-card ${location.pathname === s.to ? 'sub-active' : ''}`}
+                        onClick={() => setSolutionsOpen(false)}
+                      >
+                        <span className="nav-mega-icon" aria-hidden="true">
+                          <img src={s.iconSrc} alt="" className="nav-mega-clay-img" width="46" height="46" />
+                        </span>
+                        <span className="nav-mega-text">
+                          <span className="nav-mega-title">{s.label}</span>
+                          <span className="nav-mega-desc">{s.desc}</span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="nav-mega-footer">
+                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.45)' }}>
+                      {isNl ? 'Maatwerk systemen in eigen beheer' : 'Custom systems built in code you own'}
+                    </span>
+                    <Link
+                      to={allSolutionsLink.to}
+                      className="nav-mega-all"
+                      onClick={() => setSolutionsOpen(false)}
+                    >
+                      <span>{allSolutionsLink.label}</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
+                </div>
               </div>
             </li>
 
@@ -381,7 +640,7 @@ export default function Navbar() {
                 gap: '2px'
               }}
             >
-              {solutionsList.map(s => (
+              {[allSolutionsLink, ...solutionsList].map(s => (
                 <Link
                   key={s.to}
                   to={s.to}

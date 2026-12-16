@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 
 const CRM_URL = 'https://crm.autoflowstudio.net/'
 
@@ -169,6 +169,20 @@ function CrmVisualScene({ activeIdx, isNl }) {
 export default function FreeCrmSection({ lang = 'en' }) {
   const isNl = lang === 'nl'
   const [activeIdx, setActiveIdx] = useState(0)
+  const sectionRef = useRef(null)
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 24,
+    restDelta: 0.001,
+  })
+  const wrapScale = useTransform(smooth, [0.05, 0.36, 0.74, 0.96], [0.72, 1, 1, 0.92])
+  const wrapOpacity = useTransform(smooth, [0.05, 0.28, 0.76, 0.95], [0, 1, 1, 0.2])
+  const wrapY = useTransform(smooth, [0.05, 0.36, 0.74, 0.96], [48, 0, 0, -24])
 
   const benefits = isNl
     ? [
@@ -227,21 +241,65 @@ export default function FreeCrmSection({ lang = 'en' }) {
     ]
 
   return (
-    <section className="af-crm-sec" id="free-crm">
+    <section ref={sectionRef} className="af-crm-sec" id="free-crm" data-nav-theme="light">
       <style>{`
         .af-crm-sec {
-          background: #050505;
-          color: #ffffff;
-          padding: clamp(60px, 7.5vh, 128px) clamp(16px, 3vw, 24px);
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          position: relative;
+          overflow-x: clip;
+          background: transparent;
+          color: #0b0b10;
+          min-height: 100vh;
+          min-height: 100dvh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: clamp(96px, 11vh, 136px) clamp(20px, 4vw, 48px) clamp(72px, 9vh, 110px);
+          border-top: none;
+        }
+        .af-crm-sec .af-exp-h2 {
+          color: #0b0b10;
+        }
+        .af-crm-sec .af-exp-dim {
+          color: #6b7280;
+        }
+        .af-crm-sec .af-exp-item {
+          border-top: 1px solid rgba(11, 11, 16, 0.12);
+        }
+        .af-crm-sec .af-exp-item:last-child {
+          border-bottom: 1px solid rgba(11, 11, 16, 0.12);
+        }
+        .af-crm-sec .af-exp-btn {
+          color: rgba(11, 11, 16, 0.58);
+        }
+        .af-crm-sec .af-exp-btn:hover,
+        .af-crm-sec .af-exp-item.is-on .af-exp-btn {
+          color: #0b0b10;
+        }
+        .af-crm-sec .af-exp-num {
+          color: #7c5cc4;
+        }
+        .af-crm-sec .af-exp-sign {
+          color: rgba(11, 11, 16, 0.45);
+        }
+        .af-crm-sec .af-exp-item.is-on .af-exp-sign {
+          color: #0b0b10;
+        }
+        .af-crm-sec .af-exp-body p {
+          color: #4b5563;
+        }
+        .af-crm-sec .af-exp-stage {
+          background: #0b0b10;
+          border: 1px solid rgba(11, 11, 16, 0.12);
+          box-shadow: 0 24px 60px -15px rgba(11, 11, 16, 0.22);
         }
         .af-crm-wrap {
+          width: 100%;
           max-width: 1240px;
           margin: 0 auto;
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: clamp(40px, 6vw, 88px);
-          align-items: start;
+          align-items: center;
         }
         .af-crm-cta-row {
           margin-top: 28px;
@@ -256,18 +314,19 @@ export default function FreeCrmSection({ lang = 'en' }) {
           gap: 8px;
           padding: 14px 26px;
           border-radius: 999px;
-          background: linear-gradient(135deg, #ffffff, #d1bbfb);
-          color: #0b0b10;
+          background: #0b0b10;
+          color: #ffffff;
           font-family: 'Inter', sans-serif;
           font-size: 0.95rem;
           font-weight: 700;
           text-decoration: none;
-          box-shadow: 0 10px 30px -10px rgba(209, 187, 251, 0.55);
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          box-shadow: 0 12px 28px -10px rgba(11, 11, 16, 0.35);
+          transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
         .af-crm-cta-btn:hover {
           transform: translateY(-2px);
-          box-shadow: 0 16px 40px -12px rgba(209, 187, 251, 0.7);
+          background: #1a1a24;
+          box-shadow: 0 18px 36px -12px rgba(11, 11, 16, 0.45);
         }
         .af-crm-kanban {
           display: grid;
@@ -338,7 +397,8 @@ export default function FreeCrmSection({ lang = 'en' }) {
         }
         @media (max-width: 960px) {
           .af-crm-sec {
-            padding: 64px 16px;
+            min-height: auto;
+            padding: 84px 16px 72px;
           }
           .af-crm-wrap {
             grid-template-columns: 1fr;
@@ -353,7 +413,16 @@ export default function FreeCrmSection({ lang = 'en' }) {
         }
       `}</style>
 
-      <div className="af-crm-wrap">
+      <motion.div
+        className="af-crm-wrap"
+        style={{
+          scale: wrapScale,
+          opacity: wrapOpacity,
+          y: wrapY,
+          transformOrigin: 'center center',
+          willChange: 'transform, opacity',
+        }}
+      >
         {/* Left: Animation Stage Box */}
         <div className="af-exp-stage af-crm-stage-col">
           <AnimatePresence mode="wait">
@@ -425,7 +494,7 @@ export default function FreeCrmSection({ lang = 'en' }) {
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

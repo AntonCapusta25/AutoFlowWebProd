@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion'
 import Hero from '../components/Hero'
 import ExpertiseSection from '../components/ExpertiseSection'
 import FreeCrmSection from '../components/FreeCrmSection'
@@ -940,6 +940,36 @@ import FAQ from '../components/FAQ'
 import ClientTestimonials from '../components/ClientTestimonials'
 import HowItWorks from '../components/HowItWorks'
 
+function LightThemeBand({ lang }) {
+  const crmRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: crmRef,
+    offset: ['start end', 'end start'],
+  })
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    restDelta: 0.001,
+  })
+  const backgroundColor = useTransform(
+    smooth,
+    [0.05, 0.25, 0.78, 0.96],
+    ['#050505', '#ffffff', '#ffffff', '#050505']
+  )
+
+  return (
+    <motion.div
+      ref={crmRef}
+      style={{
+        position: 'relative',
+        backgroundColor,
+      }}
+    >
+      <FreeCrmSection lang={lang} />
+    </motion.div>
+  )
+}
+
 export default function Home({ lang = 'en' }) {
   const t = getT(lang)
   const trackRef = useRef(null)
@@ -1096,12 +1126,12 @@ export default function Home({ lang = 'en' }) {
         <ExpertiseSection lang={lang} />
       </SectionTransition>
 
-      {/* ── Free CRM Mirrored Section ── */}
-      <SectionTransition zIndex={3} bg="#050505">
-        <FreeCrmSection lang={lang} />
+      {/* ── White Free CRM Section (Zoom-in + Sticky Curtain) ── */}
+      <SectionTransition zIndex={3} isSticky={true} enableExitDepth={true} bg="transparent" style={{ borderTop: 'none', boxShadow: 'none' }}>
+        <LightThemeBand lang={lang} />
       </SectionTransition>
 
-      {/* ── Process Section ── */}
+      {/* ── Process Section (Slides over Free CRM) ── */}
       <SectionTransition zIndex={4} enableExitDepth={false} bg="#050505">
         <HowItWorks lang={lang} />
       </SectionTransition>
