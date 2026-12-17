@@ -54,6 +54,7 @@ export default function SectionTransition({
     <div
       ref={containerRef}
       id={id}
+      data-nav-theme={bg?.toLowerCase() === '#ffffff' ? 'light' : 'dark'}
       className={`section-curtain-wrap ${className}`}
       style={{
         position: useSticky ? 'sticky' : 'relative',

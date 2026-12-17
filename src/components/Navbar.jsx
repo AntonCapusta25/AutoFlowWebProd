@@ -41,13 +41,15 @@ export default function Navbar() {
   useEffect(() => {
     const checkNavTheme = () => {
       setScrolled(window.scrollY > 20)
-      const lightSections = document.querySelectorAll('[data-nav-theme="light"]')
+      const stack = document.elementsFromPoint(window.innerWidth / 2, 56)
       let isLight = false
-      const probeY = 56
-      for (const el of lightSections) {
-        const rect = el.getBoundingClientRect()
-        if (rect.top <= probeY && rect.bottom >= probeY) {
-          isLight = true
+      for (const el of stack) {
+        if (el.closest('nav.navbar')) continue
+        const themed = el.getAttribute?.('data-nav-theme')
+          ? el
+          : el.closest?.('[data-nav-theme]')
+        if (themed) {
+          isLight = themed.getAttribute('data-nav-theme') === 'light'
           break
         }
       }
@@ -420,31 +422,41 @@ export default function Navbar() {
                 display: none !important;
             }
         }
-        .navbar.on-light {
-            background: rgba(255, 255, 255, 0.88) !important;
-            border-color: rgba(11, 11, 16, 0.12) !important;
+        nav.navbar.on-light,
+        nav.navbar.scrolled.on-light {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(11, 11, 16, 0.12) !important;
             box-shadow: 0 12px 36px rgba(11, 11, 16, 0.08) !important;
         }
-        .navbar.on-light .nav-links a,
-        .navbar.on-light .dropdown-toggle-btn,
-        .navbar.on-light .lang-switch {
+        nav.navbar.on-light .nav-links a,
+        nav.navbar.on-light .dropdown-toggle-btn,
+        nav.navbar.on-light .nav-login-btn,
+        nav.navbar.on-light .lang-btn {
             color: #0b0b10 !important;
         }
-        .navbar.on-light .nav-links a:hover,
-        .navbar.on-light .dropdown-toggle-btn:hover {
+        nav.navbar.on-light .nav-links a:hover,
+        nav.navbar.on-light .dropdown-toggle-btn:hover {
             background: rgba(11, 11, 16, 0.06) !important;
             color: #0b0b10 !important;
         }
-        .navbar.on-light .nav-links a.active,
-        .navbar.on-light .dropdown-toggle-btn.active {
+        nav.navbar.on-light .nav-links a.active,
+        nav.navbar.on-light .dropdown-toggle-btn.active {
             background: rgba(11, 11, 16, 0.08) !important;
             color: #7c5cc4 !important;
         }
-        .navbar.on-light .nav-cta {
+        nav.navbar.on-light .nav-login-btn {
+            background: rgba(11, 11, 16, 0.06) !important;
+            border: 1px solid rgba(11, 11, 16, 0.14) !important;
+        }
+        nav.navbar.on-light .language-switch {
+            background: rgba(11, 11, 16, 0.06) !important;
+            border: 1px solid rgba(11, 11, 16, 0.12) !important;
+        }
+        nav.navbar.on-light .lang-btn.active {
             background: #0b0b10 !important;
             color: #ffffff !important;
         }
-        .navbar.on-light .hamburger-line {
+        nav.navbar.on-light .hamburger-line {
             background-color: #0b0b10 !important;
         }
         ${isPricingPage ? `

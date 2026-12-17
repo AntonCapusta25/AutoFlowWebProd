@@ -1127,7 +1127,7 @@ export default function Home({ lang = 'en' }) {
       </SectionTransition>
 
       {/* ── White Free CRM Section (Zoom-in + Sticky Curtain) ── */}
-      <SectionTransition zIndex={3} isSticky={true} enableExitDepth={true} bg="transparent" style={{ borderTop: 'none', boxShadow: 'none' }}>
+      <SectionTransition zIndex={3} isSticky={true} enableExitDepth={false} bg="#050505" style={{ borderTop: 'none', boxShadow: 'none' }}>
         <LightThemeBand lang={lang} />
       </SectionTransition>
 

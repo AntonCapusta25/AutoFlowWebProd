@@ -1016,7 +1016,20 @@ export default function AdminLeads() {
                       </td>
                     )}
                     <td style={{ padding: '20px' }}>
-                      <div style={{ color: '#CBD5E1', fontSize: '0.85rem', maxWidth: '200px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div
+                        onClick={() => setSelectedLead(lead)}
+                        title="Click to open full lead details"
+                        style={{
+                          color: '#CBD5E1',
+                          fontSize: '0.85rem',
+                          minWidth: '240px',
+                          maxWidth: '380px',
+                          whiteSpace: 'pre-wrap',
+                          wordBreak: 'break-word',
+                          lineHeight: 1.5,
+                          cursor: 'pointer'
+                        }}
+                      >
                         {lead.message || 'N/A'}
                       </div>
                     </td>
@@ -1147,7 +1160,7 @@ export default function AdminLeads() {
 
              <div style={{ background: 'linear-gradient(145deg, #160a0f, #0a0a0a)', border: '1px solid rgba(233, 30, 99, 0.2)', borderRadius: '16px', padding: '20px', marginBottom: '18px' }}>
               <h4 style={{ margin: 0, color: '#e91e63', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '10px', letterSpacing: '0.1em' }}>User Problem Response</h4>
-              <p style={{ margin: 0, color: 'white', fontSize: '1rem', lineHeight: '1.6', fontWeight: 500 }}>{activeLead.message || 'No initial problem described.'}</p>
+              <p style={{ margin: 0, color: 'white', fontSize: '1rem', lineHeight: '1.6', fontWeight: 500, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{activeLead.message || 'No initial problem described.'}</p>
             </div>
 
             <div style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '16px', padding: '20px', marginBottom: '18px' }}>
