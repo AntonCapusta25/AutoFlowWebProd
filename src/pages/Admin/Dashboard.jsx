@@ -16,6 +16,7 @@ export default function AdminDashboard() {
   })
 
   const [recentActivity, setRecentActivity] = useState([])
+  const [lastCalledList, setLastCalledList] = useState([])
   const [coreLoading, setCoreLoading] = useState(true)
   const [growthLoading, setGrowthLoading] = useState(false)
   const [analyticsLoading, setAnalyticsLoading] = useState(false)
@@ -96,6 +97,42 @@ export default function AdminDashboard() {
         })
         
         setRecentActivity(history.data || [])
+
+        // Fetch latest Last Called leads
+        let callsQuery = supabase
+          .from('lead_history')
+          .select('*')
+          .eq('event_type', 'call')
+          .order('created_at', { ascending: false })
+          .limit(60)
+        if (hiddenProfile?.id) callsQuery = callsQuery.neq('admin_id', hiddenProfile.id)
+        if (!isAdmin && user?.id) {
+          callsQuery = callsQuery.eq('admin_id', user.id)
+        } else if (isAdmin && assigneeFilter !== 'all' && assigneeFilter !== 'unassigned') {
+          callsQuery = callsQuery.eq('admin_id', assigneeFilter)
+        }
+        const { data: callRows } = await callsQuery
+        const dedupedCalls = []
+        const seenCallLeads = new Set()
+        for (const row of callRows || []) {
+          if (!row.lead_id || seenCallLeads.has(row.lead_id)) continue
+          seenCallLeads.add(row.lead_id)
+          dedupedCalls.push(row)
+          if (dedupedCalls.length >= 20) break
+        }
+        const callLeadIds = dedupedCalls.map(r => r.lead_id)
+        let callLeadsMap = {}
+        if (callLeadIds.length > 0) {
+          const [oCall, bCall, cCall] = await Promise.all([
+            supabase.from('outreach_leads').select('id, name, company, phone, status').in('id', callLeadIds),
+            supabase.from('booking_leads').select('id, name, phone, status').in('id', callLeadIds),
+            supabase.from('contact_leads').select('id, name, phone, status').in('id', callLeadIds),
+          ])
+          for (const l of [...(oCall.data || []), ...(bCall.data || []), ...(cCall.data || [])]) {
+            callLeadsMap[l.id] = l
+          }
+        }
+        setLastCalledList(dedupedCalls.map(c => ({ ...c, lead: callLeadsMap[c.lead_id] || null })))
       } catch (err) {
         console.error('Error fetching core dashboard data:', err)
       } finally {
@@ -548,18 +585,24 @@ export default function AdminDashboard() {
               )}
 
               <div className="dashboard-tabs">
-                {['activity', 'growth', 'analytics', 'leaderboard'].map(tab => (
-                  <button 
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    style={{ 
+                {[
+                  { id: 'activity', label: 'Activity' },
+                  { id: 'last_called', label: 'Last Called' },
+                  { id: 'growth', label: 'Growth' },
+                  { id: 'analytics', label: 'Analytics' },
+                  { id: 'leaderboard', label: 'Leaderboard' },
+                ].map(tab => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    style={{
                       padding: '10px 24px', borderRadius: '12px', border: 'none', cursor: 'pointer', transition: 'all 0.2s',
-                      background: activeTab === tab ? '#d1bbfb' : 'transparent',
-                      color: activeTab === tab ? 'white' : '#94A3B8',
-                      fontWeight: 700, fontSize: '0.9rem', textTransform: 'capitalize'
+                      background: activeTab === tab.id ? '#d1bbfb' : 'transparent',
+                      color: activeTab === tab.id ? '#0b0b10' : '#94A3B8',
+                      fontWeight: 700, fontSize: '0.9rem'
                     }}
                   >
-                    {tab}
+                    {tab.label}
                   </button>
                 ))}
               </div>
@@ -575,6 +618,70 @@ export default function AdminDashboard() {
 
           <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '32px', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden' }}>
             <div style={{ padding: '40px' }}>
+              {activeTab === 'last_called' && (
+                <div style={{ display: 'grid', gap: '14px' }}>
+                  {lastCalledList.length === 0 ? (
+                    <p style={{ textAlign: 'center', color: '#475569', padding: '40px' }}>No calls logged yet.</p>
+                  ) : lastCalledList.map((item) => {
+                    const agent = salespeople?.find(sp => sp.id === item.admin_id) || (item.admin_id === user?.id ? profile : null)
+                    const agentName = agent?.name || agent?.email?.split('@')[0]
+                    const d = new Date(item.created_at)
+                    const now = new Date()
+                    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+                    const yesterdayStart = new Date(todayStart)
+                    yesterdayStart.setDate(yesterdayStart.getDate() - 1)
+                    const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    const whenLabel = d >= todayStart
+                      ? `Today, ${timeStr}`
+                      : d >= yesterdayStart
+                        ? `Yesterday, ${timeStr}`
+                        : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${timeStr}`
+                    return (
+                      <div key={item.id} className="activity-item" style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '18px 20px',
+                        background: 'rgba(255,255,255,0.02)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.05)'
+                      }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0, flex: 1 }}>
+                          <div style={{
+                            width: '42px', height: '42px', borderRadius: '12px',
+                            background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.25)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+                          }}>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" strokeWidth="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                          </div>
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                              <span style={{ color: 'white', fontWeight: 700, fontSize: '0.95rem' }}>
+                                {item.lead?.name || item.lead?.company || 'Lead'}
+                              </span>
+                              {item.lead?.phone && (
+                                <span style={{ color: '#64748B', fontSize: '0.8rem' }}>{item.lead.phone}</span>
+                              )}
+                              {item.lead?.status && (
+                                <span style={{ padding: '2px 8px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', color: '#CBD5E1', fontSize: '0.72rem', fontWeight: 700 }}>
+                                  {item.lead.status}
+                                </span>
+                              )}
+                            </div>
+                            <p style={{ margin: '4px 0 0', color: '#94A3B8', fontSize: '0.85rem', wordBreak: 'break-word' }}>{item.content}</p>
+                          </div>
+                        </div>
+                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                          <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.12)', color: '#6ee7b7', fontSize: '0.78rem', fontWeight: 700 }}>
+                            {whenLabel}
+                          </span>
+                          {agentName && (
+                            <p style={{ margin: '5px 0 0', color: '#d1bbfb', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              by {agentName}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+
               {activeTab === 'activity' && (
                 <div style={{ display: 'grid', gap: '16px' }}>
                   {recentActivity.length === 0 ? (

@@ -9,6 +9,35 @@ import { scheduleFollowUp } from '../../lib/followUps'
 import { handleNoResponseAutomation } from '../../lib/noResponse'
 import { getLeadLocalTimeStr, getLeadTimezoneCode } from '../../lib/timezone'
 
+function formatLastCalled(iso) {
+  if (!iso) return { label: 'Never', bucket: 'never', exact: '' }
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return { label: 'Never', bucket: 'never', exact: '' }
+
+  const now = new Date()
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const startOfYesterday = new Date(startOfToday)
+  startOfYesterday.setDate(startOfYesterday.getDate() - 1)
+
+  const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  const exact = d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  const diffMins = Math.floor((now.getTime() - d.getTime()) / 60000)
+
+  if (d >= startOfToday) {
+    if (diffMins < 1) return { label: 'Just now', bucket: 'today', exact }
+    if (diffMins < 60) return { label: `${diffMins}m ago`, bucket: 'today', exact }
+    return { label: `Today, ${timeStr}`, bucket: 'today', exact }
+  }
+  if (d >= startOfYesterday) {
+    return { label: `Yesterday, ${timeStr}`, bucket: 'yesterday', exact }
+  }
+  return {
+    label: `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${timeStr}`,
+    bucket: 'older',
+    exact,
+  }
+}
+
 export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle = "Manage your leads." }) {
   const { user, isAdmin, profile, salespeople, loading: authLoading } = useAdmin()
   const stateKey = useMemo(() => window.location.pathname, [])
@@ -26,6 +55,10 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
   const [callModalLead, setCallModalLead] = useState(null)
   const [isActionLoading, setIsActionLoading] = useState(false)
   const [viewMode, setViewMode] = useSessionState(`${stateKey}_viewMode`, 'leads')
+  const [lastCalledMap, setLastCalledMap] = useState({})
+  const [calledLeads, setCalledLeads] = useState([])
+  const [calledLoading, setCalledLoading] = useState(false)
+  const [hoveredCalledId, setHoveredCalledId] = useState(null)
   const [editingEmail, setEditingEmail] = useState(false)
   const [emailDraft, setEmailDraft] = useState('')
   const [followUpModalLead, setFollowUpModalLead] = useState(null)
@@ -478,6 +511,37 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
         }
         setLeads(finalData)
         setTotalCount(timezoneFilter && timezoneFilter !== 'all' ? finalData.length : (count || 0))
+
+        // Hydrate Last Called timestamps from lead_history for visible leads
+        const visibleIds = finalData.map(l => l.id).filter(Boolean)
+        if (visibleIds.length > 0) {
+          const { data: callRows } = await supabase
+            .from('lead_history')
+            .select('lead_id, created_at, content, admin_id')
+            .eq('event_type', 'call')
+            .in('lead_id', visibleIds)
+            .order('created_at', { ascending: false })
+          const nextMap = {}
+          for (const row of callRows || []) {
+            if (!nextMap[row.lead_id]) {
+              nextMap[row.lead_id] = {
+                at: row.created_at,
+                content: row.content,
+                adminId: row.admin_id,
+              }
+            }
+          }
+          for (const l of finalData) {
+            if (l.last_contacted_at) {
+              const existingAt = nextMap[l.id]?.at ? new Date(nextMap[l.id].at).getTime() : 0
+              const colAt = new Date(l.last_contacted_at).getTime()
+              if (colAt > existingAt) {
+                nextMap[l.id] = { ...(nextMap[l.id] || {}), at: l.last_contacted_at }
+              }
+            }
+          }
+          setLastCalledMap(prev => ({ ...prev, ...nextMap }))
+        }
       }
     } catch (err) {
       console.error('Fetch error:', err)
@@ -490,6 +554,120 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
     if (authLoading) return
     fetchLeads()
   }, [page, searchTerm, statusFilter, assigneeFilter, phoneFilter, tableIndustryFilter, tableTagFilter, commentFilter, callFilter, timezoneFilter, JSON.stringify(filters), user, authLoading])
+
+  const fetchCalledLeads = useCallback(async (dayOffset) => {
+    setCalledLoading(true)
+    try {
+      const now = new Date()
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOffset)
+      const end = new Date(start)
+      end.setDate(end.getDate() + 1)
+
+      let hQuery = supabase
+        .from('lead_history')
+        .select('lead_id, created_at, content, admin_id')
+        .eq('event_type', 'call')
+        .eq('lead_type', 'outreach')
+        .gte('created_at', start.toISOString())
+        .lt('created_at', end.toISOString())
+        .order('created_at', { ascending: false })
+        .limit(300)
+
+      if (!isAdmin && user?.id) {
+        hQuery = hQuery.eq('admin_id', user.id)
+      }
+
+      const { data: callEvents, error: hErr } = await hQuery
+      if (hErr || !callEvents?.length) {
+        setCalledLeads([])
+        return
+      }
+
+      const grouped = new Map()
+      for (const ev of callEvents) {
+        if (!ev.lead_id) continue
+        if (!grouped.has(ev.lead_id)) {
+          grouped.set(ev.lead_id, {
+            lastCalledAt: ev.created_at,
+            lastCallContent: ev.content,
+            lastCallerId: ev.admin_id,
+            callsInWindow: 1,
+          })
+        } else {
+          grouped.get(ev.lead_id).callsInWindow += 1
+        }
+      }
+
+      const ids = Array.from(grouped.keys())
+      const [leadsRes, remindersRes, emailsRes] = await Promise.all([
+        supabase.from('outreach_leads').select('*').in('id', ids),
+        supabase.from('sales_reminders').select('lead_id, due_at, status').in('lead_id', ids).eq('status', 'pending'),
+        supabase.from('outreach_emails').select('lead_id, status, created_at').in('lead_id', ids),
+      ])
+
+      const reminderSet = new Set((remindersRes.data || []).map(r => r.lead_id))
+      const emailSet = new Set((emailsRes.data || []).map(e => e.lead_id))
+
+      let enriched = (leadsRes.data || []).map(lead => {
+        const meta = grouped.get(lead.id)
+        const done = []
+        const notDone = []
+
+        done.push(`Called ${meta.callsInWindow}x (${formatLastCalled(meta.lastCalledAt).label})`)
+        if (lead.notes && lead.notes.trim()) {
+          done.push(`Note saved: "${lead.notes.trim().slice(0, 80)}${lead.notes.trim().length > 80 ? '…' : ''}"`)
+        } else {
+          notDone.push('No note logged')
+        }
+        if (emailSet.has(lead.id)) {
+          done.push('Email sent')
+        } else {
+          notDone.push('No email sent yet')
+        }
+        if (reminderSet.has(lead.id)) {
+          done.push('Follow-up scheduled')
+        } else {
+          notDone.push('No follow-up scheduled')
+        }
+        if (lead.status && !['Scraped', 'New', 'No Response'].includes(lead.status)) {
+          done.push(`Status: ${lead.status}`)
+        } else if (lead.status === 'No Response') {
+          notDone.push('Marked No Response (needs retry or email)')
+        } else {
+          notDone.push('Not moved in pipeline yet')
+        }
+
+        return {
+          ...lead,
+          ...meta,
+          done,
+          notDone,
+        }
+      })
+
+      if (isAdmin && assigneeFilter !== 'all') {
+        if (assigneeFilter === 'unassigned') {
+          enriched = enriched.filter(l => !l.assignee_id)
+        } else {
+          enriched = enriched.filter(l => l.assignee_id === assigneeFilter)
+        }
+      }
+
+      enriched.sort((a, b) => new Date(b.lastCalledAt) - new Date(a.lastCalledAt))
+      setCalledLeads(enriched)
+    } catch (err) {
+      console.error('Error fetching called leads:', err)
+      setCalledLeads([])
+    } finally {
+      setCalledLoading(false)
+    }
+  }, [isAdmin, user?.id, assigneeFilter])
+
+  useEffect(() => {
+    if (authLoading) return
+    if (viewMode === 'called_today') fetchCalledLeads(0)
+    else if (viewMode === 'called_yesterday') fetchCalledLeads(1)
+  }, [viewMode, authLoading, fetchCalledLeads])
 
   useEffect(() => {
     async function fetchFilterOptions() {
@@ -547,6 +725,7 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
     if (!content.trim() || isActionLoading) return
     setIsActionLoading(true)
     const newCallCount = (lead.call_attempts || 0) + 1
+    const nowIso = new Date().toISOString()
     const [historyRes, leadRes] = await Promise.all([
       supabase.from('lead_history').insert({
         lead_id: lead.id,
@@ -555,7 +734,7 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
         content: content,
         admin_id: user?.id
       }),
-      supabase.from('outreach_leads').update({ notes: content, call_attempts: newCallCount }).eq('id', lead.id)
+      supabase.from('outreach_leads').update({ notes: content, call_attempts: newCallCount, last_contacted_at: nowIso }).eq('id', lead.id)
     ])
     if (!historyRes.error && !leadRes.error) {
       // Also log a call event in history
@@ -568,10 +747,11 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
       })
       if (selectedLead?.id === lead.id) {
         fetchUnifiedHistory(lead.id)
-        setSelectedLead(prev => ({ ...prev, notes: content, call_attempts: newCallCount }))
+        setSelectedLead(prev => ({ ...prev, notes: content, call_attempts: newCallCount, last_contacted_at: nowIso }))
         setNewNote('')
       }
-      setLeads(prev => prev.map(l => l.id === lead.id ? { ...l, notes: content, call_attempts: newCallCount } : l))
+      setLeads(prev => prev.map(l => l.id === lead.id ? { ...l, notes: content, call_attempts: newCallCount, last_contacted_at: nowIso } : l))
+      setLastCalledMap(prev => ({ ...prev, [lead.id]: { at: nowIso, content: `Call attempt #${newCallCount}: ${content}`, adminId: user?.id } }))
       handleNoResponseAutomation({
         lead,
         leadType: 'outreach',
@@ -932,18 +1112,21 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
     if (isActionLoading) return
     setIsActionLoading(true)
     const newCount = (lead.call_attempts || 0) + 1
+    const nowIso = new Date().toISOString()
 
-    const updatePayload = { call_attempts: newCount }
+    const updatePayload = { call_attempts: newCount, last_contacted_at: nowIso }
     if (noteContent) updatePayload.notes = noteContent
 
     const { error } = await supabase.from('outreach_leads').update(updatePayload).eq('id', lead.id)
     if (!error) {
-      setLeads(prev => prev.map(l => l.id === lead.id ? { ...l, call_attempts: newCount, ...(noteContent ? { notes: noteContent } : {}) } : l))
-      if (selectedLead?.id === lead.id) setSelectedLead(prev => ({ ...prev, call_attempts: newCount, ...(noteContent ? { notes: noteContent } : {}) }))
+      setLeads(prev => prev.map(l => l.id === lead.id ? { ...l, call_attempts: newCount, last_contacted_at: nowIso, ...(noteContent ? { notes: noteContent } : {}) } : l))
+      if (selectedLead?.id === lead.id) setSelectedLead(prev => ({ ...prev, call_attempts: newCount, last_contacted_at: nowIso, ...(noteContent ? { notes: noteContent } : {}) }))
 
       const finalContent = noteContent
         ? `Call attempt #${newCount}: ${noteContent}`
         : `Call attempt #${newCount} to ${lead.name || lead.email}`
+
+      setLastCalledMap(prev => ({ ...prev, [lead.id]: { at: nowIso, content: finalContent, adminId: user?.id } }))
 
       await supabase.from('lead_history').insert({
         lead_id: lead.id,
@@ -1695,8 +1878,13 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
       )} */}
 
       {title === 'Outbound' && (
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
-          {[{ id: 'leads', label: 'Leads' }, { id: 'followups', label: '📅 Follow-Ups' }].map(t => (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
+          {[
+            { id: 'leads', label: 'Leads' },
+            { id: 'called_today', label: '📞 Called Today' },
+            { id: 'called_yesterday', label: '🕒 Called Yesterday' },
+            { id: 'followups', label: '📅 Follow-Ups' },
+          ].map(t => (
             <button
               key={t.id}
               onClick={() => setViewMode(t.id)}
@@ -1717,6 +1905,133 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
 
       {viewMode === 'followups' ? (
         <FollowUpCalendar user={user} isAdmin={isAdmin} salespeople={salespeople} onViewLead={handleViewLeadFromFollowUp} />
+      ) : (viewMode === 'called_today' || viewMode === 'called_yesterday') ? (
+        <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.06)', padding: '24px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+            <div>
+              <h3 style={{ margin: 0, color: 'white', fontSize: '1.15rem', fontWeight: 800 }}>
+                {viewMode === 'called_today' ? 'Called Today' : 'Called Yesterday'}
+              </h3>
+              <p style={{ margin: '4px 0 0', color: '#64748B', fontSize: '0.85rem' }}>
+                Hover any lead to see what was done and what is still pending. Click to open full timeline.
+              </p>
+            </div>
+            <span style={{ padding: '6px 14px', borderRadius: '999px', background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(59,130,246,0.28)', color: '#93c5fd', fontSize: '0.8rem', fontWeight: 700 }}>
+              {calledLeads.length} lead{calledLeads.length === 1 ? '' : 's'}
+            </span>
+          </div>
+
+          {calledLoading ? (
+            <div style={{ padding: '48px', textAlign: 'center', color: '#64748B' }}>Loading call log...</div>
+          ) : calledLeads.length === 0 ? (
+            <div style={{ padding: '48px', textAlign: 'center', color: '#64748B' }}>
+              No calls logged {viewMode === 'called_today' ? 'today' : 'yesterday'} yet.
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gap: '10px' }}>
+              {calledLeads.map(lead => {
+                const caller = salespeople.find(sp => sp.id === lead.lastCallerId) || (lead.lastCallerId === user?.id ? profile : null)
+                const callerName = caller?.name || caller?.email?.split('@')[0] || 'Team'
+                const lc = formatLastCalled(lead.lastCalledAt)
+                const isHovered = hoveredCalledId === lead.id
+                return (
+                  <div
+                    key={lead.id}
+                    onMouseEnter={() => setHoveredCalledId(lead.id)}
+                    onMouseLeave={() => setHoveredCalledId(prev => prev === lead.id ? null : prev)}
+                    onClick={() => setSelectedLead(lead)}
+                    style={{
+                      position: 'relative',
+                      display: 'grid',
+                      gridTemplateColumns: 'minmax(180px, 1.4fr) minmax(130px, 0.9fr) minmax(120px, 0.8fr) minmax(150px, 1fr) auto',
+                      alignItems: 'center',
+                      gap: '16px',
+                      padding: '16px 20px',
+                      borderRadius: '16px',
+                      background: isHovered ? 'rgba(59,130,246,0.08)' : 'rgba(255,255,255,0.025)',
+                      border: isHovered ? '1px solid rgba(59,130,246,0.35)' : '1px solid rgba(255,255,255,0.06)',
+                      cursor: 'pointer',
+                      transition: 'all 0.18s ease',
+                    }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ color: 'white', fontWeight: 700, fontSize: '0.95rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {lead.name || lead.company || lead.email}
+                      </div>
+                      <div style={{ color: '#64748B', fontSize: '0.8rem', marginTop: '2px' }}>
+                        {lead.phone || lead.email || 'No phone'}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: '#CBD5E1', fontSize: '0.78rem', fontWeight: 700 }}>
+                        {lead.status || 'New'}
+                      </span>
+                    </div>
+
+                    <div style={{ color: '#94A3B8', fontSize: '0.82rem', fontWeight: 600 }}>
+                      by <span style={{ color: '#d1bbfb' }}>{callerName}</span>
+                    </div>
+
+                    <div>
+                      <div style={{ color: '#6ee7b7', fontSize: '0.82rem', fontWeight: 700 }}>{lc.label}</div>
+                      <div style={{ color: '#64748B', fontSize: '0.74rem' }}>{lead.call_attempts || lead.callsInWindow} total call(s)</div>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ padding: '5px 10px', borderRadius: '999px', background: 'rgba(16,185,129,0.12)', color: '#6ee7b7', fontSize: '0.75rem', fontWeight: 700 }}>
+                        ✓ {lead.done.length}
+                      </span>
+                      <span style={{ padding: '5px 10px', borderRadius: '999px', background: lead.notDone.length > 0 ? 'rgba(245,158,11,0.12)' : 'rgba(255,255,255,0.04)', color: lead.notDone.length > 0 ? '#fcd34d' : '#64748B', fontSize: '0.75rem', fontWeight: 700 }}>
+                        ⏳ {lead.notDone.length}
+                      </span>
+                    </div>
+
+                    {isHovered && (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          right: '20px',
+                          top: 'calc(100% + 8px)',
+                          zIndex: 40,
+                          width: '360px',
+                          maxWidth: '90vw',
+                          background: '#0f1117',
+                          border: '1px solid rgba(255,255,255,0.14)',
+                          borderRadius: '16px',
+                          padding: '16px',
+                          boxShadow: '0 24px 50px rgba(0,0,0,0.65)',
+                          pointerEvents: 'none',
+                        }}
+                      >
+                        <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#6ee7b7', marginBottom: '8px' }}>
+                          Done
+                        </div>
+                        <ul style={{ margin: '0 0 12px', padding: 0, listStyle: 'none', display: 'grid', gap: '5px' }}>
+                          {lead.done.map((item, idx) => (
+                            <li key={idx} style={{ color: '#E2E8F0', fontSize: '0.8rem', lineHeight: 1.4 }}>✓ {item}</li>
+                          ))}
+                        </ul>
+                        <div style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#fcd34d', marginBottom: '8px' }}>
+                          Not Done Yet
+                        </div>
+                        {lead.notDone.length === 0 ? (
+                          <p style={{ margin: 0, color: '#6ee7b7', fontSize: '0.8rem' }}>All follow-up steps completed.</p>
+                        ) : (
+                          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '5px' }}>
+                            {lead.notDone.map((item, idx) => (
+                              <li key={idx} style={{ color: '#94A3B8', fontSize: '0.8rem', lineHeight: 1.4 }}>• {item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </div>
       ) : (
       <>
       <div className="leadbank-filters">
@@ -1871,6 +2186,9 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
                     </div>
                   </th>
                 )}
+                <th style={{ padding: '24px 20px', color: '#94A3B8', fontWeight: 600, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>
+                  Last Called
+                </th>
                 <th style={{ padding: '24px 20px', color: '#94A3B8', fontWeight: 600, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'center', position: 'sticky', right: 0, background: '#0a0a0a', zIndex: 10, borderLeft: '1px solid rgba(255,255,255,0.05)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                     Activity
@@ -1889,9 +2207,9 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
             </thead>
             <tbody>
               {loading && leads.length === 0 ? (
-                <tr><td colSpan={isAdmin ? '10' : '9'} style={{ padding: '60px', textAlign: 'center', color: '#64748B' }}>Loading outbound leads...</td></tr>
+                <tr><td colSpan={isAdmin ? '11' : '10'} style={{ padding: '60px', textAlign: 'center', color: '#64748B' }}>Loading outbound leads...</td></tr>
               ) : leads.length === 0 ? (
-                <tr><td colSpan={isAdmin ? '10' : '9'} style={{ padding: '60px', textAlign: 'center', color: '#64748B' }}>
+                <tr><td colSpan={isAdmin ? '11' : '10'} style={{ padding: '60px', textAlign: 'center', color: '#64748B' }}>
                   {statusFilter === 'Favourites' ? 'No leads added to favourites yet. Click the star on any lead in the frozen Activity column to add it here.' : 'No outbound leads match table filters.'}
                 </td></tr>
               ) : leads.map(lead => {
@@ -2038,6 +2356,37 @@ export default function LeadBank({ filters = {}, title = "Lead Bank", subtitle =
                         </select>
                       </td>
                     )}
+                    <td style={{ padding: '20px', whiteSpace: 'nowrap' }}>
+                      {(() => {
+                        const info = lastCalledMap[lead.id]
+                        const lastAt = info?.at || lead.last_contacted_at
+                        const lc = formatLastCalled(lastAt)
+                        const badgeColors = lc.bucket === 'today'
+                          ? { bg: 'rgba(16, 185, 129, 0.12)', border: 'rgba(16, 185, 129, 0.3)', text: '#6ee7b7' }
+                          : lc.bucket === 'yesterday'
+                            ? { bg: 'rgba(209, 187, 251, 0.12)', border: 'rgba(209, 187, 251, 0.3)', text: '#d1bbfb' }
+                            : lc.bucket === 'older'
+                              ? { bg: 'rgba(255, 255, 255, 0.04)', border: 'rgba(255, 255, 255, 0.1)', text: '#94A3B8' }
+                              : { bg: 'transparent', border: 'transparent', text: '#475569' }
+                        return (
+                          <span
+                            title={lc.exact ? `${lc.exact}${info?.content ? ` — ${info.content}` : ''}` : 'No calls logged yet'}
+                            style={{
+                              display: 'inline-block',
+                              padding: lc.bucket === 'never' ? '0' : '5px 10px',
+                              borderRadius: '8px',
+                              background: badgeColors.bg,
+                              border: `1px solid ${badgeColors.border}`,
+                              color: badgeColors.text,
+                              fontSize: '0.78rem',
+                              fontWeight: lc.bucket === 'never' ? 500 : 700,
+                            }}
+                          >
+                            {lc.label}
+                          </span>
+                        )
+                      })()}
+                    </td>
                     <td style={{ padding: '20px', textAlign: 'center', position: 'sticky', right: 0, background: selectedLead?.id === lead.id ? '#1a0b12' : '#0a0a0a', zIndex: 10, borderLeft: '1px solid rgba(255,255,255,0.05)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                         {(() => {
